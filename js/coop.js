@@ -384,6 +384,8 @@ function coopRenderCube() {
   const banner = `<div class="cb-cube">${grid}<div class="cb-cinfo"><b>${d.hidden ? `${KF.r} : défais les coups à l'envers !` : `${KF.a} : crée un code de ${d.len} couleurs !`}</b><div class="cb-seq">${d.seq.map((m, i) => {
     const mv = CUBE_MOVES.find(x => x.id === m);
     const done = d.hidden && i >= d.seq.length - d.undo.length;
+    /* une fois le défi envoyé, le code est caché : Raf doit se souvenir des coups de Nana (l'indice reste disponible) */
+    if (d.hidden && !done) return `<span class="cb-pill" style="background:#b9b3cc">?</span>`;
     return `<span class="cb-pill ${done ? 'done' : ''}" style="background:${mv.c}">${mv.id}</span>`;
   }).join('') || '<span class="cb-empty">En attente…</span>'}</div></div></div>`;
   const left = `
@@ -456,7 +458,7 @@ onTap($('coopBody'), e => {
       const k = add.dataset.cadd, it = d.ord.items.find(x => x.k === k);
       if (!it) return;
       if ((d.crate[k] || 0) < it.q) { d.crate[k] = (d.crate[k] || 0) + 1; sfx.pop(); }
-      else { d.crate[k] = 0; sfx.click(); }
+      else { sfx.click(); say(`Cette case est pleine, ${KF.a} !`, undefined); return; }
       coopRenderMarche();
       return;
     }
@@ -536,7 +538,7 @@ onTap($('coopBody'), e => {
     }
     if (e.target.closest('[data-clock]') && !d.hidden && d.seq.length >= d.len) {
       d.hidden = true; sfx.ding(); coopRenderCube();
-      say(`À toi ${KF.r} ! Annule les coups en commençant par le dernier !`, false);
+      say(`À toi ${KF.r} ! Le code est caché : souviens-toi des coups de ${KF.a} et annule-les en commençant par le dernier !`, false);
       return;
     }
     const inv = e.target.closest('[data-cinv]');

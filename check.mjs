@@ -392,6 +392,19 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     'v56 : Maison qui vit (heure du jour, fenêtres météo, fêtes de l\'année, trophées et micro-jouets)');
   assert(ritualJs.length > 0 && !/<filter\b/i.test(ritualJs) && /<script\s+src="js\/ritual\.js"/.test(kicuitHtml),
     'v57 : js/ritual.js extrait, chargé par kicuit.html et zéro <filter> SVG');
+  /* v61 : recette de Claude — régressions trouvées au toucher */
+  {
+    const stIds = new Set([...allKicuitJs.matchAll(/\{id:'([a-zA-Z0-9_]+)',pg:/g)].map(m => m[1]));
+    ['blanc', 'camembert', 'munster', 'reblochon', 'bleuauv', 'emmental', 'comte'].forEach(k => stIds.add('f_' + k)); /* autocollants de fromages générés */
+    const recIds = [...kicuitJs.matchAll(/^\s{2}([a-zA-Z]+):\{n:'/gm)].map(m => 'r_' + m[1]);
+    recIds.forEach(id => stIds.add(id));
+    const memSt = [...ritualJs.matchAll(/st:'([a-zA-Z0-9_]+)'/g)].map(m => m[1]);
+    const badMem = memSt.filter(id => !stIds.has(id));
+    assert(badMem.length === 0, 'v61 : chaque souvenir de la Boîte à Souvenirs pointe vers un autocollant existant' + (badMem.length ? ' (manquants : ' + badMem.join(', ') + ')' : ''));
+    assert(/k==='miel'\?T\(/.test(kicuitJs), 'v61 : la cuisine a un message « plus de miel » (plus de plantage CH_N[miel])');
+    assert(/function sensOpen\(k\)\{sfx\.click\(\);COR_SCOPE\.stop\(\)/.test(corpsJs), 'v61 : changer de sens coupe les minuteurs du sens précédent');
+    assert(/isA\(\)&&MEM_ST\.sel!==idx/.test(ritualJs), 'v61 : Boîte à Souvenirs jouable sans lire pour Nana (toucher = écouter, 2e toucher = choisir)');
+  }
   assert(/function dailyGazette\(/.test(ritualJs) && /function recordFact\(/.test(ritualJs) && /function startGentleTimer\(/.test(ritualJs) && /showGentleSleep/.test(ritualJs),
     'v57 : Le rituel (Gazette 3 missions, Boîte à Souvenirs espacée, Sablier bienveillant du soir)');
   assert(coopJs.length > 0 && !/<filter\b/i.test(coopJs) && /<script\s+src="js\/coop\.js"/.test(kicuitHtml),

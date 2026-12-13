@@ -811,13 +811,13 @@ function corSensArtSVG(id,cls='cic'){
   return `<svg class="${cls}" viewBox="0 0 60 60" aria-hidden="true">${m[id]||''}</svg>`;
 }
 
-function sensStart(){
+function sensStart(){COR_SCOPE.stop();cancelAnimationFrame(CS.raf);CS.raf=0;SN.q=null;
   cancelAnimationFrame(CS.raf);CS.raf=0;
   const cb=C_();SN.k=null;
   $('cWork').innerHTML=`<div class="vhead">${T('Choisis un sens !','Les 5 sens : choisis une expérience.')}</div><div class="sgrid">${SENS.map(s=>`<button class="scard ${cb.sens[s.id]?'done':''}" data-sens="${s.id}">${COR_IC(s.ic)}<span>${s.n}</span></button>`).join('')}</div>`;
   say(T('Tes oreilles, tes yeux, ta langue, tes mains, ton nez : choisis !','Choisis un sens à tester.'),T(undefined,false));
 }
-function sensOpen(k){sfx.click();cancelAnimationFrame(CS.raf);CS.raf=0;SN.k=k;({ouie:ouieStart,vue:vueStart,gout:goutStart,toucher:touchStart,odorat:noseStart})[k]();}
+function sensOpen(k){sfx.click();COR_SCOPE.stop();cancelAnimationFrame(CS.raf);CS.raf=0;SN.q=null;SN.k=k;({ouie:ouieStart,vue:vueStart,gout:goutStart,toucher:touchStart,odorat:noseStart})[k]();}
 function sHead(t){return `<div class="shead"><button class="sback" data-sback="1" aria-label="Retour">${COR_IC('back')}</button><span>${t}</span></div>`;}
 const SFACT={ouie:"Le son est une vibration de l'air : elle fait vibrer ton tympan, et ton cerveau la reconnaît. Aigu = vibrations rapides, grave = vibrations lentes.",
   vue:"La pupille est un trou dans l'iris : elle rétrécit au soleil pour protéger l'œil, et s'agrandit dans le noir pour capter le peu de lumière.",
@@ -826,7 +826,7 @@ const SFACT={ouie:"Le son est une vibration de l'air : elle fait vibrer ton tymp
   odorat:"Le nez fait presque tout le goût : quand on est enrhumé, tout semble fade. Et le nez de Wanji est des milliers de fois plus fin que le nôtre !"};
 function sensEnd(win,score){
   cancelAnimationFrame(CS.raf);CS.raf=0;
-  const k=SN.k,s=SENS.find(x=>x.id===k),A=isA();SN.q=null;
+  const k=SN.k,s=SENS.find(x=>x.id===k),A=isA();SN.q=null;if(!s)return;
   if(win){C_().sens[k]=1;saveDB();award(s.st);const st=firstStar('sens_'+k+AB());sfx.fanfare();burst($('cWork'),['⭐','✨'],10,200);
     say(T(`Bravo !${st?' Une étoile !':''}`,`${score?score+' : ':''}bravo${st?', +1 étoile':''} !`),T(undefined,'Bravo !'));}
   else{sfx.whine();say(T('Presque ! On réessaie ?',`${score} : il en faut un peu plus. Réessaie !`),false);}
@@ -870,6 +870,7 @@ function animSoundWave(freq,dur=1200){
 }
 function ouieStart(){SN.n=0;SN.ok=0;SN.used=[];ouieRound();}
 function ouieRound(){
+  if(SN.k!=='ouie')return;
   const A=isA();if(SN.n>=5)return sensEnd(SN.ok>=4,`${SN.ok}/5`);
   if(!A&&SN.n===4){SN.q={pitch:1,hi:Math.random()<.5?0:1,lock:false};
     $('cWork').innerHTML=sHead('Lequel est le plus aigu ? (5/5)')+`<div class="souie-top"><button class="splay" data-splay="1" aria-label="Écouter">${COR_IC('speaker')}</button>${ouieWaveBoxHTML()}</div><div class="schoices"><button class="schoice" data-sc="0"><b class="snum">1</b><span>Le 1er son</span></button><button class="schoice" data-sc="1"><b class="snum">2</b><span>Le 2e son</span></button></div>`;}
@@ -885,7 +886,7 @@ function sensPlay(){
       cLater(()=>{tone(q.hi===0?lo:hi,0,.6,'triangle',.2);animSoundWave(q.hi===0?1.6:7.5,700);},950);}
     else{q.s.p();animSoundWave(q.s.fr||3.5,1200);}
   }
-  if(SN.k==='gout'||SN.k==='toucher')say(SN.k==='gout'?q.it[1]:q.it[2]);
+  if((SN.k==='gout'||SN.k==='toucher')&&q.it)say(SN.k==='gout'?q.it[1]:q.it[2]);
 }
 function sensAnswer(id){
   const q=SN.q;if(!q||q.lock)return;

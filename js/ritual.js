@@ -9,7 +9,7 @@ const SPACED_DAYS=[3,7,21];
 
 /* Banque de 15 notions vraies liées aux ateliers & autocollants */
 const MEM_BANK=[
-  {id:'choco',st:'choco',room:'cuisine',ic:'heart',
+  {id:'choco',st:'ami',room:'cuisine',ic:'heart',
    q:['Peut-on donner du chocolat à Wanji ?','Pourquoi ne donne-t-on jamais de chocolat à Wanji ?'],
    ch:[['Jamais ! C\'est mauvais pour lui','Le chocolat est toxique pour les chiens'],['Oui, un petit carré','Seulement du chocolat noir'],['Oui, avec du lait','Uniquement s\'il a faim']],ok:0,
    ex:'Le chocolat est toxique pour les chiens : on lui donne toujours une croquette !'},
@@ -17,11 +17,11 @@ const MEM_BANK=[
    q:['Quel fromage est interdit à Wanji ?','Quel fromage ne faut-il jamais donner à Wanji ?'],
    ch:[['Le fromage bleu','Le bleu d\'Auvergne (moisissure toxique)'],['Le comté','Le comté affiné'],['Le fromage blanc','Le fromage blanc frais']],ok:0,
    ex:'Comme le chocolat, les fromages bleus sont interdits aux chiens.'},
-  {id:'oeuf_mo',st:'oeuf',room:'cuisine',ic:'pot',
+  {id:'oeuf_mo',st:'r_oeufCocotte',room:'cuisine',ic:'pot',
    q:['Que fait un œuf entier au micro-ondes ?','Que se passe-t-il si on met un œuf entier au micro-ondes ?'],
    ch:[['Il explose !','La vapeur à l\'intérieur le fait exploser !'],['Il devient glacé','Il devient tout bleu'],['Il chante','Il reste cru']],ok:0,
    ex:'La vapeur chauffe dans la coquille fermée : la pression fait exploser l\'œuf !'},
-  {id:'abeille',st:'g_abeille',room:'jardin',ic:'flower',
+  {id:'abeille',st:'abeille',room:'jardin',ic:'flower',
    q:['Pourquoi ne faut-il pas chasser les abeilles ?','À quoi servent les abeilles dans le potager ?'],
    ch:[['Elles aident les fleurs à faire des fruits','Elles pollinisent les fleurs pour donner des fruits'],['Elles mangent les carottes','Elles arrosent les plantes'],['Elles font du bruit pour rien','Elles creusent la terre']],ok:0,
    ex:'En butinant, l\'abeille transporte le pollen : sans elle, pas de fraises ni de tomates !'},
@@ -152,7 +152,7 @@ function openGazette(){
       <button class="btn b-grey" id="ritClose" style="width:auto">Fermer</button>
     </div>`;
   $('ritualM').classList.remove('hidden');
-  say(T('Voici tes 3 petites missions du jour ! Touche un bouton orange pour y aller.','La Gazette du jour : 3 missions douces, 1 pochette cadeau quand les 3 sont tamponnées.'),T(undefined,false));
+  say(T(doneCnt>=3?'Toutes tes missions sont faites ! Bravo !':'Tes missions du jour : '+g.tasks.filter(t=>!g.done[t.id]).map(t=>t.txt[0].replace(/\s*\(.*?\)/,'').replace(/\s*[.!]?$/,'.')).join(' ')+' Touche un bouton orange pour y aller.','La Gazette du jour : 3 missions douces, 1 pochette cadeau quand les 3 sont tamponnées.'),T(undefined,false));
 }
 
 /* ---------- LA BOÎTE À SOUVENIRS (3 micro-cartes espacées) ---------- */
@@ -176,25 +176,32 @@ function renderMemCard(){
     return;
   }
   const f=MEM_ST.cards[MEM_ST.i],order=shuf([0,1,2]);
-  MEM_ST.cur={f,order};MEM_ST.lock=false;
+  MEM_ST.cur={f,order};MEM_ST.lock=false;MEM_ST.sel=null;
   const qTxt=A?f.q[0]:f.q[1];
   $('ritualIn').innerHTML=`<div class="rit-head">${IC(f.ic)}<h2>Souvenir ${MEM_ST.i+1} / ${MEM_ST.cards.length}</h2></div>
     <div class="mem-q">${qTxt}</div>
-    <div class="mem-ch">${order.map(idx=>`<button class="btn mem-opt" data-memans="${idx}">${A?f.ch[idx][0]:f.ch[idx][1]}</button>`).join('')}</div>
+    <div class="mem-ch">${order.map(idx=>`<button class="btn mem-opt" data-memans="${idx}">${A?IC('sound')+' ':''}${A?f.ch[idx][0]:f.ch[idx][1]}</button>`).join('')}</div>
+    ${A?'<div class="mem-hint">Touche une réponse pour l\'écouter, puis touche-la encore pour la choisir.</div>':''}
     <div class="mem-ex" id="memEx"></div>
     <div class="pfoot" style="margin-top:10px"><button class="btn b-grey" id="ritClose" style="width:auto">Fermer</button></div>`;
   say(qTxt,T(undefined,false));
 }
 function answerMemCard(idx){
   if(MEM_ST.lock||!MEM_ST.cur)return;
+  /* Nana ne lit pas encore : un premier toucher lit la réponse, un second la choisit */
+  if(isA()&&MEM_ST.sel!==idx){
+    MEM_ST.sel=idx;sfx.click();
+    document.querySelectorAll('[data-memans]').forEach(b=>b.classList.toggle('sel',+b.dataset.memans===idx));
+    say(MEM_ST.cur.f.ch[idx][0]);return;
+  }
   MEM_ST.lock=true;
   const {f}=MEM_ST.cur,ok=idx===f.ok,btn=document.querySelector(`[data-memans="${idx}"]`),right=document.querySelector(`[data-memans="${f.ok}"]`);
   recordFact(f.id,ok);
   if(ok){MEM_ST.ok++;sfx.ding();if(btn)btn.classList.add('ok');burst(btn,['⭐','✨'],5,80);}
-  else{sfx.yuck();if(btn)btn.classList.add('no');if(right)right.classList.add('ok');}
+  else{if(isA()){sfx.click();}else{sfx.yuck();if(btn)btn.classList.add('no');}if(right)right.classList.add('ok');}
   const ex=$('memEx');if(ex)ex.textContent=f.ex;
-  say(ok?T('Oui, bravo !',f.ex):f.ex,false);
-  setTimeout(()=>{MEM_ST.i++;if(!$('ritualM').classList.contains('hidden'))renderMemCard();},1650);
+  say(ok?T('Oui, bravo ! '+f.ex,f.ex):T('C\'est celle-là ! '+f.ex,f.ex),T(undefined,false));
+  setTimeout(()=>{MEM_ST.i++;if(!$('ritualM').classList.contains('hidden'))renderMemCard();},isA()?4200:1650);
 }
 
 /* ---------- SABLIER BIENVEILLANT DU SOIR (ne coupe jamais un jeu en cours) ---------- */
@@ -281,7 +288,9 @@ onTap($('ritualIn'),e=>{
     return;
   }
   const a=e.target.closest('[data-memans]');
-  if(a)answerMemCard(+a.dataset.memans);
+  if(a){answerMemCard(+a.dataset.memans);return;}
+  const row=e.target.closest('.gaz-row');
+  if(row){const t=row.querySelector('.gaz-txt');if(t)say(t.textContent,isA()?undefined:false);}
 });
 onTap($('sleepIn'),e=>{
   if(e.target.closest('#sleepOk')){sfx.click();$('sleepM').classList.add('hidden');go('s-start');return;}

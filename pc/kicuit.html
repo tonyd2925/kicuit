@@ -1180,6 +1180,9 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .mem-q{font-size:24px;font-weight:900;margin:8px 0 14px;line-height:1.28}
 .mem-ch{display:flex;flex-direction:column;gap:10px}
 .mem-opt{height:auto!important;min-height:60px;padding:10px 16px!important;font-size:21px!important;background:#fff!important;color:var(--ink)!important;box-shadow:0 5px 0 #ddd6ef,0 0 0 3px #eee8f7!important}
+.mem-opt.sel{box-shadow:0 5px 0 #ffd2a8,0 0 0 5px var(--orange)!important;background:var(--selbg,#fff4e6)!important}
+.mem-opt .ic{width:28px;height:28px;vertical-align:-6px}
+.mem-hint{margin-top:10px;font-size:17px;font-weight:700;color:#7a6f96;text-align:center}
 .mem-opt.ok{background:#e8fbe9!important;box-shadow:0 5px 0 #bfe5c4,0 0 0 3px #4dc46a!important}
 .mem-opt.no{background:#ffe3e3!important;box-shadow:0 5px 0 #f0b8b8,0 0 0 3px #e85a5a!important}
 .mem-ex{min-height:30px;margin-top:10px;font-size:18px;font-weight:800;color:#2b4a7a}
@@ -3429,7 +3432,7 @@ onTap($('frIn'),async e=>{
   const b=e.target.closest('[data-ing]');if(!b)return;const k=b.dataset.ing;
   if(!['prep','mixed'].includes(S.k.phase)){say(T("Attends, on n'a pas fini !","Termine d'abord ce plat."));return;}
   if(S.k.bowl.length>=6){say(T('Le saladier est plein ! Touche Mélanger.','Le saladier est plein : six ingrédients maximum.'));return;}
-  if(LIMITED.includes(k)&&limStock(k)-S.k.bowl.filter(x=>x===k).length<=0){say(k==='pdt'?T('Plus de pommes de terre ! Plante-en au jardin.','Plus de pommes de terre : plante-en au jardin.'):T('Il faut le fabriquer à la fromagerie !',`Plus de ${CH_N[k].toLowerCase()} : fabrique-le à la fromagerie.`));return;}
+  if(LIMITED.includes(k)&&limStock(k)-S.k.bowl.filter(x=>x===k).length<=0){say(k==='pdt'?T('Plus de pommes de terre ! Plante-en au jardin.','Plus de pommes de terre : plante-en au jardin.'):k==='miel'?T('Plus de miel ! Va en chercher au rucher du village.','Plus de miel : récolte-le au rucher du village.'):T('Il faut le fabriquer à la fromagerie !',`Plus de ${(CH_N[k]||k).toLowerCase()} : fabrique-le à la fromagerie.`));return;}
   S.k.bowl.push(k);if(S.k.mixed){S.k.mixed=false;S.k.phase='prep';}
   sfx.click();renderBtns();
   await fly(ingSVG(k),b,$('bowl'),{dur:380,size:62,arc:80,spin:200});

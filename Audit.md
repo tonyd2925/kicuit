@@ -52,7 +52,7 @@ On abandonne le « Palier 1 par réutilisation d'icônes ». La cible :
 | **v45** ✅ | Stabilisation Kicuit | Tous les P0, P1.1, P1.2, P1.6, P1.7, P1.9, P1.10, P1.11 et les P2 de `kicuit.html`. | Nana peut finir les 136 autocollants (vérifié par script) ; aucune erreur JS en quittant n'importe quel écran au milieu d'une action. *(Livré & validé le 13/12/2026)* |
 | **v46** ✅ | Stabilisation Cube, hors ligne et familles | P1.3, P1.4, P1.5 (`sw.js`), P2.1 (`G()` partout, textes sans « iPad »), sauvegarde parents avec `cube-*`, import sécurisé. | Mode avion sur iPad : les trois pages marchent ; Calypso n'a plus aucun accord masculin. *(Livré & validé le 13/12/2026)* |
 | **v47** ✅ | Le socle | `check.mjs` lancé par `bump-version.sh` ; `registerRoom()` + minuteurs scopés pour tous les écrans ; CSS scopé par `#s-<écran>`. **Pas encore de découpage en fichiers.** | `check.mjs` attrape les régressions P0.1 et P0.2 si on les réintroduit. *(Livré & validé le 13/12/2026 — 90/90 checks + mutations P0.1/P0.2 prouvées)* |
-| **v48–v50** ✅ | L'album vivant | Gabarit `stickerArt`, les 160 autocollants dessinés en 3 lots ; autocollants qui bougent et font leur bruit au toucher ; reflet holographique au doigt ; « Ma page » à 3 scènes avec bulles de BD. | 0 emoji dans l'album ; Anthony valide l'échantillon du lot 1 avant les lots 2 et 3. *(Livré & validé le 13/12/2026 : 160/160 scènes uniques, 0 emoji vérifié par `check.mjs`, holo tactile, `playStickerFx`, « Ma page » 3 scènes + bulles BD)* |
+| **v48–v50** ✅ | L'album vivant | Gabarit `stickerArt`, les 160 autocollants dessinés en 3 lots ; autocollants qui bougent et font leur bruit au toucher ; reflet holographique au doigt ; « Ma page » à 3 scènes avec bulles de BD. | 0 emoji dans l'album ; Anthony valide l'échantillon du lot 1 avant les lots 2 et 3. *(Livré le 13/12/2026, **échantillon non encore validé par Anthony** : 160/160 scènes uniques, 0 emoji vérifié par `check.mjs`, holo tactile, `playStickerFx`, « Ma page » 3 scènes + bulles BD)* |
 | **v51–v52** ✅ | Garage refait | Section 8.4.A en entier, dont les voyants dessinés, la jauge d'huile à tirer, le multimètre à deux pointes, la clé en croix, le cric et la voiture peinte garée devant la maison. Code du garage extrait dans `js/garage.js` à cette occasion. | Chaque onglet a au moins un vrai geste (glisser, tirer, tourner), plus aucun simple bouton pour une action physique. *(Livré & validé le 13/12/2026 : `js/garage.js` extrait, 106/106 `check.mjs`, 8 voyants ISO SVG, ceinture diagonale, roue couplée 4 temps, jauge d'huile + multimètre 2 pointes, appels de phares, clé en croix + cric 3 coups + glisser roue, pistolet + pochoirs + plaque + voiture sur la Maison, Fiche de Révision)* |
 | **v53–v54** ✅ | Corps humain refait | Section 8.4.B en entier, dont les vraies mains, l'écharde à la pince, la lampe à rayons X, les 5 sens en expériences et le flux poumons → cœur. Extrait dans `js/corps.js`. | Les 5 sens sans QCM sec ; Nana réussit tout sans lire. *(Livré & validé le 13/12/2026 : `js/corps.js` extrait, 112/112 `check.mjs`, 218/218 E2E tactile Chrome + 20 PNG inspectés, 0 emoji & 0 filtre SVG)* |
 | **v55** ✅ | Kicuit et Wanji vivants | 6 humeurs, clignement (demi-vairon préservé), réactions au toucher, petits bips de Kicuit et bruits de Wanji pour Raf, jingles d'entrée de pièce. | Toucher Wanji ou Kicuit donne toujours une réaction. *(Livré & validé le 13/12/2026 : 115/115 `check.mjs`, 6 humeurs CSS/SVG, antenne Kicuit, clignement + oreilles Wanji, `kicuitBeep`/`wanjiSound`/`playJingle`/`foley`, Mode calme 🌙 Parents, toucher universel, 7 PNG inspectés)* |
@@ -63,7 +63,23 @@ On abandonne le « Palier 1 par réutilisation d'icônes ». La cible :
 
 **Découpage du fichier unique** : il se fait **atelier par atelier, au moment de sa refonte** (garage en v51, corps en v53…), chaque nouveau fichier ajouté à `FILES` dans `sw.js`. Jamais en une seule fois.
 
-### 0.5. Critères d'ambition pour la v2.0 (en plus de la section 9)
+### 0.5. Recette de Claude du 13/12/2026 (soir) avant mise en ligne
+
+Les versions 45 à 60 ont été réalisées dans la copie locale `F:\Kicuit` par un autre assistant, sans historique git ni mise en ligne. Claude les a reprises dans le dépôt et testées avant publication :
+
+- **Sauvegarde** : une vraie sauvegarde v44 (étoiles, autocollants, miel, lait, fromagerie, village) est reprise à l'identique par la v60 pour les deux enfants (clé `kicuit_v1` inchangée).
+- **Tous les écrans, tous les onglets, deux enfants** : 0 erreur JS, aucun bouton caché ou recouvert (`elementFromPoint`).
+- **Stress au toucher** : touches et glissés au hasard sur chaque écran, puis sortie en pleine action. **1 plantage trouvé et corrigé** : en cuisine, le message « plus de miel » plantait pour Raf (`CH_N['miel']` inexistant) ; Nana et Raf ont maintenant un message propre qui renvoie au rucher.
+- **Jouer ensemble** : les 4 jeux joués jusqu'à la victoire au toucher ; étoiles et autocollants crédités aux deux profils.
+- **Corrections apportées** :
+  1. **Boîte à Souvenirs jouable sans lire pour Nana** : un premier toucher lit la réponse à voix haute, un second la choisit ; une erreur n'est plus sanctionnée par un son (on montre la bonne réponse et Kicuit l'explique).
+  2. **Gazette** : les missions sont lues à Nana à l'ouverture, et toucher une mission la relit.
+  3. **3 souvenirs liés à des autocollants inexistants** (`choco`, `oeuf`, `g_abeille`) : reliés à `ami`, `r_oeufCocotte` et `abeille`, pour que l'étoile « Maîtrisé » s'affiche.
+  4. **Marché en équipe** : toucher +1 sur une case pleine ne la vide plus (Nana perdait son comptage) ; Kicuit dit que la case est pleine.
+  5. **Cube mystère** : une fois le défi envoyé, le code est caché (`?`) ; Raf doit se souvenir des coups de Nana (l'indice reste disponible en cas d'erreur).
+- **Reste à faire** : Anthony doit voir l'échantillon d'autocollants (règle 0.2.7) ; les onglets de l'album gardent leurs emojis ; les cases des phases 1 à 3 de la section 9 sont à reprendre.
+
+### 0.6. Critères d’ambition pour la v2.0 (en plus de la section 9)
 
 1. **Chaque atelier mérite au moins 4/5** au baromètre de la section 7 ; aucun « parent pauvre ».
 2. **Nana joue seule de bout en bout** : tous les objectifs sont faisables sans lire, avec au plus 3 gros choix, et une aide qui arrive si elle hésite.
@@ -303,7 +319,7 @@ Le mécanisme `famille.js` / `pc/` est très astucieux, mais plusieurs détails 
 - **Voix sur `cube.html` (L746–748)** : contrairement à `kicuit.html`, `cube.html` ne sélectionne pas explicitement une voix `fr-FR` locale (`pickVoice()`), ce qui peut provoquer une voix de repli moins naturelle sur Android/iPad.
 
 ### P2.4 — Hygiène du dépôt, accessibilité et dette technique
-- **Dossier `_to_delete/git-incomplet/`** : contient un dossier `.git` incomplet (`config` avec l'URL du dépôt, `hooks/`, etc.). À supprimer avant tout déploiement sur GitHub Pages (qui sert la racine de `main`).
+- **Dossier `_to_delete/git-incomplet/`** *(correction de Claude : ce dossier n'est que dans la copie locale `F:\Kicuit`, il n'existe pas dans le dépôt ni sur GitHub Pages ; rien à faire côté site)* : contient un dossier `.git` incomplet (`config` avec l'URL du dépôt, `hooks/`, etc.). À supprimer avant tout déploiement sur GitHub Pages (qui sert la racine de `main`).
 - **Code mort identifié dans `kicuit.html`** :
   - Recettes/fromages retirés : `ING.montdor`, `ING.cancoillotte` (L1574–1575), `DISH.pdtCancoillotte` (L1599), `#fGoat`/`#fSheep` (L1201–1202, L471–472), `UNLOCKS_F = []` (L3088), gestes `fondre`/`rouler`/`presser`/`raie`/`sangle` dans `runSign` (L3269–3273, L3331, L3386, L501–502).
   - Ancien Garage « voiture qui roule » : ~25 lignes mortes dans `carSVG()`/`bodyPath()` (L5724–5739) pour `kart`, `camion`, roues `velo`/`tt`/`monster` et moteurs `pedales`/`petit`/`gros`/`fusee` qui ne sont plus sélectionnables.
@@ -324,7 +340,7 @@ Le mécanisme `famille.js` / `pc/` est très astucieux, mais plusieurs détails 
 3. Corriger les **5 collisions CSS** (`#lWork` quadrillé, `#gWx .rays`, `.magnet`/`.hint` du frigo, `.slotc .cbar`, `.c3d .face`) et retirer `.swipeh` de la pochette.
 4. Remplacer `p.stars++` par `addStar()` en Cuisine, Jardin et Fromagerie + corriger le texte « dès qu'il sera construit » (L2638).
 5. Corriger `runStart()` (`cStop()`), `pulseTap()` (`clearInterval`), `flotteStart()`/`dropObj()` (`try/finally` + reset `FL.busy`), et `stomStage()` (tester `VY.mix >= 100` sur `pointerdown`).
-6. Supprimer le double branchement `.vscr .gift` (L4618) et le dossier `_to_delete/`.
+6. Supprimer le double branchement `.vscr .gift` (L4618). *(Le dossier `_to_delete/` n'est pas dans le dépôt.)*
 
 ### Étape 2 — Fiabilisation gameplay, Cube & Hors-ligne (2–3 h)
 1. Ajouter `fLater()`/`fStop()` en Fromagerie + compléter `go()` (fermeture des modales, arrêt Jardin/Fromagerie) + corriger `fCaveIn` (L3375), `seauSVG` (`clipPath` unique) et `fNewObj` (`lim = fr`).
@@ -498,6 +514,8 @@ Remplacer brutalement les **253 emojis uniques** des 7 salles et les **136 autoc
 - **Palier 2 — Les ~25 dessins qui font 80 % du rendu (1 session)** : ne dessiner que les **gros emojis qui cassent l'immersion** — voyants ISO & outils du **Garage** (8), vraies mains + écharde + outils de **Docteur Kicuit** (6), et les ~11 objets/aliments récurrents sans SVG (`pomme`, `carotte`, `pain`, `bonbon`, `glacon`, `cactus`, `caillou`, `eponge`, `bois`, `clou`, `couronne`). Grâce aux badges composés, on atteint **~120/160 autocollants en SVG** et des ateliers Garage/Corps/Labo visuellement homogènes sur iPad **et** Android (`pc/`).
 - **Palier 3 — Finition au fil de l'eau (jamais bloquante)** : **garder volontairement les emojis** là où ils fonctionnent très bien (particules `✨⭐🎉`, labels de boutons `🔄✅`, petits détails secondaires) et ne convertir les ~35–40 derniers autocollants que progressivement, au rythme des mises à jour.
 
+> **Consigne de Claude :** ce plan en paliers est **remplacé par la section 0.3** (chaque autocollant devient une petite scène unique, cible atteinte en v48–v60).
+
 #### 2. Système d'expressions & langage corporel de Kicuit et Wanji
 Des personnages vivants multiplient l'attachement affectif :
 - **6 humeurs SVG modulaires** (`idle`, `happy`, `proud`, `curious`, `oops`, `alert`) implémentées par simple classe CSS sur des calques `<g>` existants (coût CPU quasi nul, zéro reflow) :
@@ -610,6 +628,8 @@ Passer en v2.0 dans un fichier unique de 8 000+ lignes serait risqué. Sans ajou
 
 ### 8.6. Feuille de route v2.0 recommandée (Impact / Effort)
 
+> **Consigne de Claude :** cette feuille de route est **remplacée par la section 0.4**.
+
 | Phase | Contenu clé | Valeur perçue par les enfants & parents | Effort estimé |
 |---|---|---|---|
 | **Phase 0 — v1.5 (Stabilisation)** | Tous les P0 (6) + P1 (11) + correctifs P2 critiques (`pc/`, sécurité export, `sw.js`, `_to_delete/`). | Zéro blocage, retour du papier quadrillé/soleil/cadeau Raf, Cube détective juste. | 1 week-end (4–6 h) |
@@ -642,6 +662,8 @@ Cette section sert de **feuille de suivi opérationnelle** pour exécuter tout l
 - [x] **P1.10** : Corriger les 5 bugs Fromagerie (`it.care` avant `burst`, stockage flore sur objet cave, `lim = fr`, IDs uniques `sq`/`fCaveGo`, `onTap`).
 - [x] **P1.11** : Annuler le timer `speak()` via `clearTimeout` et passer `immediate = true` sur `#bubble`.
 - [x] **P2.1–P2.4 + Socle v47** : Corriger `pc/` (`KF.a[0]/KF.r[0]`, `G(masc, fém)` partout, textes iPad/Safari/10 ans, `pc/manifest.webmanifest`), assainir `parImport()` + inclure `cube-*` dans la sauvegarde parents + fiabiliser `<label for="parFile">` iOS, corriger les 3 articles du quiz des os + texte engrenage `horloge` + pivot `#gaFuelN` + `wait` Garage + `oesoPush` `scaleX` + retirer `feGaussianBlur` de `gutStage` + nettoyer le code mort + ajouter `node check.mjs` dans `bump-version.sh` + `registerRoom()` sur les 15 écrans.
+
+> **Note de Claude (13/12, soir) :** les cases des phases 1 à 3 ci-dessous n'ont pas été tenues à jour pendant la réalisation. L'état réel est celui des sections 0.4 et 0.5 ; ces listes restent une référence de contenu.
 
 ### Phase 1 — v2.0 Alpha : Socle, Unité DA & Identité Sonore
 - [ ] **Architecture sans bundler** : découper `kicuit.html` en `css/` (règles strictement scopées par `#s-<ecran>`) + `js/` (`art.js`, `audio.js`, `core.js`, 1 fichier par atelier) + registre `registerRoom(id, { enter, leave })` nettoyant automatiquement timers/audio/modales ; lister tous les fichiers dans `sw.js`.
@@ -694,6 +716,8 @@ Avant tout `./bump-version.sh` et `git push origin main` :
 ---
 
 ## 10. Code préparé prêt à appliquer (Phase 0 + `check.mjs` + Briques v2.0)
+
+> **Consigne de Claude :** ce code est une **référence, pas un correctif à coller**. Les erreurs connues sont annotées « CORRECTION Claude ».
 
 Tous les extraits ci-dessous reprennent les **identifiants, variables et signatures réels** de `sw.js`, `kicuit.html`, `cube.html`, `famille.js` et `pc/manifest.webmanifest`.
 
