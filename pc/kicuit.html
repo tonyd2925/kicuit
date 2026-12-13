@@ -1012,6 +1012,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #s-labo .tobj.bob{animation:hop 1.6s ease-in-out infinite}
 #s-labo .fobjs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 20px}
 #s-labo .fobj{width:96px;height:96px;border-radius:20px;background:#f3f0fb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px}
+#s-labo .fobj .lob,#s-labo .mobj .lob{display:block}
 #s-labo .fobj small{font-size:11px;font-weight:800;line-height:1.1;text-align:center}
 #s-labo .fobj.done{background:#e8fbe9}
 #s-labo .predict{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:30px;padding:20px 26px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;gap:14px;align-items:center;font-size:24px;font-weight:900;z-index:5}
@@ -4791,6 +4792,28 @@ $('lWork').addEventListener('pointerup',e=>{
 });
 
 /* ===== flotte ou coule ===== */
+/* objets dessinés du labo (v63) : flotte ou coule, aimants */
+const LOBJ={
+bois:`<path d="M10 26 h40 a8 12 0 0 1 0 24 h-40z" fill="#b9814a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="10" cy="38" rx="8" ry="12" fill="#e8c08a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="10" cy="38" rx="4" ry="6" fill="none" stroke="#b9814a" stroke-width="2"/><path d="M22 32 h18 M26 44 h20" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/>`,
+clou:`<rect x="14" y="10" width="36" height="8" rx="3" fill="#aab3c8" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M28 18 h8 v30 l-4 10 l-4 -10z" fill="#c9d0de" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M31 22 v22" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+balle:`<circle cx="32" cy="34" r="22" fill="#ff5a6a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M12 30 q20 10 40 0 M14 42 q18 -8 36 0" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="24" cy="22" rx="6" ry="4" fill="#fff" opacity=".55"/>`,
+eponge:`<rect x="8" y="20" width="48" height="28" rx="6" fill="#ffd448" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="40" width="48" height="8" rx="3" fill="#4cc38a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><g fill="#e8a91a"><circle cx="18" cy="28" r="2.5"/><circle cx="30" cy="32" r="3"/><circle cx="44" cy="27" r="2.5"/><circle cx="48" cy="35" r="2"/><circle cx="22" cy="36" r="2"/></g>`,
+caillou:`<path d="M8 44 C6 30 18 18 32 18 C46 18 58 28 56 42 C54 52 42 54 30 54 C18 54 10 52 8 44z" fill="#9aa3b5" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M18 30 q6 -6 14 -6" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/><circle cx="40" cy="40" r="3" fill="#7d869a"/>`,
+piece:`<circle cx="32" cy="34" r="20" fill="#ffd448" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="34" r="13" fill="none" stroke="#e8a91a" stroke-width="3"/><path d="M28 28 h8 M28 40 h8 M32 26 v16" stroke="#e8a91a" stroke-width="3" stroke-linecap="round"/>`,
+centime:`<circle cx="32" cy="34" r="18" fill="#d98a4a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="34" r="11" fill="none" stroke="#b5662a" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-size="16" font-weight="900" fill="#8a4a1a" font-family="sans-serif">1</text>`,
+glacon:`<path d="M14 24 L32 16 L50 24 L50 46 L32 54 L14 46z" fill="#bfe8ff" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M14 24 L32 32 L50 24 M32 32 V54" fill="none" stroke="#3b2f5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 30 l6 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+pate:`<circle cx="32" cy="36" r="18" fill="#ff9a3a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M22 30 q4 -6 10 -6" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/><path d="M36 44 q4 2 6 -2" fill="none" stroke="#d9731a" stroke-width="2.5"/>`,
+bateau:`<path d="M6 36 H58 L48 50 H16z" fill="#ff9a3a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M32 10 V36" stroke="#3b2f5c" stroke-width="3"/><path d="M34 12 L52 32 H34z" fill="#fff" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M2 54 q8 -4 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#5fb6ff" stroke-width="3" stroke-linecap="round"/>`,
+trombone:`<path d="M24 50 V18 a8 8 0 0 1 16 0 V44 a5 5 0 0 1 -10 0 V22" fill="none" stroke="#3b2f5c" stroke-width="7" stroke-linecap="round"/><path d="M24 50 V18 a8 8 0 0 1 16 0 V44 a5 5 0 0 1 -10 0 V22" fill="none" stroke="#c9d0de" stroke-width="3.5" stroke-linecap="round"/>`,
+ciseaux:`<path d="M30 30 L52 8 M34 30 L12 8" stroke="#3b2f5c" stroke-width="7" stroke-linecap="round"/><path d="M30 30 L52 8 M34 30 L12 8" stroke="#c9d0de" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="46" r="9" fill="none" stroke="#3b2f5c" stroke-width="8"/><circle cx="42" cy="46" r="9" fill="none" stroke="#3b2f5c" stroke-width="8"/><circle cx="22" cy="46" r="9" fill="none" stroke="#ff5a6a" stroke-width="4.5"/><circle cx="42" cy="46" r="9" fill="none" stroke="#ff5a6a" stroke-width="4.5"/><circle cx="32" cy="32" r="3" fill="#3b2f5c"/>`,
+canette:`<rect x="18" y="12" width="28" height="42" rx="5" fill="#ff5a6a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="12" width="28" height="7" rx="3" fill="#c9d0de" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="47" width="28" height="7" rx="3" fill="#c9d0de" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M18 30 h28" stroke="#fff" stroke-width="5"/><rect x="22" y="22" width="4" height="22" rx="2" fill="#fff" opacity=".55"/>`,
+cuillere:`<ellipse cx="32" cy="18" rx="11" ry="13" fill="#d9a066" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M29 30 h6 l-1 26 h-4z" fill="#d9a066" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="29" cy="14" rx="3" ry="4" fill="#fff" opacity=".55"/>`,
+gomme:`<path d="M8 40 L30 18 H56 L34 40z" fill="#ff9ac2" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M8 40 H34 V50 H8z" fill="#ff7fa8" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M34 40 L56 18 V28 L34 50z" fill="#e8649a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M20 30 L30 22" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`,
+crayon:`<path d="M10 50 L44 16 L52 24 L18 58z" fill="#ffd448" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M10 50 L18 58 L6 62z" fill="#f2c8a0" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M6 62 L9 55 L12 59z" fill="#3b2f5c"/><path d="M44 16 L50 10 L58 18 L52 24z" fill="#ff9ac2" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/>`,
+capsule:`<circle cx="32" cy="34" r="18" fill="#c9d0de" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M32 12 l3 4 l5 -2 l1 5 l5 1 l-2 5 l4 3 l-4 3 l2 5 l-5 1 l-1 5 l-5 -2 l-3 4 l-3 -4 l-5 2 l-1 -5 l-5 -1 l2 -5 l-4 -3 l4 -3 l-2 -5 l5 -1 l1 -5 l5 2z" fill="none" stroke="#3b2f5c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="34" r="10" fill="#ff5a6a" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/>`,
+papier:`<path d="M16 8 H40 L50 18 V56 H16z" fill="#fff" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M40 8 V18 H50" fill="#e3e8f2" stroke="#3b2f5c" stroke-width="3" stroke-linejoin="round"/><path d="M22 26 h22 M22 33 h22 M22 40 h22 M22 47 h14" stroke="#9aa3b5" stroke-width="2.5" stroke-linecap="round"/>`
+};
+function LOB(o,sz=56){if(o.id==='pomme')return `<svg class="lob" width="${sz}" height="${sz}" viewBox="0 0 64 64">${ICO.apple}</svg>`;if(o.id==='cle')return `<svg class="lob" width="${sz}" height="${sz}" viewBox="0 0 64 64">${ICO.key}</svg>`;const b=LOBJ[o.id];return b?`<svg class="lob" width="${sz}" height="${sz}" viewBox="0 0 64 64">${b}</svg>`:o.e;}
 const FLOAT_OBJ=[
   {id:'bois',n:'Bout de bois',e:'🪵',f:1,w:'Le bois est plus léger que l\'eau pour sa taille : il flotte.'},
   {id:'clou',n:'Clou en fer',e:'🔩',f:0,w:'Le fer est bien plus dense que l\'eau : il coule.'},
@@ -4810,8 +4833,8 @@ function flotteStart(){
   const L=L_(),A=isA();FL.busy=false;FL.pick=null;FL.pred=null;
   $('lWork').innerHTML=`<div class="lhead"><span class="lx">${T('Touche un objet : va-t-il flotter ou couler ?','Prédis, puis lance : flotte ou coule ? Score : '+L.pred+' bonnes prédictions.')}</span></div>
   <div class="tank" id="tank"><div class="water"></div><div id="tankObj"></div></div>
-  <div class="fobjs">${floatList().map(o=>`<button class="fobj ${L.float[o.id]?'done':''}" data-o="${o.id}"><span>${o.e}</span><small>${o.n}</small></button>`).join('')}</div>
-  ${A?'':'<div class="predict hidden" id="predict"><span id="predN"></span><button class="btn b-blue" data-p="1">🛟 Flotte</button><button class="btn b-grey" data-p="0">⚓ Coule</button></div>'}`;
+  <div class="fobjs">${floatList().map(o=>`<button class="fobj ${L.float[o.id]?'done':''}" data-o="${o.id}"><span>${LOB(o,54)}</span><small>${o.n}</small></button>`).join('')}</div>
+  ${A?'':'<div class="predict hidden" id="predict"><span id="predN"></span><button class="btn b-blue" data-p="1">'+IC('drop')+' Flotte</button><button class="btn b-grey" data-p="0">'+LOB({id:'caillou'},30)+' Coule</button></div>'}`;
   say(T('Touche un objet pour le jeter dans l\'eau !','Choisis un objet, prédis s\'il flotte ou coule, puis regarde.'),T(undefined,false));
 }
 $('lWork').addEventListener('pointerup',async e=>{
@@ -4819,13 +4842,13 @@ $('lWork').addEventListener('pointerup',async e=>{
   const pb=e.target.closest('[data-p]');
   if(pb&&FL.pick){const o=FLOAT_OBJ.find(x=>x.id===FL.pick);$('predict').classList.add('hidden');dropObj(o,+pb.dataset.p);return;}
   const b=e.target.closest('.fobj');if(!b)return;const o=FLOAT_OBJ.find(x=>x.id===b.dataset.o);sfx.click();
-  if(isA())dropObj(o,null);else{FL.pick=o.id;$('predN').textContent=o.e+' '+o.n+' :';$('predict').classList.remove('hidden');}
+  if(isA())dropObj(o,null);else{FL.pick=o.id;$('predN').textContent=o.n+' :';$('predict').classList.remove('hidden');}
 });
 async function dropObj(o,pred){
   FL.busy=true;
   try{
     const L=L_(),box=$('tankObj');if(!box)return;
-    box.innerHTML=`<div class="tobj">${o.e}</div>`;const el=box.firstChild;
+    box.innerHTML=`<div class="tobj">${LOB(o,80)}</div>`;const el=box.firstChild;
     el.animate([{transform:'translateY(-260px)'},{transform:'translateY(40px)'}],{duration:500,easing:'ease-in',fill:'forwards'});
     await sleep(480);if(S.screen!=='s-labo'||LS.tab!=='flotte'||!$('tank'))return;
     sfx.splash();burst($('tank'),['💦'],3,80);
@@ -4856,9 +4879,9 @@ const MG={stuck:{}};
 function aimantStart(){
   MG.stuck={};
   $('lWork').innerHTML=`<div class="lhead"><span class="lx">${T('Promène l\'aimant : quels objets viennent se coller ?',"Promène l'aimant au-dessus des objets. Lesquels sont attirés ?")}</span></div>
-  <div class="table" id="magTable">${MAG_OBJ.map((o,i)=>`<div class="mobj" data-o="${o.id}" style="left:${80+(i%5)*190}px;top:${110+Math.floor(i/5)*190}px"><span>${o.e}</span><small>${o.n}</small></div>`).join('')}
+  <div class="table" id="magTable">${MAG_OBJ.map((o,i)=>`<div class="mobj" data-o="${o.id}" style="left:${80+(i%5)*190}px;top:${110+Math.floor(i/5)*190}px"><span>${LOB(o,64)}</span><small>${o.n}</small></div>`).join('')}
   <div class="magnet" id="magnet" style="left:460px;top:20px"><svg viewBox="0 0 120 120"><path d="M20 10 h28 v60 a12 12 0 0 0 24 0 v-60 h28 v60 a40 40 0 0 1 -80 0z" fill="#e2263e" stroke="#7d1020" stroke-width="4"/><rect x="20" y="10" width="28" height="22" fill="#c9d2e3"/><rect x="72" y="10" width="28" height="22" fill="#c9d2e3"/></svg></div></div>
-  <div class="lfoot"><button class="btn b-grey" id="magReset">🔄 Tout reposer</button></div>`;
+  <div class="lfoot"><button class="btn b-grey" id="magReset">${IC('cycle')} Tout reposer</button></div>`;
   say(T('Promène l\'aimant avec ton doigt : qu\'est-ce qui se colle ?','Promène l\'aimant au-dessus des objets. Devine d\'abord lesquels seront attirés !'));
   const mg=$('magnet');
   dragEl(mg,{onMove:()=>{
