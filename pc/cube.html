@@ -10,31 +10,28 @@
 <script src="version.js"></script>
 <script src="famille.js"></script>
 <title>Le Cube de Rafael</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
 <style>
 /* Layout: one narrow column; a level path on the home screen, one level card at a time */
 :root {
-  --bg: #EEF1F6;
+  --bg: #FFF7EC;
   --surface: #FFFFFF;
-  --surface-2: #F5F7FB;
-  --ink: #1A1E2C;
-  --muted: #5C6378;
-  --line: #D7DCE6;
+  --surface-2: #F7F3FC;
+  --ink: #3B2F5C;
+  --muted: #6C6188;
+  --line: #E2D9F0;
   --red: #E0363A;
-  --orange: #FF5F00;
-  --yellow: #FFE234;
+  --orange: #FF7A59;
+  --yellow: #FFD23A;
   --green: #189A55;
-  --blue: #2259E0;
+  --blue: #4C8DFF;
   --white: #FFFFFF;
   --accent: var(--blue);
   --good: #189A55;
   --bad: #D3343A;
-  --shadow: 0 2px 0 #C9CFDB;
-  --f-display: "Fredoka", "Nunito", system-ui, sans-serif;
-  --f-body: "Nunito", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --shadow: 0 3px 0 #D9D2E8;
+  --f-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, -apple-system, sans-serif;
+  --f-body: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -168,6 +165,17 @@ ul.tips { margin: 0; padding-left: 20px; display: flex; flex-direction: column; 
 .badge span { color: var(--muted); font-size: .85rem; font-weight: 700; }
 .times { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--f-mono); font-size: .9rem; }
 .times li { background: var(--surface-2); border-radius: 8px; padding: 3px 8px; }
+.kc-ribbon { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow); }
+.kc-ribbon svg { width: 48px; height: 54px; flex: none; }
+.kc-ribbon p { font-size: .92rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.ghost-box { background: var(--surface-2); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.ghost-top { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 800; }
+.ghost-bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.ghost-bar > i { display: block; height: 100%; background: var(--good); transition: width .12s linear; }
+.ghost-bar.over > i { background: var(--orange); }
+.ghost-delta { font-weight: 800; text-align: center; font-size: .95rem; }
+.ghost-delta.good { color: var(--good); }
+.ghost-delta.bad { color: var(--orange); }
 
 .home { background: none; align-self: flex-start; color: var(--muted); font-weight: 700; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
 
@@ -305,8 +313,8 @@ button.chip.now { border-color: var(--accent); background: color-mix(in srgb, va
 .notasel button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: .9rem; }
 .notasel button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 /* cibles tactiles d'au moins 44 px (doigts d'enfants) */
-.back, .home, .seg button, .tempo button, .notasel button { min-height: 44px; min-width: 44px; }
-.home { display: inline-flex; align-items: center; }
+.back, .home, .seg button, .tempo button, .notasel button, .link { min-height: 44px; min-width: 44px; }
+.home, .link { display: inline-flex; align-items: center; }
 .mnemo { width: 100%; border-collapse: collapse; }
 .mnemo td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .mnemo td:first-child { font-family: var(--f-mono); font-weight: 700; font-size: 1.3rem; width: 52px; }
@@ -505,11 +513,13 @@ const LEVELS = [
 ];
 
 const FAM = window.FAM || { id: "", a: "Nana", r: "Raf", rf: "Rafael", ages: 1 };
+const isGirl = () => (view && (view.screen === "nmap" || view.screen === "ngame")) || !!FAM.girl;
+const G = (m, f) => isGirl() ? f : m;
 const KEY = FAM.id ? "cube-" + FAM.id + "-grand-v1" : "cube-rafael-v1";
 if (FAM.id) document.title = "Le Cube de " + FAM.rf;
 let S = load();
 let view = { screen: "who" };
-let quiz = null, drill = null, timer = null;
+let quiz = null, drill = null, timer = null, userSpeed = 900;
 
 function blankLevel() { return { quiz: false, drills: {}, streak: 0, best: null, recog: false, tempo: {} }; }
 function blank() { return { levels: LEVELS.map(blankLevel), unlockAll: false, solves: [], splits: null, rev: null }; }
@@ -743,8 +753,17 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 const inv = m => m.endsWith("'") ? m[0] : m + "'";
 const art = c => (/^[aeiou]/.test(c) ? "l'" : "le ") + c;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+let CVOICE = null;
+function pickCVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  CVOICE = vs.find(v => /^fr[-_]FR/i.test(v.lang) && /Am[eé]lie|Audrey|Marie|Aur[eé]lie/i.test(v.name))
+    || vs.find(v => /^fr[-_]FR/i.test(v.lang))
+    || vs.find(v => /^fr/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickCVoice(); speechSynthesis.onvoiceschanged = pickCVoice; }
 function say(t) {
-  try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = .88; speechSynthesis.speak(u); } catch (e) {}
+  try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; if (CVOICE) u.voice = CVOICE; u.rate = .88; speechSynthesis.speak(u); } catch (e) {}
 }
 const sayMove = (m, pre = "") => { const i = mInfo(m); say(`${pre}${art(i.col)}, ${i.dir}.`); };
 function starSVG(on) {
@@ -919,7 +938,7 @@ async function nGood(praise) {
     if (NG.L) { const t = dayKey(); if (!NS.rev || NS.rev.date !== t) NS.rev = { date: t, days: (NS.rev ? NS.rev.days : 0) + 1 }; nsave(); render(); say("Bravo " + FAM.a + " ! La révision du jour est faite !"); return; }
     NS.done[NG.level] = true; nsave(); render(); say("Bravo " + FAM.a + " ! Tu as gagné une étoile !"); return;
   }
-  NG.prompt = praise || rand(["Bravo !", "Super !", "Génial !", "Trop fort !"]); render(); say(NG.prompt);
+  NG.prompt = praise || rand(["Bravo !", "Super !", "Génial !", G("Trop fort !", "Trop forte !")]); render(); say(NG.prompt);
   const g = NG, r = NG.r; NG.ready = false;
   await sleep(praise ? 2300 : 1300); if (view.screen === "ngame" && NG === g && NG.r === r && !NG.win) nNext();
 }
@@ -942,6 +961,12 @@ async function nPick(m) {
   let exp = NG.sol[idx];
   // un tour fait deux fois peut se réparer dans les deux sens (deux fois l'orange vers le haut = deux fois vers le bas)
   if (m !== exp && m === inv(exp) && NG.sol[idx + 1] === exp) { NG.sol[idx] = m; NG.sol[idx + 1] = m; exp = m; }
+  // mode détective : deux faces opposées (R/L, U/D, F/B) commutent, accepter l'un ou l'autre ordre
+  const OPP = { R: "L", L: "R", U: "D", D: "U", F: "B", B: "F" };
+  if (m !== exp && NG.mode === "hide" && idx + 1 < NG.sol.length && NG.sol[idx + 1] === m && OPP[exp[0]] === m[0]) {
+    [NG.sol[idx], NG.sol[idx + 1]] = [NG.sol[idx + 1], NG.sol[idx]];
+    exp = m;
+  }
   NG.taps.push(m); NG.ready = false; render();
   await RC.play([m]);
   if (NG !== g || NG.r !== r) return;
@@ -1044,15 +1069,34 @@ function needCube() { if (!cubeLib) cubeLib = window.Cube ? Promise.resolve() : 
 let worker = null, workerFailed = false, mainSolver = null;
 function getWorker() {
   if (!USE_WORKER || workerFailed || typeof Worker === "undefined") return null;
-  if (!worker) { try { worker = new Worker("solver-worker.js"); worker.postMessage({ cmd: "init" }); } catch (e) { workerFailed = true; worker = null; } }
+  if (!worker) {
+    try {
+      worker = new Worker("solver-worker.js");
+      worker.onerror = () => { workerFailed = true; try { worker.terminate(); } catch (_) {} worker = null; };
+      worker.postMessage({ cmd: "init" });
+    } catch (e) { workerFailed = true; worker = null; }
+  }
   return worker;
 }
 function solveState(state) {
   const w = getWorker();
   if (w) return new Promise((res, rej) => {
-    const on = e => { if (e.data.cmd === "solve") { w.removeEventListener("message", on); res(e.data.sol); } else if (e.data.cmd === "error") { w.removeEventListener("message", on); rej(e.data.msg); } };
+    let settled = false;
+    const fallback = () => {
+      if (settled) return;
+      settled = true; clearTimeout(tm);
+      w.removeEventListener("message", on);
+      workerFailed = true; try { w.terminate(); } catch (_) {} worker = null;
+      solveState(state).then(res, rej);
+    };
+    const on = e => {
+      if (settled) return;
+      if (e.data.cmd === "solve") { settled = true; clearTimeout(tm); w.removeEventListener("message", on); res(e.data.sol); }
+      else if (e.data.cmd === "error") { settled = true; clearTimeout(tm); w.removeEventListener("message", on); rej(e.data.msg); }
+    };
+    const tm = setTimeout(fallback, 15000);
     w.addEventListener("message", on);
-    w.onerror = () => { workerFailed = true; worker = null; solveState(state).then(res, rej); };
+    w.addEventListener("error", fallback, { once: true });
     w.postMessage({ cmd: "solve", state });
   });
   if (!mainSolver) mainSolver = needCube().then(() => window.Cube.initSolver ? null : loadScript(SOLVER_BASE + "solve.js")).then(() => new Promise(r => setTimeout(() => { window.Cube.initSolver(); r(); }, 50)));
@@ -1123,7 +1167,7 @@ function renderSolver() {
     let card;
     if (!cur) {
       const nx = Q[0], i = mInfo(nx.m);
-      card = `<div class="mcard start">${faceIcon(nx.m)}<div><div class="mc">Prêt ? Le premier coup tourne <span class="sw" style="background:${i.hex}"></span>${esc(art(i.col))}.</div><div class="md">Touche « Montre-moi ».</div></div></div>`;
+      card = `<div class="mcard start">${faceIcon(nx.m)}<div><div class="mc">${FAM.girl ? "Prête ?" : SV.from === "map" ? "Prêt ?" : "On commence ?"} Le premier coup tourne <span class="sw" style="background:${i.hex}"></span>${esc(art(i.col))}.</div><div class="md">Touche « Montre-moi ».</div></div></div>`;
     } else {
       const i = mInfo(cur.m);
       card = `<div class="mcard" style="border-color:${i.hex}">${faceIcon(cur.m)}<div>
@@ -1156,7 +1200,7 @@ function renderSolver() {
     + `<button class="pcol erase ${SV.paint === "X" ? "on" : ""}" data-spaint="X" aria-label="Gomme">⌫</button>`;
   const tool = SV.paint === "X" ? "Gomme : touche une case pour la vider." : `<i style="background:${FHEX[SV.paint]}"></i>Couleur ${FNAME[SV.paint]} : touche une case pour la changer.`;
   const next = FORDER[(FORDER.indexOf(f) + 1) % 6];
-  return `${top}<header class="hero"><h2>Recopie ton cube</h2><p>Choisis une couleur, puis touche les cases. Tu t\'es trompé ? Touche la case avec la bonne couleur, ou prends la gomme ⌫. Le centre ne bouge jamais : il donne le nom de la face.</p></header>
+  return `${top}<header class="hero"><h2>Recopie ton cube</h2><p>Choisis une couleur, puis touche les cases. ${FAM.girl ? "Tu t'es trompée ?" : SV.from === "map" ? "Tu t'es trompé ?" : "Une erreur ?"} Touche la case avec la bonne couleur, ou prends la gomme ⌫. Le centre ne bouge jamais : il donne le nom de la face.</p></header>
     <div class="ftabs">${tabs}</div>
     <section class="card"><p><strong>Face ${FNAME[f]} (${FWHERE[f]}).</strong> ${esc(FTIP[f])}</p>
       <p class="tool">${tool}</p>
@@ -1168,11 +1212,13 @@ function renderSolver() {
     <section class="card"><span class="label">Tout le cube</span>${net}
       ${SV.err ? `<p class="err">${esc(SV.err)}</p>` : ""}
       ${SV.coach != null ? renderCoach() : SV.thinking ? `<div class="row" style="align-items:center;justify-content:center"><div class="spin"></div><strong>Je réfléchis…</strong></div>` : `<div class="row"><button class="btn good bigbtn" data-ssolve="1">💡 Un indice</button><button class="btn ghost bigbtn" data-sfull="1">Toute la solution</button></div>`}
-      <div class="row"><button class="btn ${SV.sure ? "bad" : "ghost"}" data-sclear="1">${SV.sure ? "Sûr ? Touche encore" : "Tout effacer"}</button><button class="btn ghost" data-sdemo="1">Exemple mélangé</button></div>
+      <div class="row"><button class="btn ${SV.sure ? "bad" : "ghost"}" data-sclear="1">${SV.sure ? (FAM.girl ? "Sûre ? Touche encore" : SV.from === "map" ? "Sûr ? Touche encore" : "Effacer ? Touche encore") : "Tout effacer"}</button><button class="btn ghost" data-sdemo="1">Exemple mélangé</button></div>
     </section>`;
 }
 async function svSolve(full) {
-  SV.err = ""; await needCube();
+  SV.err = "";
+  try { await needCube(); }
+  catch (e) { SV.err = "Impossible de charger le moteur du cube. Recharge la page."; return render(); }
   const str = svString(), msg = validate(str);
   if (msg) { SV.err = msg; return render(); }
   if (!full) { try { SV.coach = coachStage(str); } catch (e) { SV.coach = null; } if (SV.coach != null) return render(); }
@@ -1207,7 +1253,7 @@ function renderRecog() {
   const top = `<div class="top"><button class="back" data-go="${RG.level}">← Niveau ${RG.level}</button><span class="qcount">${done ? "Fini" : `Cube ${RG.idx + 1} / ${RG.total}`}</span></div>`;
   if (done) {
     const ok = RG.score >= RG.total - 1;
-    return `${top}<section class="card"><h2>${ok ? "Œil de champion !" : "Presque !"}</h2><p>${RG.score} bonne${RG.score > 1 ? "s" : ""} réponse${RG.score > 1 ? "s" : ""} sur ${RG.total}.${ok ? "" : " Il en faut au moins " + (RG.total - 1) + "."}</p>
+    return `${top}<section class="card"><h2>${ok ? `Œil de ${G("champion", "championne")} !` : "Presque !"}</h2><p>${RG.score} bonne${RG.score > 1 ? "s" : ""} réponse${RG.score > 1 ? "s" : ""} sur ${RG.total}.${ok ? "" : " Il en faut au moins " + (RG.total - 1) + "."}</p>
       <div class="row"><button class="btn" data-go="${RG.level}">Retour au niveau</button><button class="btn ghost" data-recog="1">Rejouer</button></div></section>`;
   }
   const opts = RG.opts.map((f, k) => {
@@ -1219,14 +1265,26 @@ function renderRecog() {
     ${RG.picked != null ? `<p class="feedback ${RG.opts[RG.picked] === RG.ans ? "good" : "bad"}">${RG.opts[RG.picked] === RG.ans ? "Bien vu ! Regarde-la réparer le cube." : `C'était « ${esc(RG.ans.name)} ». Regarde-la réparer le cube.`}</p>
     <button class="btn" data-rnext="1">Cube suivant</button>` : ""}</section>`;
 }
-/* Coach du solveur : à quelle étape de la méthode de Raf en est ce cube ? */
-function coachStage(str) {
+/* Coach du solveur : à quelle étape de la méthode de Raf (débutant ou express) en est ce cube ? */
+function prefersExpress() {
+  return levelDone(8) || S.levels.slice(10).some(l => l && (l.quiz || l.streak > 0 || Object.keys(l.drills || {}).length > 0));
+}
+function coachStage(str, preferExpress) {
+  const exp = preferExpress !== undefined ? !!preferExpress : prefersExpress();
   const C = window.Cube; let c = C.fromString(str);
   const ok = (idx, o) => idx.every(i => (o === "e" ? c.ep[i] === i && c.eo[i] === 0 : c.cp[i] === i && c.co[i] === 0));
   if (!ok([4, 5, 6, 7], "e")) return 2;
-  if (!ok([4, 5, 6, 7], "c")) return 3;
+  if (!ok([4, 5, 6, 7], "c")) return exp ? 10 : 3;
   if (!ok([8, 9, 10, 11], "e")) return 4;
-  if (![0, 1, 2, 3].every(i => c.eo[i] === 0)) return 5;
+  if (![0, 1, 2, 3].every(i => c.eo[i] === 0)) return exp ? 11 : 5;
+  if (exp) {
+    if (![0, 1, 2, 3].every(i => c.co[i] === 0)) return 12;
+    let ca = null;
+    for (let k = 0; k < 4; k++) { const t = c.clone(); for (let j = 0; j < k; j++) t.move("U"); if ([0, 1, 2, 3].every(i => t.cp[i] === i)) { ca = t; break; } }
+    if (!ca) return 13;
+    if (![0, 1, 2, 3].every(i => ca.ep[i] === i)) return 14;
+    return 9;
+  }
   let aligned = null;
   for (let k = 0; k < 4; k++) { const t = c.clone(); for (let j = 0; j < k; j++) t.move("U"); if ([0, 1, 2, 3].every(i => t.ep[i] === i)) { aligned = t; break; } }
   if (!aligned) return 6;
@@ -1235,14 +1293,16 @@ function coachStage(str) {
   if ([0, 1, 2, 3].every(i => c.co[i] === 0)) return 9;
   return 8;
 }
+function kicuitMiniSVG() {
+  return `<svg viewBox="0 0 100 114" aria-hidden="true"><path d="M50 10 V24" stroke="#3b2f5c" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ffd23a" stroke="#3b2f5c" stroke-width="3"/><path d="M24 38 C20 20 40 16 50 22 C60 16 80 20 76 38 Z" fill="#fff" stroke="#3b2f5c" stroke-width="3.5" stroke-linejoin="round"/><rect x="18" y="34" width="64" height="44" rx="18" fill="#eef3fc" stroke="#3b2f5c" stroke-width="3.8"/><rect x="26" y="42" width="48" height="28" rx="11" fill="#1d2744"/><circle cx="40" cy="54" r="4.2" fill="#5ff2df"/><circle cx="60" cy="54" r="4.2" fill="#5ff2df"/><path d="M43 62 Q50 67 57 62" fill="none" stroke="#5ff2df" stroke-width="3" stroke-linecap="round"/><rect x="30" y="80" width="40" height="26" rx="12" fill="#dce5f6" stroke="#3b2f5c" stroke-width="3.5"/><circle cx="50" cy="93" r="6" fill="#ff7a59" stroke="#3b2f5c" stroke-width="2.2"/></svg>`;
+}
 function renderCoach() {
   const i = SV.coach;
-  if (i === 9) return `<div class="coach"><span class="label">Indice</span><h3>Presque fini !</h3><p>Tout est rangé : il reste juste à tourner le haut (le jaune) jusqu'à ce que les couleurs des côtés soient alignées.</p>
+  if (i === 9) return `<div class="coach"><div class="kc-ribbon" style="margin-bottom:8px">${kicuitMiniSVG()}<div><span class="label">Coach Kicuit · Indice</span><p><strong>Presque fini !</strong></p></div></div><p>Tout est rangé : il reste juste à tourner le haut (le jaune) jusqu'à ce que les couleurs des côtés soient alignées.</p>
     <div class="row"><button class="btn ghost" data-sfull="1">Montre-moi</button></div></div>`;
   const L = LEVELS[i];
   const forms = L.formulas.map(f => `<div><strong>${esc(f.name)}</strong>${chunked(f, m => chip(m))}</div>`).join("");
-  return `<div class="coach"><span class="label">Indice de la méthode</span>
-    <h3>Tu en es au niveau ${i} : ${esc(L.name)}</h3>
+  return `<div class="coach"><div class="kc-ribbon" style="margin-bottom:8px">${kicuitMiniSVG()}<div><span class="label">Coach Kicuit · Indice de la méthode</span><p>Tu en es au niveau ${i} : <strong>${esc(L.name)}</strong></p></div></div>
     ${i === 2 ? "<p>Pas encore de croix blanche en bas : fais d'abord la marguerite (niveau 1), puis la croix.</p>" : ""}
     <ul class="tips">${L.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     ${forms}
@@ -1312,7 +1372,7 @@ const DSTEPS = [
   { t: "Protège tes pétales", c: "protect", need: 3,
     why: "La place juste au-dessus est déjà prise par un pétale. Tourne d'abord le haut (U) pour la libérer, sinon ce pétale tombe." },
   { t: "Marguerite complète", c: "full", need: 1,
-    why: "Fais les 4 pétales tout seul. Bloqué ? Le bouton indice te dit quelle arête prendre et quel coup faire." }
+    why: () => `Fais les 4 pétales ${G("tout seul. Bloqué", "toute seule. Bloquée")} ? Le bouton indice te dit quelle arête prendre et quel coup faire.` }
 ];
 let DS = null;
 function dGen(c) {
@@ -1421,7 +1481,7 @@ function renderDaisy() {
   const dots = `<div class="dots">${Array.from({ length: D.need }, (_, k) => `<i class="${k < DS.score ? "on" : ""}"></i>`).join("")}</div>`;
   const finished = DS.done && DS.score >= D.need;
   const keys = D_PAD.map(m => `<button class="${keyCls()}" data-dmv="${m}" ${DS.busy || DS.done ? "disabled" : ""}>${mvInner(m)}</button>`).join("");
-  return `${top}<header class="hero"><h2>${esc(D.t)}</h2><p>${esc(D.why)}</p></header>${dots}
+  return `${top}<header class="hero"><h2>${esc(D.t)}</h2><p>${esc(typeof D.why === "function" ? D.why() : D.why)}</p></header>${dots}
     <section class="card">
       <div class="top"><span class="label">Pétales : ${p} / 4</span>${DS.target && !DS.done ? `<span class="pill go">Arête en rose</span>` : ""}</div>
       <div class="vslot"></div>
@@ -1467,7 +1527,7 @@ function renderLetters() {
     const ok = LT.score >= 8, both = S.letters && S.letters.a && S.letters.b;
     return `${top}<section class="card"><h2>${ok ? "Code déchiffré !" : "Presque !"}</h2><p>${LT.score} bonnes réponses sur ${LT.total}.${ok ? "" : " Il en faut 8."}</p>
       ${ok && both && nota() === "mots" ? `<p>Tu connais les lettres dans les deux sens. Essaie l'affichage « Mots + lettres » : tu peux revenir aux mots quand tu veux.</p><button class="btn good" data-nota="mixte">Passer à « Mots + lettres »</button>` : ""}
-      ${ok && both && nota() === "mixte" ? `<p>Prêt pour les lettres seules, comme les champions ?</p><button class="btn good" data-nota="lettres">Passer aux « Lettres »</button>` : ""}
+      ${ok && both && nota() === "mixte" ? `<p>${G("Prêt", "Prête")} pour les lettres seules, comme les champions ?</p><button class="btn good" data-nota="lettres">Passer aux « Lettres »</button>` : ""}
       <div class="row"><button class="btn" data-go="0">Retour au niveau 0</button><button class="btn ghost" data-ltgo="${LT.mode}">Rejouer</button></div></section>`;
   }
   const answered = LT.picked != null;
@@ -1526,8 +1586,9 @@ function renderMap() {
     <div class="top"><span class="label">Ta progression</span><strong>${n} / ${LEVELS.length} niveaux</strong></div>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${LEVELS.length}" aria-valuenow="${n}"><span style="width:${(n / LEVELS.length) * 100}%"></span></div>
   </section>
+  <div class="kc-ribbon">${kicuitMiniSVG()}<p>${n === 0 ? `Bip bip ${FAM.rf} ! Prêt${G("", "e")} pour ton premier niveau ? Ton trophée Cube brillera sur la Maison de Kicuit !` : `Bravo ${FAM.rf} ! ${n} niveau${n > 1 ? "x" : ""} validé${n > 1 ? "s" : ""} : ton trophée Rubik's Cube brille sur la Maison !`}</p></div>
   ${revPool().length ? `<button class="node" data-rraf="1" style="--c: var(--yellow)"><span class="num light">☀</span><span><span class="name">Révision du jour</span><br><span class="sub">Une formule déjà apprise, de mémoire</span></span>${revBadge(S.rev)}</button>` : ""}
-  <button class="node" data-go="solver" style="--c: var(--green)"><span class="num">?</span><span><span class="name">Le solveur</span><br><span class="sub">Bloqué ? Un indice de ta méthode, ou toute la solution</span></span><span class="pill go">Ouvrir</span></button>
+  <button class="node" data-go="solver" style="--c: var(--green)"><span class="num">?</span><span><span class="name">Le solveur</span><br><span class="sub">${G("Bloqué", "Bloquée")} ? Un indice de ta méthode, ou toute la solution</span></span><span class="pill go">Ouvrir</span></button>
   ${notaCard()}
   <nav class="path" aria-label="Niveaux">${nodes}
     <button class="node" data-go="chrono" ${final ? "" : "disabled"} style="--c: var(--blue)">
@@ -1562,7 +1623,7 @@ function renderLevel(i) {
   <div class="top"><button class="back" data-go="map">← Carte</button><span class="label">Niveau ${i}</span></div>
   <header class="hero"><h2>${esc(L.name)}</h2><p>${esc(L.sub)}</p></header>
   <div class="steps">${stepsHtml}</div>
-  ${levelDone(i) ? `<p class="celebrate">Niveau gagné ! ${i === 8 ? "Le mode chrono, le niveau bonus et la méthode express sont ouverts." : i === 9 ? "Tu maîtrises la croix directe !" : i < LEVELS.length - 1 ? "Le niveau " + (i + 1) + " est ouvert." : "Moins de 2 minutes : tu es un vrai speedcubeur !"}</p>` : ""}
+  ${levelDone(i) ? `<p class="celebrate">Niveau gagné ! ${i === 8 ? "Le mode chrono, le niveau bonus et la méthode express sont ouverts." : i === 9 ? "Tu maîtrises la croix directe !" : i < LEVELS.length - 1 ? "Le niveau " + (i + 1) + " est ouvert." : `Moins de 2 minutes : tu es ${G("un vrai speedcubeur", "une vraie speedcubeuse")} !`}</p>` : ""}
   ${timer ? `<section class="card defi"><strong>Mode défi : le tuto est caché.</strong><p style="color:var(--muted);margin:0">Arrête le chrono pour le revoir.</p></section>` : `
   <section class="card"><span class="label">Rappel</span><ul class="tips">${L.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
   ${i === 0 ? lettersCard() : ""}
@@ -1644,9 +1705,9 @@ function splitsHTML() {
 function renderChrono() {
   const best = S.solves.length ? Math.min(...S.solves) : null;
   const badges = [
-    ["Apprenti", "Finir le cube", best != null],
+    [G("Apprenti", "Apprentie"), "Finir le cube", best != null],
     ["Rapide", "Moins de 5 minutes", best != null && best < 300000],
-    ["Champion", "Moins de 2 minutes", best != null && best < 120000],
+    [G("Champion", "Championne"), "Moins de 2 minutes", best != null && best < 120000],
     ["Maître", "Moins de 1 minute", best != null && best < 60000]
   ].map(([n, d, on]) => `<div class="badge ${on ? "on" : ""}"><b>${n}</b><span>${d}</span></div>`).join("");
   const last = S.solves.slice(-8).reverse().map(t => `<li>${fmt(t)}</li>`).join("");
@@ -1655,6 +1716,8 @@ function renderChrono() {
     <section class="card"><span class="label">Mélange</span>${scrHTML(view.scr)}
       <button class="link" data-newscr="1" style="align-self:flex-start">Autre mélange</button>
       <div class="clock" id="clock">${fmt(timer ? performance.now() - timer.t0 : 0)}</div>
+      ${best != null ? `<div class="ghost-box" id="cGhost"><div class="ghost-top"><span>👻 Fantôme de record</span><span id="cGhostTxt">${timer ? "En course…" : "Cible : " + fmt(best)}</span></div><div class="ghost-bar" id="cGhostBar"><i style="width:${timer ? Math.min(100, (performance.now() - timer.t0) / best * 100).toFixed(1) : 0}%"></i></div></div>` : ""}
+      ${view.ghostDelta ? `<div class="ghost-delta ${view.ghostDelta.ok ? "good" : "bad"}">${esc(view.ghostDelta.txt)}</div>` : ""}
       ${timer && (timer.splits || []).length < 3 ? `<button class="btn ghost bigbtn" id="csplit">Étape finie : ${["croix blanche", "premier étage", "deuxième couronne"][(timer.splits || []).length]} ✓</button>` : ""}
       <button class="btn" id="cstart">${timer ? "Stop : cube fini !" : "Lancer le chrono"}</button>
       <p style="color:var(--muted);font-size:.9rem">Touche « Étape finie » à la fin de chaque étape : tu verras laquelle te prend le plus de temps.</p>
@@ -1716,7 +1779,7 @@ document.addEventListener("click", e => {
     const keep = SV.from, ch = []; FL.forEach(f => SV.faces[f].forEach((c, k) => { if (k !== 4 && c) ch.push([f, k, c]); }));
     SV = svNew(); SV.from = keep; if (ch.length) SV.hist.push(ch); return render();
   }
-  if (d.sdemo) { SV.coach = null; needCube().then(() => { const str = window.Cube.random().asString(), ch = []; FL.forEach((f, i) => { SV.faces[f].forEach((c, k) => ch.push([f, k, c])); SV.faces[f] = str.slice(i * 9, i * 9 + 9).split(""); }); SV.hist.push(ch); SV.err = ""; render(); }); return; }
+  if (d.sdemo) { SV.coach = null; needCube().then(() => { const str = window.Cube.random().asString(), ch = []; FL.forEach((f, i) => { SV.faces[f].forEach((c, k) => ch.push([f, k, c])); SV.faces[f] = str.slice(i * 9, i * 9 + 9).split(""); }); SV.hist.push(ch); SV.err = ""; render(); }).catch(() => { SV.err = "Impossible de charger le moteur du cube."; render(); }); return; }
   if (d.ssolve) { svSolve(); return; }
   if (d.snext) { if (RC.busy || SV.step >= SV.steps.length) return; const st = SV.steps[SV.step]; SV.step++; svGuide(); render(); svSay(st); RC.play([st.m]); return; }
   if (d.sreplay) { if (RC.busy || !SV.step) return; const st = SV.steps[SV.step - 1]; svGuide(); RC.apply([inv(st.m)]); svSay(st); RC.play([st.m]); return; }
@@ -1761,7 +1824,7 @@ document.addEventListener("click", e => {
     const [k, key, ms] = d.tempo.split(":"), f = LEVELS[view.level].formulas[Number(k)], row = b.closest(".formrow");
     view.tempoAsk = null; RC.reset(); RC.setSpeed(Number(ms));
     row.querySelectorAll("[data-tempo]").forEach(x => x.disabled = true);
-    RC.play(f.seq, j => { row.querySelectorAll("button.chip").forEach((x, n) => x.classList.toggle("now", n === j)); if (j < 0) { RC.setSpeed(900); view.tempoAsk = { f: Number(k), key }; render(); } });
+    RC.play(f.seq, j => { row.querySelectorAll("button.chip").forEach((x, n) => x.classList.toggle("now", n === j)); if (j < 0) { RC.setSpeed(userSpeed); view.tempoAsk = { f: Number(k), key }; render(); } });
     return;
   }
   if (d.tempook) {
@@ -1781,8 +1844,8 @@ document.addEventListener("click", e => {
     RC.play(f.seq, k => { row.querySelectorAll("button.chip").forEach((x, j) => x.classList.toggle("now", j === k)); });
     return;
   }
-  if (d.reset) { RC.reset(); return; }
-  if (d.speed) { RC.setSpeed(Number(d.speed)); document.getElementById("app").querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); return; }
+  if (d.reset) { RC.reset(); RC.setSpeed(userSpeed); view.tempoAsk = null; return render(); }
+  if (d.speed) { userSpeed = Number(d.speed); RC.setSpeed(userSpeed); document.getElementById("app").querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); return; }
   if (d.go !== undefined) { if (view.screen === "level" && d.go !== String(view.level)) RC.reset(); return go(d.go); }
   if (b.id === "unlock") { S.unlockAll = !S.unlockAll; save(); return render(); }
   if (d.quiz) { const lv = view.level ?? quiz.level; quiz = { level: lv, idx: 0, score: 0, picked: null, perm: LEVELS[lv].quiz.map(q => shuffle(q.a.map((_, k) => k))) }; view = { screen: "quiz" }; return render(); }
@@ -1832,12 +1895,36 @@ document.addEventListener("click", e => {
   if (b.id === "tstart" || b.id === "cstart") {
     if (timer) {
       const t = performance.now() - timer.t0, timer0 = timer; stopTimer();
-      if (b.id === "cstart") { S.solves.push(t); const sp = timer0 && timer0.splits || []; S.splits = sp.length === 3 ? [...sp, t] : null; save(); view.scr = scramble(); }
+      if (b.id === "cstart") {
+        const prevBest = S.solves.length ? Math.min(...S.solves) : null;
+        S.solves.push(t); const sp = timer0 && timer0.splits || []; S.splits = sp.length === 3 ? [...sp, t] : null; save(); view.scr = scramble();
+        if (prevBest != null) {
+          const diff = (t - prevBest) / 1000;
+          view.ghostDelta = diff <= 0
+            ? { ok: true, txt: `🏆 Nouveau record ! (${Math.abs(diff).toFixed(1).replace(".", ",")} s d'avance sur le fantôme)` }
+            : { ok: false, txt: `Fantôme : +${diff.toFixed(1).replace(".", ",")} s par rapport à ton record (${fmt(prevBest)})` };
+        } else {
+          view.ghostDelta = { ok: true, txt: `Premier record enregistré : ${fmt(t)} ! Ton fantôme est prêt.` };
+        }
+      }
       else view.lastTime = t;
       return render();
     }
+    view.ghostDelta = null;
     timer = { t0: performance.now() };
-    timer.int = setInterval(() => { const c = document.getElementById("clock"); if (c && timer) c.textContent = fmt(performance.now() - timer.t0); }, 100);
+    timer.int = setInterval(() => {
+      if (!timer) return;
+      const el = performance.now() - timer.t0;
+      const c = document.getElementById("clock"); if (c) c.textContent = fmt(el);
+      const gb = document.getElementById("cGhostBar"), gt = document.getElementById("cGhostTxt");
+      const best = S.solves.length ? Math.min(...S.solves) : null;
+      if (gb && gt && best) {
+        const pct = Math.min(100, el / best * 100);
+        gb.classList.toggle("over", el > best);
+        if (gb.firstElementChild) gb.firstElementChild.style.width = pct.toFixed(1) + "%";
+        gt.textContent = el <= best ? `Avance : −${((best - el) / 1000).toFixed(1).replace(".", ",")} s` : `Retard : +${((el - best) / 1000).toFixed(1).replace(".", ",")} s`;
+      }
+    }, 100);
     return render();
   }
 });

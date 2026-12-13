@@ -7,6 +7,7 @@ for F in pc; do
   rm -rf "$F"; mkdir -p "$F"
   cp index.html kicuit.html cube.html version.js famille.js sw.js solver-worker.js icon-180.png icon-512.png "$F"/
   cp -r vendor "$F"/
+  cp -r js "$F"/
   sed 's/"name":"La Maison de Kicuit"/"name":"Kicuit · Perline et Calypso"/' manifest.webmanifest > "$F"/manifest.webmanifest
 done
 echo "familles copiées : pc"
