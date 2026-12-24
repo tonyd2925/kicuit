@@ -40,7 +40,7 @@
 |---|---|---|
 | 64 | Bugs B1 à B9 et points de pédagogie ; chaque bug devient un test | les scénarios rejoués passent |
 | (échantillon) | 3 dessins du marché : un client, une cagette, l'étal | Anthony valide le style |
-| 65 | Marché : 8 clients, produits, étal, balance, caisse avec décor ; village sorti dans `js/village.js` | 0 emoji au marché |
+| 65 (fait) | Marché : 8 clients, produits, étal, balance, caisse avec décor ; village sorti dans `js/village.js` | 0 emoji au marché |
 | 66 | Rucher : 6 fleurs, tenue, enfumoir, extracteur, pots | 0 emoji au rucher |
 | 67 | Nature : temps, tenues, animaux et aliments, saisons, panneau de l'eau replacé | 0 emoji dans la nature |
 | 68 | Tuyaux et carte du village | 0 emoji dans tout le village (hors particules), vérifié par `check.mjs` |

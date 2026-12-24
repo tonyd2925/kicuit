@@ -1295,32 +1295,42 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .vscr .vkp{display:grid;grid-template-columns:repeat(3,76px);gap:8px;justify-content:center}
 .vscr .vkd{grid-column:1/4;height:50px;border-radius:16px;background:#1a1d2a;color:#7dffa0;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:flex-end;padding:0 14px}
 .vscr .vk{height:54px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #c9d6ee;font-size:30px;font-weight:900;color:var(--ink)}.vscr .vk.ok{grid-column:1/4;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
-/* marché */
-.vscr .vmk{position:absolute;inset:0}
-.vscr .vcl{position:absolute;left:20px;top:20px;width:330px;text-align:center}.vscr .vcle{font-size:130px;line-height:1}.vscr .vcln{font-size:22px;font-weight:900}
-.vscr .vbub{background:#fff;border-radius:24px;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:12px;margin-top:8px}
-.vscr .vord{font-size:34px}.vscr .vord b{display:block;font-size:30px}.vscr .vord.r{font-size:24px;font-weight:900;line-height:1.4}
-.vscr .vmid{position:absolute;left:370px;top:30px;width:380px;height:330px;display:flex;align-items:center;justify-content:center}
-.vscr .vright{position:absolute;left:770px;top:14px;right:14px;bottom:200px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
-.vscr .vstall{position:absolute;left:14px;right:14px;bottom:14px;height:170px;display:flex;gap:10px;justify-content:center;background:linear-gradient(#c4874e,#9a6534);border-radius:24px;padding:14px}
-.vscr .vcrate{flex:1;max-width:170px;border-radius:18px;background:#e8c393;box-shadow:inset 0 -8px 0 #c99b6b;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.vscr .vcrate span{font-size:44px;letter-spacing:-8px}.vscr .vcrate small{font-size:18px;font-weight:900;color:#5a3a1a;margin-top:6px}.vscr .vcrate em{position:absolute;top:6px;right:8px;font-style:normal;font-size:16px;font-weight:900}
-.vscr .vscale{width:300px;cursor:pointer}.vscr .vsplate{min-height:110px;background:#c9d2e3;border-radius:50% 50% 20px 20px/30% 30% 20px 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;padding:10px;font-size:40px}
-.vscr .vsbody{height:110px;background:linear-gradient(#5d6577,#2f3447);border-radius:16px;margin:0 20px;display:flex;align-items:center;justify-content:center}.vscr .vsdisp{background:#1a1d2a;color:#7dffa0;font-size:40px;font-weight:900;padding:6px 20px;border-radius:10px}
-.vscr .vbask{width:300px;min-height:240px;position:relative;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;font-size:52px;padding-bottom:84px}.vscr .vbask>span{position:relative;z-index:2}.vscr .vbaskb{position:absolute;bottom:0;left:0;right:0;font-size:150px;line-height:1;z-index:1;text-align:center}
+/* marché (dessins dans js/village.js) */
+.vscr .vfond{position:absolute;inset:0;width:100%;height:100%}.vscr .vpi{display:inline-block;vertical-align:middle}#s-marche .vright .vq{font-size:20px}
+#s-marche .vwork>*:not(.vfond){z-index:1}
+#s-marche .vcle{position:absolute;left:70px;top:98px;width:240px;height:326px;overflow:hidden;pointer-events:none}.vscr .vcle svg{width:240px;height:326px;display:block;transform-origin:50% 100%}
+.vscr .vjoy svg{animation:vcjoy .5s ease-in-out 3}@keyframes vcjoy{0%,100%{transform:none}40%{transform:translateY(-14px) scale(1.02,.99)}}
+#s-marche .vcln{position:absolute;left:115px;top:384px;width:150px;text-align:center;font-size:20px;font-weight:900;background:#fff;border:3px solid #3b2f5c;border-radius:18px;line-height:30px}
+#s-marche .vbub{position:absolute;left:318px;top:120px;width:236px;background:#fff;border:3px solid #3b2f5c;border-radius:24px;padding:10px 8px;text-align:center}
+#s-marche .vbub::after{content:'';position:absolute;left:14px;bottom:-15px;width:22px;height:22px;background:#fff;border:solid #3b2f5c;border-width:0 0 3px 3px;transform:skewY(-40deg)}
+.vscr .vord b{display:block;font-size:30px;line-height:1.1;margin-bottom:4px}.vscr .vord.r{font-size:20px;font-weight:900;text-align:left;display:flex;flex-direction:column;gap:6px;line-height:1.15}.vscr .vord.r span{display:grid;grid-template-columns:42px 1fr;align-items:center}
+#s-marche .vmid{position:absolute;left:566px;top:134px;width:232px;height:302px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}#s-marche .vmid svg{width:100%;display:block;overflow:visible}
+#s-marche .vright{position:absolute;right:46px;top:120px;width:256px;background:#fff;border:3px solid #3b2f5c;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+#s-marche .vright.vfull{right:12px;top:12px;bottom:12px;width:334px}
+#s-marche .vstall{position:absolute;left:8px;right:8px;top:454px;height:165px;display:flex;justify-content:space-evenly}
+#s-marche .vcrate{position:relative;width:200px;height:165px;background:none;flex:0 1 200px}.vscr .vcrate svg{width:100%;height:100%;overflow:visible;pointer-events:none}.vscr .vcrate em{position:absolute;top:4px;right:2px;font-style:normal;font-size:18px;font-weight:900;color:#3b2f5c;background:#fff;border:3px solid #3b2f5c;border-radius:14px;padding:0 8px}
+#s-marche .vserv{display:flex;align-items:center;gap:6px;z-index:2;border:3px solid #3b2f5c;top:14px;right:20px}#s-marche .vserv .ic{width:30px;height:30px}#s-marche .vright.vfull~.vserv{right:360px}
 .vscr .vchoices{display:flex;flex-direction:column;gap:12px}.vscr .vcho{min-height:84px;padding:6px 14px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #c9d6ee}
-.vscr .vcho.num{display:flex;align-items:center;gap:14px;font-size:40px;color:var(--ink)}.vscr .vcho.num small{font-size:20px;letter-spacing:2px}
-.vscr .vticket{background:#fff;border:3px dashed #c9d2e3;border-radius:12px;padding:8px 12px;font-size:18px;font-weight:800;line-height:1.4}
+#s-marche .vright .vcho{width:300px;min-height:118px;background:#fff7e8;border:3px solid #3b2f5c;box-shadow:0 5px 0 #e3c9a0}
+.vscr .vticket{background:#fff;border:3px dashed #c9d2e3;border-radius:12px;padding:6px 8px;font-size:16px;font-weight:800;line-height:1.5}
 .vscr .vgive{min-height:64px;background:#eef6ff;border-radius:16px;padding:6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}.vscr .vgive i{opacity:.5;font-weight:800}
 .vscr .vcash{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.vscr .vcbtn{background:none}
-.vscr .vright.vfull{bottom:14px}.vscr .vright .frow{display:flex;gap:10px}.vscr .vright .btn{height:64px;font-size:24px;padding:0 20px}
+.vscr .vright .frow{display:flex;gap:10px}.vscr .vright .btn{height:64px;font-size:22px;padding:0 18px}
 /* balance */
-.vscr .vbal{display:flex;height:100%}.vscr .vbalsvg{width:760px;height:100%}.vscr .vbalR{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
-.vscr .vmasses{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.vscr .vmass span{display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w)*.8);min-width:72px;min-height:58px;background:linear-gradient(#c9ced8,#8a91a0);border-radius:10px 10px 4px 4px;color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 #5d6577}
-.vscr .vcubebtn{width:220px;height:120px;border-radius:28px;background:#fff;box-shadow:0 6px 0 #c9d6ee;font-size:40px;font-weight:900;color:var(--ink)}
+#s-marche .vbal{position:absolute;inset:0;display:flex}.vscr .vbalsvg{width:760px;height:622px;flex:none}
+#s-marche .vbalR{position:absolute;right:16px;top:108px;bottom:16px;width:330px;background:#fff;border:3px solid #3b2f5c;border-radius:26px;padding:14px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+.vscr .vmasses{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.vscr .vmass{background:none}.vscr .vmass span{display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w)*.8);min-width:78px;min-height:62px;background:linear-gradient(#ffe9a6,#d9a13a);border:3px solid #3b2f5c;border-radius:12px 12px 6px 6px;color:#3b2f5c;font-weight:900;font-size:19px}
+.vscr .vcubebtn{width:240px;height:130px;border-radius:28px;background:#fff7e8;border:3px solid #3b2f5c;box-shadow:0 6px 0 #e3c9a0;font-size:44px;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px}
 /* caisse */
-.vscr .vcaisse{display:flex;height:100%;align-items:center;justify-content:space-around;padding:20px}.vscr .vcq{flex:1;display:flex;flex-direction:column;gap:20px;align-items:center}
-.vscr .vpic{font-size:64px;min-height:90px}.vscr .vpic s{opacity:.35}.vscr .vnum{font-size:22px;font-weight:900;opacity:.6}.vscr .vscore{position:absolute;right:20px;bottom:14px;font-size:28px}
+#s-marche .vwj{position:absolute;left:14px;top:212px;width:210px;height:229px;overflow:hidden;pointer-events:none}.vscr .vwj svg{width:210px;height:auto;display:block}.vscr .vwj.vol svg{animation:vcjoy .6s ease-in-out 2}
+#s-marche .vdeco{position:absolute;left:24px;top:456px;width:740px;height:165px;display:flex;justify-content:space-between;pointer-events:none}.vscr .vdeco svg{width:200px;height:165px}
+#s-marche .vreg{position:absolute;right:26px;top:236px;width:210px;pointer-events:none}
+#s-marche .vcq{position:absolute;left:240px;right:250px;top:110px;height:296px;background:#fff;border:3px solid #3b2f5c;border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center}#s-marche .vcq.raf{left:230px;right:360px;top:130px}
+#s-marche .vkcard{position:absolute;right:26px;top:106px;background:#fff;border:3px solid #3b2f5c;border-radius:26px;padding:16px}
+.vscr .vpic{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:60px;font-weight:900;min-height:90px}.vscr .vgrp.pris{position:relative;opacity:.45}.vscr .vgrp.pris::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:6px;border-radius:3px;background:#3b2f5c;transform:rotate(-4deg)}
+.vscr .vcho.num{display:flex;align-items:center;gap:14px;font-size:40px;color:var(--ink)}.vscr .vcho.num small{font-size:20px;letter-spacing:2px}
+#s-marche .vchoices.row{position:absolute;left:0;right:0;bottom:18px;flex-direction:row;justify-content:center;gap:26px}#s-marche .vchoices.row .vcho{width:230px;height:136px;flex-direction:column;justify-content:center;gap:2px;font-size:64px;line-height:1;border:3px solid #3b2f5c;background:#fff7e8}#s-marche .vchoices.row small{color:#e8584f;font-size:22px}
+.vscr .vnum{font-size:22px;font-weight:900;opacity:.6}#s-marche .vscore{position:absolute;left:18px;top:14px;display:flex;background:#fff;border:3px solid #3b2f5c;border-radius:18px;padding:2px 8px}#s-marche .vscore .ic{width:30px;height:30px}
 /* rucher */
 .vscr .vmead{position:absolute;inset:0;background:linear-gradient(#bfe6ff 0 35%,#9bd46c 35%)}
 .vscr .vsun{position:absolute;left:1000px;top:10px;font-size:70px}
@@ -1398,7 +1408,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 <body>
 <div id="rotate"><div class="ph">📱</div><div>Tourne la tablette<br>à l'horizontale !</div></div>
 <div id="stage">
-<svg id="g3defs" width="0" height="0" style="position:absolute;left:0;top:0" aria-hidden="true"><defs><linearGradient id="hStarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+<svg id="g3defs" width="0" height="0" style="position:absolute;left:0;top:0" aria-hidden="true"><defs><radialGradient id="vaPom" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a7a"/><stop offset=".55" stop-color="#ec3b46"/><stop offset="1" stop-color="#b81f3a"/></radialGradient><radialGradient id="vaTom" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffa27a"/><stop offset=".6" stop-color="#f4502f"/><stop offset="1" stop-color="#c93420"/></radialGradient><linearGradient id="vaCar" x1="0" x2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#f07a1c"/></linearGradient><linearGradient id="vaPain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c478"/><stop offset="1" stop-color="#c9803a"/></linearGradient><radialGradient id="vaFr" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ff7f8e"/><stop offset=".6" stop-color="#ea2f4c"/><stop offset="1" stop-color="#b91c3c"/></radialGradient><linearGradient id="vaBois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eec48c"/><stop offset="1" stop-color="#cf9a5c"/></linearGradient><linearGradient id="vaCompt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b97b45"/><stop offset="1" stop-color="#8a5630"/></linearGradient><linearGradient id="vaCiel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9ddff"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient><radialGradient id="vaPiq" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#a9764a"/><stop offset="1" stop-color="#6b452b"/></radialGradient><radialGradient id="vaFace" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#fff1dc"/><stop offset="1" stop-color="#f0cfa2"/></radialGradient><linearGradient id="vaOsier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b873"/><stop offset="1" stop-color="#b87a3c"/></linearGradient><radialGradient id="vaBlanc" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e0ee"/></radialGradient><radialGradient id="vaRose" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffd3cf"/><stop offset="1" stop-color="#f7a5a8"/></radialGradient><radialGradient id="vaRoux" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffbe6e"/><stop offset="1" stop-color="#ee8a34"/></radialGradient><radialGradient id="vaCreme" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#fbe3b8"/></radialGradient><radialGradient id="vaGris" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#d9d6e4"/><stop offset="1" stop-color="#a9a4bd"/></radialGradient><radialGradient id="vaCochon" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffd0d2"/><stop offset="1" stop-color="#f7a0aa"/></radialGradient><radialGradient id="vaCheveux" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#f4f3fa"/><stop offset="1" stop-color="#c9c7d8"/></radialGradient><radialGradient id="vaPeau" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffe6cf"/><stop offset="1" stop-color="#f5c39c"/></radialGradient><radialGradient id="vaOurs" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#b9804e"/><stop offset="1" stop-color="#7f4f2c"/></radialGradient><radialGradient id="vaMiel" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#f0981a"/></radialGradient><radialGradient id="vaOeuf" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#eec092"/></radialGradient><radialGradient id="vaPast" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8fdc6a"/><stop offset="1" stop-color="#3f9f45"/></radialGradient><radialGradient id="vaMelon" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#eaf2b8"/><stop offset="1" stop-color="#a9c878"/></radialGradient><linearGradient id="vaLaiton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#d9a13a"/></linearGradient><linearGradient id="vaPlat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4fa"/><stop offset="1" stop-color="#a9b4c9"/></linearGradient><linearGradient id="hStarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
 <radialGradient id="g3Shad"><stop offset="0" stop-color="#2b2350" stop-opacity=".32"/><stop offset="1" stop-color="#2b2350" stop-opacity="0"/></radialGradient>
 <radialGradient id="k3Head" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e9eff9"/><stop offset="1" stop-color="#b4c2dd"/></radialGradient>
 <radialGradient id="k3Body" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#f4f7fd"/><stop offset=".55" stop-color="#d3ddf0"/><stop offset="1" stop-color="#9eb0d2"/></radialGradient>
@@ -5087,143 +5097,7 @@ function kpTap(e,st,id,unit){const b=e.target.closest('.vk');if(!b)return null;c
   $(id+'D').textContent=(st.v||' ')+(unit?' '+unit:'');return 'k';}
 const kpVal=st=>parseFloat((st.v||'').replace(',','.'));
 
-/* ===== MARCHÉ ===== */
-const CLIENTS=[{e:'🐮',n:'Marguerite'},{e:'🐱',n:'Minou'},{e:'🐔',n:'Cocotte'},{e:'🐰',n:'Pompon'},{e:'🐷',n:'Rosette'},{e:'👵',n:'Mamie Jo'},{e:'🦔',n:'Piquant'},{e:'🐻',n:'Martin'}];
-const MG_N=[{k:'pomme',e:'🍎',n:'pomme'},{k:'carotte',e:'🥕',n:'carotte'},{k:'tomate',e:'🍅',n:'tomate'},{k:'pain',e:'🥖',n:'baguette'},{k:'fraise',e:'🍓',n:'fraise'},{k:'miel',e:'🍯',n:'pot de miel'}];
-const MG_R=[{k:'pomme',e:'🍎',n:'pommes',pk:200,u:200},{k:'tomate',e:'🍅',n:'tomates',pk:300,u:100},{k:'carotte',e:'🥕',n:'carottes',pk:150,u:100},{k:'cerise',e:'🍒',n:'cerises',pk:800,u:100,hand:1}];
-const MG_X=[{k:'miel',e:'🍯',n:'un pot de miel',p:600},{k:'pain',e:'🥖',n:'une baguette',p:110},{k:'comte',e:'🧀',n:'un morceau de comté',p:350},{k:'oeufs',e:'🥚',n:'6 œufs',p:240}];
-const NUMW=['zéro','une','deux','trois','quatre','cinq','six'];
-const NUMM=n=>n===1?'un':NUMW[n];
-const numG=(n,g)=>g.k==='miel'?NUMM(n):NUMW[n];/* « un pot de miel » mais « une pomme » */
-const plur=(n,w)=>n>1?(w==='pot de miel'?'pots de miel':w+'s'):w;
-VFN.marche_vendre=function(){
-  const A=isA(),M={};VIL.m=M;
-  const newClient=()=>{const v=V_();Object.assign(M,{cl:CLIENTS[Math.floor(Math.random()*CLIENTS.length)],step:'pick',basket:[],kp:{v:''},chg:[],tries:0});
-    if(A){const pool=MG_N.filter(g=>g.k!=='miel'||v.honey>0);M.g=pool[Math.floor(Math.random()*pool.length)];M.q=1+Math.floor(Math.random()*(v.served>=5?5:3));if(M.g.k==='miel')M.q=Math.min(M.q,v.honey);}
-    else{M.g=MG_R[Math.floor(Math.random()*MG_R.length)];M.kg=Math.round((M.g.hand?2+Math.floor(Math.random()*4):M.g.u===200?3+Math.floor(Math.random()*7):5+Math.floor(Math.random()*11))*M.g.u)/1000;
-      M.x=Math.random()<.6?MG_X.filter(x=>x.k!=='miel'||v.honey>0)[Math.floor(Math.random()*(v.honey>0?4:3))]:null;
-      M.total=Math.round(M.kg*M.g.pk)+(M.x?M.x.p:0);const bills=[500,1000,2000].filter(b=>b>=M.total);M.paid=bills[Math.random()<.4&&bills.length>1?1:0]||2000;}
-    draw();
-    const msg=A?`Bonjour ! Je voudrais ${M.g.k==='miel'?NUMM(M.q):NUMW[M.q]} ${plur(M.q,M.g.n)}, s'il te plaît.`:`Bonjour ! Je voudrais ${String(M.kg).replace('.',',')} kg de ${M.g.n}${M.x?' et '+M.x.n:''}, s'il vous plaît.`;
-    M.msg=msg;say(msg,A?undefined:false);};
-  const order=()=>A?`<div class="vord"><b>${M.g.k==='miel'?NUMM(M.q):NUMW[M.q]}</b> ${Array(M.q).fill(M.g.e).join('')}</div>`:`<div class="vord r">${M.g.e} ${String(M.kg).replace('.',',')} kg de ${M.g.n}${M.x?`<br>${M.x.e} ${M.x.n}`:''}</div>`;
-  const stall=()=>{const list=A?MG_N.filter(g=>g.k!=='miel'||V_().honey>0):MG_R;
-    return `<div class="vstall">${list.map(g=>`<button class="vcrate" data-g="${g.k}"><span>${g.e.repeat(3)}</span><small>${A?'1 €':euroS(g.pk)+(g.hand?' le kg':' /kg')}</small>${g.k==='miel'?`<em>🐝 ${V_().honey}</em>`:''}</button>`).join('')}</div>`;};
-  const scale=()=>{const w=M.basket.length*(M.g.u||0);return `<div class="vscale" data-sc="1"><div class="vsplate">${M.basket.map(e=>`<span>${e}</span>`).join('')}</div><div class="vsbody"><div class="vsdisp">${(w/1000).toFixed(1).replace('.',',')} kg</div></div></div>`;};
-  const basket=()=>`<div class="vbask" data-sc="1">${M.basket.map(e=>`<span>${e}</span>`).join('')}<div class="vbaskb">🧺</div></div>`;
-  const right=()=>{
-    if(A&&M.step==='pay'){const ch=shuf([M.q,M.q+1,Math.max(1,M.q-1)===M.q?M.q+2:Math.max(1,M.q-1)]);M.ch=M.ch||ch;
-      return `<div class="vq">Ça coûte combien de pièces ?</div><div class="vchoices">${M.ch.map(n=>`<button class="vcho" data-n="${n}">${Array(n).fill(coinHTML(100)).join('')}</button>`).join('')}</div>`;}
-    if(!A&&M.step==='price')return `<div class="vq">Le ticket</div><div class="vticket">${M.g.e} ${String(M.kg).replace('.',',')} kg × ${euro(M.g.pk)} le kg${M.x?`<br>${M.x.e} ${M.x.n} : ${euro(M.x.p)}`:''}<br><b>Total = ?</b></div>${keypad('mkp')}`;
-    if(!A&&M.step==='change'){const s=M.chg.reduce((a,b)=>a+b,0);
-      return `<div class="vq">${M.cl.n} paie avec ${coinHTML(M.paid,1)} · total ${euro(M.total)}</div><div class="vq">Rends la monnaie : <b>${euro(s)}</b></div><div class="vgive">${M.chg.map((c,i)=>`<span data-ri="${i}">${coinHTML(c)}</span>`).join('')||'<i>touche les pièces</i>'}</div>
-        <div class="vcash">${EURO.filter(([c])=>c<M.paid).map(([c])=>`<button class="vcbtn" data-c="${c}">${coinHTML(c)}</button>`).join('')}</div><div class="frow"><button class="btn b-grey" data-a="clr">↩️</button><button class="btn b-orange" data-a="give">Rendre ✔</button></div>`;}
-    return `<div class="vq">${A?'Touche la bonne cagette !':'Pèse '+String(M.kg).replace('.',',')+' kg de '+M.g.n+' : touche la cagette pour en mettre sur la balance, touche la balance pour en enlever.'}</div>`;};
-  const draw=()=>{vW().innerHTML=`<div class="vmk"><div class="vcl"><div class="vcle">${M.cl.e}</div><div class="vbub">${order()}</div><div class="vcln">${M.cl.n}</div></div>
-    <div class="vmid">${A?basket():scale()}</div><div class="vright ${M.step==='pick'?'':'vfull'}" id="mR">${right()}</div>${M.step==='pick'?stall():''}</div><div class="vserv">🧺 ${V_().served}</div>`;
-    if(A&&M.step==='pick')vNudge(`[data-g="${M.g.k}"]`);};
-  const success=()=>{const v=V_();v.served++;saveDB();sfx.fanfare();burst(vW().querySelector('.vcle'),['❤️','⭐','✨'],8,120);
-    award('m_client');if(v.served>=10)award('m_10');if(M.g.k==='miel'||(M.x&&M.x.k==='miel')){v.honey=Math.max(0,v.honey-(A?M.q:1));award('m_miel');}
-    let st=vStar('vendre');if(v.served%5===0){addStar();st=true;}saveDB();
-    say(T('Merci ! Au revoir !'+(st?' Une étoile !':''),`Merci, au revoir !${st?' +1 étoile.':''}`),T(undefined,'Merci !'));
-    vLater(newClient,2600);};
-  const checkWeight=()=>{const w=M.basket.length*M.g.u;if(Math.round(w)===Math.round(M.kg*1000)){M.step='price';sfx.ding();vLater(()=>{draw();say(`${String(M.kg).replace('.',',')} kg, c'est pesé ! Calcule le prix.`,false);},500);}
-    else if(w>M.kg*1000)say('Trop lourd ! Touche la balance pour en enlever.',false);};
-  V.tap=e=>{
-    const cr=e.target.closest('[data-g]');
-    if(M.step==='pick'&&cr){const k=cr.dataset.g;
-      if(k!==M.g.k){sfx.whine();say(A?`Non, des ${plur(2,M.g.n)} !`:`On t'a demandé des ${M.g.n}.`,A?undefined:false);return;}
-      if(A){if(M.basket.length>=M.q){say(`Juste ${numG(M.q,M.g)} !`);return;}M.basket.push(M.g.e);sfx.pop();draw();say(String(M.basket.length));
-        if(M.basket.length===M.q){M.step='pay';M.ch=null;vLater(()=>{draw();say(`Bravo ! ${numG(M.q,M.g).replace(/^./,x=>x.toUpperCase())} ${plur(M.q,M.g.n)}. ${numG(1,M.g).replace(/^u/,'U')} ${M.g.n} coûte une pièce : ça fait combien de pièces ?`);},700);}return;}
-      M.basket.push(M.g.e);sfx.pop();draw();checkWeight();return;}
-    if(M.step==='pick'&&e.target.closest('[data-sc]')&&M.basket.length){M.basket.pop();sfx.click();draw();if(!A)checkWeight();return;}
-    if(A&&M.step==='pay'){const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;
-      if(n!==M.q){sfx.whine();say(M.q===1?`Il y a ${numG(1,M.g)} ${M.g.n} : il faut une pièce !`:`Compte les ${plur(2,M.g.n)} : ${NUMW[M.q]}. Il faut ${NUMW[M.q]} pièces !`);return;}
-      M.step='done';sfx.ding();let i=0;const cnt=()=>{if(i>=M.q){success();return;}i++;tone(900+i*60,0,.12,'sine',.2);say(NUMW[i].replace('une','un'));vLater(cnt,650);};cnt();return;}
-    if(!A&&M.step==='price'){const r=kpTap(e,M.kp,'mkp','€');if(r!=='ok')return;const val=Math.round(kpVal(M.kp)*100);
-      if(val===M.total){M.step='change';M.tries=0;sfx.ding();draw();say(`${euro(M.total)}, exact ! ${M.cl.n} te donne ${euroS(M.paid)}.`,false);return;}
-      M.tries++;sfx.whine();M.kp.v='';$('mkpD').textContent=' ';
-      say(M.tries>1?`Aide : ${String(M.kg).replace('.',',')} × ${euro(M.g.pk)} = ${euro(Math.round(M.kg*M.g.pk))}${M.x?', plus '+euro(M.x.p):''}.`:'Pas tout à fait. Recompte !',false);return;}
-    if(!A&&M.step==='change'){const c=e.target.closest('[data-c]');if(c){M.chg.push(+c.dataset.c);M.chg.sort((a,b)=>b-a);sfx.pop();$('mR').innerHTML=right();return;}
-      const ri=e.target.closest('[data-ri]');if(ri){M.chg.splice(+ri.dataset.ri,1);sfx.click();$('mR').innerHTML=right();return;}
-      const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='clr'){M.chg=[];$('mR').innerHTML=right();return;}
-      const s=M.chg.reduce((x,y)=>x+y,0),need=M.paid-M.total;
-      if(s===need){M.step='done';if(!M.tries){V_().perfect++;if(V_().perfect>=3)award('m_monnaie');}say(`Parfait : ${euroS(M.paid)} − ${euro(M.total)} = ${euro(need)}.`,false);success();return;}
-      M.tries++;sfx.whine();say(s>need?`Trop ! Tu rends ${euro(s)}, il faut ${M.tries>1?euro(need):'moins'}.`:`Pas assez : tu rends ${euro(s)}. ${M.tries>1?'Il faut '+euro(need)+'.':'Compte à partir du total jusqu\'à '+euroS(M.paid)+'.'}`,false);}
-  };
-  newClient();
-};
-/* la balance à plateaux (Roberval) */
-const BAL_OBJ=[{e:'🍉',n:'la pastèque'},{e:'🎃',n:'le potiron'},{e:'🍍',n:'l\'ananas'},{e:'🥥',n:'la noix de coco'},{e:'🧀',n:'la meule'},{e:'🍈',n:'le melon'}];
-const MASSES=[1000,500,200,200,100,50];
-VFN.marche_balance=function(){
-  const A=isA(),B={round:0};VIL.b=B;
-  const next=()=>{B.o=BAL_OBJ[Math.floor(Math.random()*BAL_OBJ.length)];B.right=[];B.kp={v:''};B.step='bal';B.tries=0;
-    B.m=A?2+Math.floor(Math.random()*4):50*(3+Math.floor(Math.random()*38));draw();
-    say(T(`Mets des cubes jusqu'à ce que la balance soit droite !`,`Combien pèse ${B.o.n} ? Pose des masses sur le plateau de droite jusqu'à l'équilibre.`));};
-  const sum=()=>A?B.right.length:B.right.reduce((a,i)=>a+MASSES[i],0);
-  const draw=()=>{const d=B.m-sum(),k=A?1/3:1/600,ang=Math.max(-14,Math.min(14,d*k*14)),dy=Math.sin(ang*Math.PI/180)*220;
-    const avail=A?'':MASSES.map((m,i)=>B.right.includes(i)?'':`<button class="vmass" data-m="${i}"><span style="--w:${30+Math.sqrt(m)*1.5}px">${m>=1000?m/1000+' kg':m+' g'}</span></button>`).join('');
-    vW().innerHTML=`<div class="vbal"><svg viewBox="0 0 760 520" class="vbalsvg"><rect x="350" y="150" width="60" height="330" rx="10" fill="#c99b6b"/><rect x="250" y="470" width="260" height="30" rx="12" fill="#8a5a36"/>
-      <g style="transform:rotate(${-ang}deg);transform-origin:380px 150px;transition:transform .6s"><rect x="120" y="140" width="520" height="20" rx="10" fill="#8a96ad"/><path d="M372 150 l8 -16 l8 16z" fill="#2b2350"/></g>
-      <g style="transform:translateY(${dy}px);transition:transform .6s"><line x1="130" y1="150" x2="130" y2="260" stroke="#5d6c8c" stroke-width="4"/><path d="M40 260 h180 q-10 30 -90 30 q-80 0 -90 -30z" fill="#c9d2e3" stroke="#5d6c8c" stroke-width="4"/><text x="130" y="250" text-anchor="middle" font-size="${A?60+B.m*8:90}">${B.o.e}</text></g>
-      <g style="transform:translateY(${-dy}px);transition:transform .6s" data-rp="1"><line x1="630" y1="150" x2="630" y2="260" stroke="#5d6c8c" stroke-width="4"/><path d="M540 260 h180 q-10 30 -90 30 q-80 0 -90 -30z" fill="#c9d2e3" stroke="#5d6c8c" stroke-width="4"/>
-      ${A?B.right.map((_,i)=>`<rect x="${560+(i%4)*36}" y="${222-Math.floor(i/4)*36}" width="32" height="32" rx="6" fill="#ffb020" stroke="#c9881a" stroke-width="3" data-rm="${i}"/>`).join('')
-        :B.right.map((mi,j)=>{const m=MASSES[mi],w=22+Math.sqrt(m)*1.1;return `<g data-rm="${j}"><rect x="${555+(j%3)*52}" y="${255-Math.floor(j/3)*44-w*.7}" width="${Math.min(48,w)}" height="${w*.7}" rx="6" fill="#9aa1ad" stroke="#5d6c8c" stroke-width="3"/><text x="${555+(j%3)*52+Math.min(48,w)/2}" y="${252-Math.floor(j/3)*44}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${m>=1000?'1kg':m}</text></g>`;}).join('')}</g>
-      <text x="380" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="${d===0?'#2b8c6f':'#2b2350'}">${d===0?'⚖️ Équilibre !':d>0?(A?'Plus de cubes !':'Le côté gauche est plus lourd'):(A?'Trop de cubes !':'Le côté droit est plus lourd')}</text></svg>
-      <div class="vbalR">${A?`<button class="vcubebtn cnudge" data-add="1">🟧 ${T('Un cube','')}</button><div class="vq">${B.right.length} 🟧</div><div class="vq small">Touche un cube sur la balance pour l'enlever.</div>`
-        :B.step==='bal'?`<div class="vq">Masses</div><div class="vmasses">${avail}</div><div class="vq small">Touche une masse sur le plateau pour la reprendre.</div>`
-        :`<div class="vq">Combien pèse ${B.o.n} ?</div>${keypad('bkp')}<div class="vq small">en grammes</div>`}</div></div>`;};
-  V.tap=e=>{
-    if(B.step==='done')return;
-    if(A){if(e.target.closest('[data-add]')){if(B.right.length>=12)return;B.right.push(1);sfx.pop();draw();check();return;}
-      const r=e.target.closest('[data-rm]');if(r){B.right.splice(+r.dataset.rm,1);sfx.click();draw();check();}return;}
-    if(B.step==='bal'){const m=e.target.closest('[data-m]');if(m){B.right.push(+m.dataset.m);sfx.pop();draw();check();return;}
-      const r=e.target.closest('[data-rm]');if(r){B.right.splice(+r.dataset.rm,1);sfx.click();draw();check();}return;}
-    if(B.step==='ask'){const r=kpTap(e,B.kp,'bkp','g');if(r!=='ok')return;const g=Math.round(kpVal(B.kp));
-      if(g===B.m){B.step='done';sfx.ding();B.round++;say(`Oui : ${B.m} g, c'est ${String(B.m/1000).replace('.',',')} kg. 1 kg = 1 000 g.`,false);roundDone();}
-      else{sfx.whine();B.kp.v='';$('bkpD').textContent=' ';say('Additionne les masses posées : '+B.right.map(i=>MASSES[i]).join(' + ')+' = ?',false);}}
-  };
-  const check=()=>{if(sum()!==B.m)return;sfx.ding();
-    if(A){B.step='done';B.round++;say(`La balance est droite ! ${B.o.n.charAt(0).toUpperCase()+B.o.n.slice(1)} pèse autant que ${NUMW[B.m].replace('une','un')} cubes.`);roundDone();}
-    else{B.step='ask';vLater(draw,700);say('Équilibre ! Les deux plateaux pèsent pareil.',false);}};
-  const roundDone=()=>{if(B.round>=4){award('m_balance');const st=vStar('balance');sfx.fanfare();burst(vW(),['⚖️','⭐'],8,200);say(T('Bravo, tu sais peser !'+(st?' Une étoile !':''),'Bravo, 4 pesées réussies !'+(st?' +1 étoile.':'')));B.round=0;}vLater(next,2400);};
-  next();
-};
-/* la caisse : compter et calculer */
-VFN.marche_caisse=function(){
-  const A=isA(),C={i:0,ok:0,kp:{v:''},tries:0};VIL.c=C;
-  const fr=['🍎','🥕','🍓','🥚','🍅'];
-  const gen=()=>{C.tries=0;C.lock=0;C.kp={v:''};
-    if(A){const e=fr[Math.floor(Math.random()*fr.length)],t=Math.random();
-      if(t<.45){const a=1+Math.floor(Math.random()*3),b=1+Math.floor(Math.random()*2);C.q={pic:`${e.repeat(a)} <b>+</b> ${e.repeat(b)}`,txt:`${NUMM(a)} et encore ${NUMM(b)}, ça fait combien ?`,ans:a+b};}
-      else if(t<.75){const a=3+Math.floor(Math.random()*3),b=1+Math.floor(Math.random()*2);C.q={pic:`${e.repeat(a-b)}<s>${e.repeat(b)}</s>`,txt:`J'en avais ${NUMM(a)}, Wanji en a pris ${NUMM(b)}. Combien il en reste ?`,ans:a-b};}
-      else{const a=1+Math.floor(Math.random()*5);C.q={pic:Array(a).fill(coinHTML(100)).join(''),txt:'Combien de pièces ?',ans:a};}
-      const o=new Set([C.q.ans]);while(o.size<3){const n=C.q.ans+[-2,-1,1,2][Math.floor(Math.random()*4)];if(n>=0&&n<=6)o.add(n);}C.q.ch=shuf([...o]);}
-    else{const t=Math.floor(Math.random()*6),r=n=>Math.floor(Math.random()*n);let q;
-      if(t===0){const n=2+r(4),p=[150,250,350,600][r(4)];q={txt:`${n} pots de confiture à ${euro(p)} : combien ?`,ans:n*p/100,u:'€'};}
-      else if(t===1){const a=110+r(30)*10,b=90+r(30)*10;q={txt:`${euro(a)} + ${euro(b)} = ?`,ans:(a+b)/100,u:'€'};}
-      else if(t===2){const p=310+r(150)*10,b=p<1000?1000:2000;q={txt:`Un client paie ${euroS(b)} pour ${euro(p)}. Combien lui rends-tu ?`,ans:(b-p)/100,u:'€'};}
-      else if(t===3){const k=[4,6,8,10,12][r(5)],g=[500,250,100][r(3)];q={txt:`Les cerises coûtent ${k} € le kilo. Combien pour ${g} g ?`,ans:k*g/1000,u:'€'};}
-      else if(t===4){const kg=[1.25,0.75,2.5,0.3,1.8][r(5)];q={txt:`${String(kg).replace('.',',')} kg, ça fait combien de grammes ?`,ans:kg*1000,u:'g'};}
-      else{const n=[3,4,5][r(3)],tot=n*[120,150,200][r(3)];q={txt:`${n} baguettes coûtent ${euro(tot)}. Combien coûte une baguette ?`,ans:tot/n/100,u:'€'};}
-      C.q=q;}
-    draw();say(C.q.txt,A?undefined:false);};
-  const draw=()=>{vW().innerHTML=`<div class="vcaisse"><div class="vcq">${A?`<div class="vpic">${C.q.pic}</div>`:`<div class="vnum">${C.i+1}/10</div>`}<div class="vq big">${C.q.txt}</div>
-    ${A?`<div class="vchoices">${C.q.ch.map(n=>`<button class="vcho num" data-n="${n}"><b>${n}</b><small>${'●'.repeat(n)}</small></button>`).join('')}</div>`:''}</div>${A?'':keypad('ckp')}<div class="vscore">${'⭐'.repeat(C.ok)}</div></div>`;};
-  const nextRaf=(ms=1500)=>{C.lock=1;C.i++;
-    if(C.i>=10){const good=C.ok;C.i=0;C.ok=0;if(good>=8){award('m_calcul');award('m_compte');const st=vStar('caisse');sfx.fanfare();say(`${good}/10 : ${G('champion','championne')} du calcul !${st?' +1 étoile.':''}`,false);}else say(`${good}/10. Il en faut 8 pour l'autocollant, on recommence !`,false);vLater(gen,2600);}else vLater(gen,ms);};
-  V.tap=e=>{
-    if(C.lock)return;
-    if(A){const b=e.target.closest('[data-n]');if(!b)return;if(+b.dataset.n===C.q.ans){C.lock=1;sfx.ding();C.ok++;say(['Bravo !','Oui !','Super !'][C.ok%3]+' '+NUMW[C.q.ans].replace('une','un')+' !');
-        if(C.ok>=6){award('m_compte');const st=vStar('caisse');sfx.fanfare();say(`Tu sais compter comme ${G('un vrai marchand','une vraie marchande')} !`+(st?' Une étoile !':''));C.ok=0;}vLater(gen,1800);}
-      else{sfx.whine();say('Compte encore avec ton doigt !');}return;}
-    const r=kpTap(e,C.kp,'ckp',C.q.u);if(r!=='ok')return;const v=kpVal(C.kp);
-    if(Math.abs(v-C.q.ans)<0.001){sfx.ding();C.ok++;say('Juste ! '+String(+C.q.ans.toFixed(2)).replace('.',',')+' '+C.q.u,false);nextRaf(1500);}
-    else{C.tries++;sfx.whine();C.kp.v='';$('ckpD').textContent=' ';if(C.tries>=2){say('C\'était '+String(+C.q.ans.toFixed(2)).replace('.',',')+' '+C.q.u+'.',false);nextRaf(2600);}else say('Pas tout à fait, réessaie.',false);}
-  };
-  gen();
-};
+/* ===== MARCHÉ : déplacé dans js/village.js (v65) ===== */
 /* ===== RUCHER ===== */
 const FLW=[{k:'pommier',e:'🌸',n:'pommier',fruit:'🍎'},{k:'trefle',e:'☘️',n:'trèfle'},{k:'tulipe',e:'🌷',n:'tulipe'},{k:'tournesol',e:'🌻',n:'tournesol'},{k:'coquelicot',e:'🌺',n:'coquelicot'},{k:'fraisier',e:'🌼',n:'fraisier',fruit:'🍓'}];
 function beeSVG(sc=1,q){return `<svg viewBox="-30 -24 60 48" width="${60*sc}" height="${48*sc}"><ellipse cx="-6" cy="-14" rx="12" ry="9" fill="#e8f6ff" opacity=".85"/><ellipse cx="8" cy="-14" rx="12" ry="9" fill="#e8f6ff" opacity=".85"/><ellipse cx="0" cy="2" rx="${q?22:18}" ry="13" fill="#ffc21a" stroke="#3a2a10" stroke-width="2"/><path d="M-6 -10 v24 M4 -11 v25" stroke="#3a2a10" stroke-width="5"/><circle cx="${q?20:16}" cy="0" r="8" fill="#3a2a10"/><circle cx="${q?22:18}" cy="-2" r="2" fill="#fff"/>${q?'<circle cx="-2" cy="-6" r="5" fill="#4c8dff" stroke="#fff" stroke-width="2"/>':''}</svg>`;}
@@ -5902,5 +5776,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 <script src="js/corps.js"></script>
 <script src="js/ritual.js"></script>
 <script src="js/coop.js"></script>
+<script src="js/village.js"></script>
 </body>
 </html>

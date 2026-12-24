@@ -70,8 +70,9 @@ const kicuitJs = kicuitScripts.join('\n');
 const garageJs = fs.existsSync(path.join(ROOT, 'js/garage.js')) ? readText('js/garage.js') : '';
 const corpsJs = fs.existsSync(path.join(ROOT, 'js/corps.js')) ? readText('js/corps.js') : '';
 const ritualJs = fs.existsSync(path.join(ROOT, 'js/ritual.js')) ? readText('js/ritual.js') : '';
+const villageJs = fs.existsSync(path.join(ROOT, 'js/village.js')) ? readText('js/village.js') : '';
 const coopJs = fs.existsSync(path.join(ROOT, 'js/coop.js')) ? readText('js/coop.js') : '';
-const allKicuitJs = kicuitJs + '\n' + garageJs + '\n' + corpsJs + '\n' + ritualJs + '\n' + coopJs;
+const allKicuitJs = kicuitJs + '\n' + garageJs + '\n' + corpsJs + '\n' + ritualJs + '\n' + coopJs + '\n' + villageJs;
 const cubeScripts = extractScripts(cubeHtml);
 const cubeJs = cubeScripts.join('\n');
 
@@ -79,7 +80,7 @@ const cubeJs = cubeScripts.join('\n');
  * 1. SYNTAXE JAVASCRIPT (Node vm.Script)
  * ========================================================================= */
 console.log('\n[1/7] Syntaxe JavaScript');
-const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js'];
+const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js'];
 for (const f of jsFiles) {
   try {
     new vm.Script(readText(f), { filename: f });
@@ -119,7 +120,7 @@ if (PRE_ONLY) {
   warn('Parité pc/ sautée en mode --pre (vérifiée après ./famille.sh)');
 } else {
   const MIRROR_FILES = [
-    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'cube.html', 'version.js', 'famille.js',
+    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'cube.html', 'version.js', 'famille.js',
     'sw.js', 'solver-worker.js', 'icon-180.png', 'icon-512.png',
     'vendor/cubejs/cube.js', 'vendor/cubejs/solve.js'
   ];
@@ -347,7 +348,7 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
   const giftTapBindings = (kicuitJs.match(/querySelectorAll\(['"]\.gift['"]\)\.forEach\([^)]*onTap/g) || []).length;
   assert(dupVscrGift === 0 && giftTapBindings === 1, 'P1.7 : un seul listener onTap sur .gift (pas de doublon .vscr .gift)',
     `vscr=${dupVscrGift}, global=${giftTapBindings}`);
-  const caisseBlock = kicuitJs.match(/VFN\.marche_caisse=function\(\)\{([\s\S]*?)VFN\.ruche_ruche=/);
+  const caisseBlock = villageJs.match(/VFN\.marche_caisse=function\(\)\{([\s\S]*?)\n\};/);
   assert(caisseBlock && /C\.lock/.test(caisseBlock[1]) && /nextRaf/.test(caisseBlock[1]),
     'P1.6/P1.7 : marche_caisse protégé par C.lock et nextRaf');
 }
@@ -406,10 +407,23 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/isA\(\)&&MEM_ST\.sel!==idx/.test(ritualJs), 'v61 : Boîte à Souvenirs jouable sans lire pour Nana (toucher = écouter, 2e toucher = choisir)');
     /* v64 : audit du village */
     assert(/if\(R\.busy\)\{vLater\(startDance,300\)/.test(kicuitJs), 'v64 : la danse des abeilles attend que l\'abeille soit posée (écran bloqué)');
-    assert((kicuitJs.match(/draw\(\);check\(\);\}return;\}/g) || []).length === 2 && /if\(B\.step==='done'\)return;/.test(kicuitJs), 'v64 : balance vérifiée aussi quand on retire une masse, et verrouillée après une bonne réponse');
-    assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(kicuitJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
+    assert((villageJs.match(/draw\(\);check\(\);\}return;\}/g) || []).length === 2 && /if\(B\.step==='done'\)return;/.test(villageJs), 'v64 : balance vérifiée aussi quand on retire une masse, et verrouillée après une bonne réponse');
+    assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(kicuitJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v65 : marché dessiné */
+    {
+      const clients = [...villageJs.matchAll(/\['([a-z]+)','[A-Z][A-Za-z ]+'\]/g)].map(m => m[1]);
+      const vcl = villageJs.slice(villageJs.indexOf('const VCL={'));
+      assert(clients.length === 8 && clients.every(k => new RegExp('^' + k + ':', 'm').test(vcl)), 'v65 : les 8 clients du marché ont chacun leur dessin');
+      const prods = [...villageJs.slice(villageJs.indexOf('const MG_N=')).matchAll(/\{k:'([a-z]+)',n:/g)].map(m => m[1]);
+      assert(prods.length >= 20 && prods.every(k => new RegExp('^' + k + ':`', 'm').test(villageJs)), 'v65 : tous les produits du marché sont dessinés');
+      const sansFx = villageJs.replace(/burst\([^;]*;/g, '');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65 : zéro emoji dans le marché (hors particules)');
+      const ids = new Set([...villageJs.matchAll(/url\(#(va[A-Za-z]+)\)/g)].map(m => m[1]));
+      assert([...ids].every(id => kicuitHtml.includes('id="' + id + '"')), 'v65 : chaque dégradé du village existe dans #g3defs');
+      assert(/['"]\.\/js\/village\.js['"]/.test(swJs) && /src="js\/village\.js"/.test(kicuitHtml) && !/<filter/.test(villageJs), 'v65 : js/village.js chargé, préchargé hors ligne, sans <filter>');
+    }
   }
   assert(/function dailyGazette\(/.test(ritualJs) && /function recordFact\(/.test(ritualJs) && /function startGentleTimer\(/.test(ritualJs) && /showGentleSleep/.test(ritualJs),
     'v57 : Le rituel (Gazette 3 missions, Boîte à Souvenirs espacée, Sablier bienveillant du soir)');
