@@ -1,4 +1,4 @@
-const C='kicuit-v63';
+const C='kicuit-v64';
 const PREFIX='kicuit-';
 const FILES=['./','./index.html','./version.js','./famille.js','./kicuit.html','./js/garage.js','./js/corps.js','./js/ritual.js','./js/coop.js','./cube.html','./solver-worker.js','./vendor/cubejs/cube.js','./vendor/cubejs/solve.js','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 

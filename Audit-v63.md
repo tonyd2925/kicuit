@@ -7,6 +7,8 @@
 - Lecture du code du village, puis chaque bug marqué « reproduit » rejoué au toucher.
 - Limite : navigateur de test, pas un vrai iPad (ni le son, ni la voix, ni la fluidité). Hors village, les règles du jeu n'ont pas été relues.
 
+> **Fait en version 64 (24/12/2026)** : les bugs B1 à B9 et les 4 points de pédagogie sont corrigés et rejoués au toucher.
+
 ## Bugs du village
 | N° | Où | Qui | Problème | Preuve |
 |---|---|---|---|---|

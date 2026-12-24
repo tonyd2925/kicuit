@@ -404,6 +404,12 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/k==='miel'\?T\(/.test(kicuitJs), 'v61 : la cuisine a un message « plus de miel » (plus de plantage CH_N[miel])');
     assert(/function sensOpen\(k\)\{sfx\.click\(\);COR_SCOPE\.stop\(\)/.test(corpsJs), 'v61 : changer de sens coupe les minuteurs du sens précédent');
     assert(/isA\(\)&&MEM_ST\.sel!==idx/.test(ritualJs), 'v61 : Boîte à Souvenirs jouable sans lire pour Nana (toucher = écouter, 2e toucher = choisir)');
+    /* v64 : audit du village */
+    assert(/if\(R\.busy\)\{vLater\(startDance,300\)/.test(kicuitJs), 'v64 : la danse des abeilles attend que l\'abeille soit posée (écran bloqué)');
+    assert((kicuitJs.match(/draw\(\);check\(\);\}return;\}/g) || []).length === 2 && /if\(B\.step==='done'\)return;/.test(kicuitJs), 'v64 : balance vérifiée aussi quand on retire une masse, et verrouillée après une bonne réponse');
+    assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(kicuitJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
+    assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(kicuitJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
+    assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
   }
   assert(/function dailyGazette\(/.test(ritualJs) && /function recordFact\(/.test(ritualJs) && /function startGentleTimer\(/.test(ritualJs) && /showGentleSleep/.test(ritualJs),
     'v57 : Le rituel (Gazette 3 missions, Boîte à Souvenirs espacée, Sablier bienveillant du soir)');
