@@ -355,7 +355,7 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
 
 // P1.8 / Règle 0.2.6 — Zéro innerHTML en boucle d'animation, zéro <filter id="glowN">
 {
-  const animMatch = kicuitJs.match(/const animBees=\(\)=>\{([\s\S]*?)const panel=/);
+  const animMatch = villageJs.match(/const animBees=\(\)=>\{([\s\S]*?)const panel=/);
   assert(animMatch && !/\.innerHTML\s*=/.test(animMatch[1]),
     'P1.8 : animBees() ne réécrit plus innerHTML par image');
   const lumInterval = allKicuitJs.match(/gaEvery\(\(\)=>\{[^}]*blOn[^}]*\}/);
@@ -406,20 +406,28 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/function sensOpen\(k\)\{sfx\.click\(\);COR_SCOPE\.stop\(\)/.test(corpsJs), 'v61 : changer de sens coupe les minuteurs du sens précédent');
     assert(/isA\(\)&&MEM_ST\.sel!==idx/.test(ritualJs), 'v61 : Boîte à Souvenirs jouable sans lire pour Nana (toucher = écouter, 2e toucher = choisir)');
     /* v64 : audit du village */
-    assert(/if\(R\.busy\)\{vLater\(startDance,300\)/.test(kicuitJs), 'v64 : la danse des abeilles attend que l\'abeille soit posée (écran bloqué)');
+    assert(/if\(R\.busy\)\{vLater\(startDance,300\)/.test(villageJs), 'v64 : la danse des abeilles attend que l\'abeille soit posée (écran bloqué)');
     assert((villageJs.match(/draw\(\);check\(\);\}return;\}/g) || []).length === 2 && /if\(B\.step==='done'\)return;/.test(villageJs), 'v64 : balance vérifiée aussi quand on retire une masse, et verrouillée après une bonne réponse');
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(kicuitJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v66 : rucher dessiné */
+    {
+      const fl = [...villageJs.slice(villageJs.indexOf('const FLW=')).split('\n')[0].matchAll(/k:'([a-z]+)'/g)].map(m => m[1]);
+      assert(fl.length === 6 && fl.every(k => new RegExp('^' + k + ':', 'm').test(villageJs.slice(villageJs.indexOf('const VFL={')))), 'v66 : les 6 fleurs du rucher ont chacune leur dessin');
+      assert(['ruche_butiner', 'ruche_ruche', 'ruche_miel'].every(k => villageJs.includes('VFN.' + k + '=') && !kicuitJs.includes('VFN.' + k + '=')), 'v66 : les 3 jeux du rucher sont dans js/village.js, une seule fois');
+      const cssR = kicuitHtml.slice(kicuitHtml.indexOf('/* rucher (dessins'), kicuitHtml.indexOf('/* nature */'));
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(cssR), 'v66 : zéro emoji dans le style du rucher');
+    }
     /* v65 : marché dessiné */
     {
-      const clients = [...villageJs.matchAll(/\['([a-z]+)','[A-Z][A-Za-z ]+'\]/g)].map(m => m[1]);
+      const clients = [...villageJs.split('/* ===== RUCHER')[0].matchAll(/\['([a-z]+)','[A-Z][A-Za-z ]+'\]/g)].map(m => m[1]);
       const vcl = villageJs.slice(villageJs.indexOf('const VCL={'));
       assert(clients.length === 8 && clients.every(k => new RegExp('^' + k + ':', 'm').test(vcl)), 'v65 : les 8 clients du marché ont chacun leur dessin');
       const prods = [...villageJs.slice(villageJs.indexOf('const MG_N=')).matchAll(/\{k:'([a-z]+)',n:/g)].map(m => m[1]);
       assert(prods.length >= 20 && prods.every(k => new RegExp('^' + k + ':`', 'm').test(villageJs)), 'v65 : tous les produits du marché sont dessinés');
       const sansFx = villageJs.replace(/burst\([^;]*;/g, '');
-      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65 : zéro emoji dans le marché (hors particules)');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65-v66 : zéro emoji dans le marché et le rucher (hors particules)');
       const ids = new Set([...villageJs.matchAll(/url\(#(va[A-Za-z]+)\)/g)].map(m => m[1]));
       assert([...ids].every(id => kicuitHtml.includes('id="' + id + '"')), 'v65 : chaque dégradé du village existe dans #g3defs');
       assert(/['"]\.\/js\/village\.js['"]/.test(swJs) && /src="js\/village\.js"/.test(kicuitHtml) && !/<filter/.test(villageJs), 'v65 : js/village.js chargé, préchargé hors ligne, sans <filter>');
