@@ -409,15 +409,26 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/if\(R\.busy\)\{vLater\(startDance,300\)/.test(villageJs), 'v64 : la danse des abeilles attend que l\'abeille soit posée (écran bloqué)');
     assert((villageJs.match(/draw\(\);check\(\);\}return;\}/g) || []).length === 2 && /if\(B\.step==='done'\)return;/.test(villageJs), 'v64 : balance vérifiée aussi quand on retire une masse, et verrouillée après une bonne réponse');
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
-    assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(kicuitJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
+    assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(villageJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v67 : nature dessinée */
+    {
+      const vnBloc = villageJs.slice(villageJs.indexOf('const VN={'), villageJs.indexOf('VN.neige='));
+      const cles = s => [...s.matchAll(/'([a-z]+)'/g)].map(m => m[1]);
+      const fq = villageJs.match(/const FOODQ=(.*)/)[1], bes = [...fq.matchAll(/\b[af]:'([a-z]+)'/g)].map(m => m[1]);
+      const ch = cles(villageJs.match(/const CHAINS=(.*)/)[1]);
+      const obj = [...villageJs.matchAll(/^const (?:OUTF|TAKE|WX2)=\{(.*)\};/gm)].flatMap(m => [...m[1].matchAll(/(?:^|[,}])([a-z]+):(?=['{])/g)].map(x => x[1])).filter(k => k !== 'take');
+      assert(bes.length === 16 && ch.length === 16 && obj.length >= 14 && [...bes, ...ch, ...obj].every(k => new RegExp('^' + k + ':`', 'm').test(vnBloc)), 'v67 : animaux, aliments, tenues et temps ont tous leur dessin');
+      assert(ch.every(k => new RegExp('\\b' + k + ":\\['").test(villageJs)), 'v67 : chaque maillon des chaînes alimentaires a son nom');
+      assert(['eau', 'saisons', 'meteo', 'eco'].every(k => villageJs.includes('VFN.nature_' + k + '=') && !kicuitJs.includes('VFN.nature_' + k + '=')), 'v67 : les 4 jeux de la nature sont dans js/village.js, une seule fois');
+    }
     /* v66 : rucher dessiné */
     {
       const fl = [...villageJs.slice(villageJs.indexOf('const FLW=')).split('\n')[0].matchAll(/k:'([a-z]+)'/g)].map(m => m[1]);
       assert(fl.length === 6 && fl.every(k => new RegExp('^' + k + ':', 'm').test(villageJs.slice(villageJs.indexOf('const VFL={')))), 'v66 : les 6 fleurs du rucher ont chacune leur dessin');
       assert(['ruche_butiner', 'ruche_ruche', 'ruche_miel'].every(k => villageJs.includes('VFN.' + k + '=') && !kicuitJs.includes('VFN.' + k + '=')), 'v66 : les 3 jeux du rucher sont dans js/village.js, une seule fois');
-      const cssR = kicuitHtml.slice(kicuitHtml.indexOf('/* rucher (dessins'), kicuitHtml.indexOf('/* nature */'));
-      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(cssR), 'v66 : zéro emoji dans le style du rucher');
+      const cssR = kicuitHtml.slice(kicuitHtml.indexOf('/* rucher (dessins'), kicuitHtml.indexOf('/* tuyaux */'));
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(cssR), 'v66-v67 : zéro emoji dans le style du rucher et de la nature');
     }
     /* v65 : marché dessiné */
     {
@@ -427,7 +438,7 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
       const prods = [...villageJs.slice(villageJs.indexOf('const MG_N=')).matchAll(/\{k:'([a-z]+)',n:/g)].map(m => m[1]);
       assert(prods.length >= 20 && prods.every(k => new RegExp('^' + k + ':`', 'm').test(villageJs)), 'v65 : tous les produits du marché sont dessinés');
       const sansFx = villageJs.replace(/burst\([^;]*;/g, '');
-      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65-v66 : zéro emoji dans le marché et le rucher (hors particules)');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65-v67 : zéro emoji dans le marché, le rucher et la nature (hors particules)');
       const ids = new Set([...villageJs.matchAll(/url\(#(va[A-Za-z]+)\)/g)].map(m => m[1]));
       assert([...ids].every(id => kicuitHtml.includes('id="' + id + '"')), 'v65 : chaque dégradé du village existe dans #g3defs');
       assert(/['"]\.\/js\/village\.js['"]/.test(swJs) && /src="js\/village\.js"/.test(kicuitHtml) && !/<filter/.test(villageJs), 'v65 : js/village.js chargé, préchargé hors ligne, sans <filter>');

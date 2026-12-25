@@ -1347,7 +1347,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #s-ruche .vdmap{width:460px;text-align:center}#s-ruche .vmapt{font-weight:900;font-size:19px;margin-bottom:6px}#s-ruche .vdmap>svg{width:450px;height:450px}#s-ruche .vpt{cursor:pointer}
 #s-ruche .vframe{display:flex;height:100%;background:#fff3d6}#s-ruche .vframe>svg{width:820px;height:100%;margin-left:8px}#s-ruche .vframeR{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center}#s-ruche .vframeR .vopt{min-height:56px;font-size:18px}#s-ruche .vframeR .vopt[data-ro]{display:flex;align-items:center;gap:12px;width:100%;min-height:74px}
 #s-ruche .vbig{display:flex;justify-content:center}#s-ruche .vrang{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#s-ruche .vreine{position:relative;width:max-content;margin:44px auto 6px}#s-ruche .vreine>svg:last-child{position:absolute;right:2%;top:-13%;transform:rotate(8deg)}
-#s-ruche .vet{display:inline-flex;vertical-align:middle}#s-ruche .vet .ic{width:28px;height:28px}#s-ruche .btn .ic{display:inline-block;width:30px;height:30px;vertical-align:-7px}
+#s-ruche .btn .ic{display:inline-block;width:30px;height:30px;vertical-align:-7px}
 #s-ruche .vmiel{position:relative;display:flex;flex-direction:column;height:100%;align-items:center;padding:14px 16px;gap:8px}#s-ruche .vmiel>*:not(.vfond){position:relative}#s-ruche .vmiel>.vq{background:#fff;border:3px solid #3b2f5c;border-radius:20px;padding:6px 22px;font-size:24px}
 #s-ruche .vsteps{display:flex;gap:10px}#s-ruche .vsteps span{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #3b2f5c;display:flex;align-items:center;justify-content:center;font-weight:900}#s-ruche .vsteps .on{background:var(--orange);color:#fff}#s-ruche .vsteps .ok{background:var(--green);color:#fff}
 #s-ruche .vmielm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%}#s-ruche .vmielm .cbar{flex:none;border:3px solid #3b2f5c;--bc:#ffb51a}
@@ -1364,34 +1364,33 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .vscr .vpicts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.vscr .vpict{width:140px;min-height:140px;border-radius:26px;background:#fff;box-shadow:0 6px 0 #c9d6ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;color:var(--ink)}
 .vscr .vseasR .vpict,.vscr .vmetR .vpict{width:128px;min-height:132px}.vscr .vpict span{font-size:56px;line-height:1.05}.vscr .vpict small{font-size:16px;font-weight:900;line-height:1.1;text-align:center}.vscr .vpict.ok{background:#e3f8e6}
 .cbar.wide{width:440px}
-/* nature */
-.vscr .vwsvg{position:absolute;inset:0;width:100%;height:100%}
-.vscr .wvap{display:none}.vscr .s-evap .wvap{display:block}.vscr .wvap path{animation:vapUp 2s ease-in infinite;opacity:0}
-@keyframes vapUp{0%{transform:translateY(0);opacity:0}30%{opacity:.9}100%{transform:translateY(-220px);opacity:0}}
-.vscr .wcloud{transition:transform 1.6s ease-in-out}.vscr .s-prec .wcloud ellipse:not([fill=transparent]){fill:#b8c2d4}
-.vscr .wrain{display:none}.vscr .s-prec .wrain{display:block}.vscr .wrain>*{animation:rainF .8s linear infinite}
+/* nature (dessins dans js/village.js) */
+.vscr .vet{display:inline-flex;vertical-align:middle}.vscr .vet .ic{width:28px;height:28px}
+#s-nature .vwsvg{position:absolute;inset:0;width:100%;height:100%}#s-nature .vni{display:block;margin:0 auto}
+#s-nature .wvap{display:none}#s-nature .s-evap .wvap{display:block}#s-nature .wvap path{animation:vapUp 2s ease-in infinite;opacity:0}
+@keyframes vapUp{0%{transform:translateY(0);opacity:0}30%{opacity:.95}100%{transform:translateY(-220px);opacity:0}}
+#s-nature .wcloud{transition:transform 1.6s ease-in-out}#s-nature .wcloud.cnudge{animation:none}#s-nature .wcloud.cnudge .wnu{animation:cNudge 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}#s-nature .s-prec .wnu{fill:#b8c4da}
+#s-nature .wghost{opacity:0}#s-nature .cnudge .wghost{opacity:1}
+#s-nature .wrain{display:none}#s-nature .s-prec .wrain{display:block}#s-nature .s-ruis .wrain{display:none}#s-nature .wrain>*{animation:rainF .8s linear infinite}
 @keyframes rainF{from{transform:translateY(0);opacity:1}to{transform:translateY(160px);opacity:0}}
-.vscr .s-ruis .wriver{stroke-dasharray:30 18;animation:riv .8s linear infinite}@keyframes riv{to{stroke-dashoffset:-48}}
-.vscr .vplic{position:absolute;transition:left 1.6s ease-in-out,top 1.6s ease-in-out;pointer-events:none;z-index:3}.vscr .vplic.snow svg path:first-child{fill:#fff}
-.vscr .vwq{position:absolute;right:20px;bottom:20px;width:360px;background:rgba(255,255,255,.92);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}.vscr .vwq.raf{right:auto;bottom:auto;left:240px;top:14px;width:330px}.vscr .vwn{position:absolute;left:20px;top:14px;font-size:26px}
-.vscr .vseas{display:flex;height:100%;align-items:center;padding:20px;gap:20px}.vscr .vseasL{position:relative}.vscr .vseasL svg{border-radius:24px}.vscr .vseasn{position:absolute;left:16px;top:12px;background:#fff;border-radius:16px;padding:4px 14px;font-size:26px;font-weight:900}
-.vscr .vseasR{flex:1;display:flex;flex-direction:column;gap:14px;align-items:stretch}.vscr .vav{width:150px;height:150px;margin:0 auto}.vscr .vav svg{width:100%;height:100%}
-#s-nature .leaf{animation:leafF 3s linear infinite}@keyframes leafF{from{transform:translate(0,-80px) rotate(0)}to{transform:translate(30px,60px) rotate(240deg)}}
+#s-nature .wriver{stroke-dasharray:34 58 14 54;opacity:.75}#s-nature .s-ruis .wriver{animation:riv 1.4s linear infinite}@keyframes riv{to{stroke-dashoffset:-160}}#s-nature path[data-w="river"].cnudge{animation:rivN 1s ease-in-out infinite}@keyframes rivN{50%{stroke:#b5e4ff}}
+#s-nature .vplic{position:absolute;transition:left 1.6s ease-in-out,top 1.6s ease-in-out;pointer-events:none;z-index:3}#s-nature .vplic.snow .vplc{fill:#fff}
+#s-nature .vwq{position:absolute;right:20px;bottom:16px;width:360px;background:#fff;border:3px solid #3b2f5c;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px}#s-nature .vwq.raf{right:auto;bottom:auto;left:232px;top:14px;width:360px}#s-nature .vwq:empty{display:none}#s-nature .vwn{position:absolute;left:18px;top:10px}#s-nature .vwn .ic{width:30px;height:38px}
+#s-nature .vseas{display:flex;height:100%;align-items:center;padding:20px;gap:20px;background:#fff3d6}#s-nature .vseasL{position:relative}#s-nature .vseasL>svg{border-radius:26px;border:3px solid #3b2f5c;box-sizing:content-box}#s-nature .vseasn{position:absolute;left:16px;top:14px;background:#fff;border:3px solid #3b2f5c;border-radius:18px;padding:4px 16px 4px 10px;font-size:26px;font-weight:900;display:flex;align-items:center;gap:8px}
+#s-nature .vseasR{flex:1;display:flex;flex-direction:column;gap:14px;align-items:stretch}#s-nature .vav{width:160px;height:160px;margin:0 auto;position:relative}#s-nature .vav>svg{width:100%;height:100%}#s-nature .vav i{position:absolute;right:-84px;bottom:0}
+#s-nature .leaf{animation:leafF 3.4s linear infinite}@keyframes leafF{0%{transform:translate(0,-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(36px,90px);opacity:0}}
 #s-nature .flake{animation:flk 4s linear infinite}@keyframes flk{from{transform:translateY(-40px)}to{transform:translateY(120px)}}
-.vscr .vorb{display:flex;height:100%}.vscr .vorb>svg{width:700px;height:100%}.vscr .vorbR{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center}.vscr .vorbR .vopt{font-size:19px}
-.vscr .vearth{cursor:pointer}.vscr .vearth.sel circle:first-child{fill:rgba(255,210,90,.35)}
-.vscr .vmet{display:flex;height:100%;align-items:center;padding:20px;gap:24px}
-.vscr .vwin{width:560px;height:480px;border:16px solid #fff;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 0 0 6px #c99b6b}.vscr .vwinsky{font-size:140px;text-align:center;margin-top:80px}
-.vscr .wx-soleil{background:linear-gradient(#8fd3ff,#e9f8ff)}.vscr .wx-pluie{background:linear-gradient(#8a96ad,#c9d2e3)}.vscr .wx-neige{background:linear-gradient(#c9d6e6,#fff)}.vscr .wx-vent{background:linear-gradient(#a8d8ff,#e0f2ff)}.vscr .wx-orage{background:linear-gradient(#3a3f55,#6f7a92)}
-.vscr .vrainf{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 18px,rgba(255,255,255,.55) 18px 20px);animation:rainBg .4s linear infinite}@keyframes rainBg{to{background-position:0 40px}}
-.vscr .vsnowf{position:absolute;inset:0;background-image:radial-gradient(#fff 3px,transparent 4px);background-size:40px 40px;animation:snowBg 3s linear infinite}@keyframes snowBg{to{background-position:20px 120px}}
-.vscr .vwindf{position:absolute;top:60%;left:0;font-size:50px;white-space:nowrap;animation:windF 2s linear infinite}@keyframes windF{from{transform:translateX(-200px)}to{transform:translateX(600px)}}
-.vscr .vmetR{flex:1;display:flex;flex-direction:column;gap:16px}
-.vscr .vstat{display:flex;height:100%}.vscr .vstat>svg{width:700px;height:100%}.vscr .vstatR{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center}
-.vscr .veco{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:22px;padding:20px}.vscr .vecoA{font-size:150px;line-height:1}
-.vscr .vchain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:30px}.vscr .vcard{background:#fff;border-radius:18px;padding:12px 16px;font-size:24px;font-weight:900;box-shadow:0 4px 0 #c9d6ee}.vscr .vcard.ok{background:#e3f8e6}.vscr .vcard.vghost{opacity:.5;border:3px dashed #9aa3b8;box-shadow:none}
-.vscr .vsim{display:flex;gap:40px;align-items:flex-end;height:280px}.vscr .vsimb{width:120px;height:260px;background:#eef2f8;border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.vscr .vsimf{position:absolute;left:0;right:0;bottom:0;border-radius:16px;transition:height .6s}.vscr .vsimb span{position:relative;font-size:46px}.vscr .vsimb b{position:relative;font-size:22px}
+#s-nature .vorb{display:flex;height:100%;background:#fff3d6}#s-nature .vorb>svg{width:690px;height:100%}#s-nature .vorbR{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center}#s-nature .vorbR .vopt{font-size:19px}#s-nature .vearth{cursor:pointer}
+#s-nature .vmet{display:flex;height:100%;align-items:center;padding:20px;gap:24px;background:#ffe6cf}#s-nature .vfen{width:600px;height:536px;flex:none}#s-nature .vmetR{flex:1;display:flex;flex-direction:column;gap:14px}#s-nature .vtps{padding:8px;min-height:120px}
+#s-nature .npluie{animation:nplF .7s linear infinite}@keyframes nplF{from{transform:translate(24px,-80px)}to{transform:translate(0,0)}}#s-nature .nneige{animation:nneF 3.6s linear infinite}@keyframes nneF{from{transform:translateY(-110px)}to{transform:translateY(0)}}
+#s-nature .nvent{animation:nveF 2.2s linear infinite}@keyframes nveF{from{transform:translateX(-280px)}to{transform:translateX(560px)}}#s-nature .npli{transform-origin:162px 380px;animation:nplP 1.1s ease-in-out infinite alternate}@keyframes nplP{from{transform:skewX(-4deg)}to{transform:skewX(-14deg)}}
+#s-nature .necl{animation:nec 2.6s linear infinite}@keyframes nec{0%,58%,66%,100%{opacity:0}60%,64%{opacity:1}72%,86%{opacity:1}90%{opacity:0}}
+#s-nature .vstat{display:flex;height:100%;background:#fff3d6}#s-nature .vstat>svg{width:770px;height:100%;overflow:visible}#s-nature .vstatR{flex:1;position:relative;background:#fff3d6;padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+#s-nature .veco{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:18px;padding:16px}#s-nature .veco>*:not(.vfond){position:relative;z-index:1}#s-nature .veco>.vq{background:#fff;border:3px solid #3b2f5c;border-radius:20px;padding:6px 22px;max-width:960px}#s-nature .veco>.vq:has(>.vet:empty:only-child){visibility:hidden}
+#s-nature .vopt.huge{display:flex;align-items:center;justify-content:center;width:160px;padding:6px}#s-nature .vani,#s-nature .vcard{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:18px;font-weight:900;min-width:146px;padding:10px 12px}
+#s-nature .vchain{display:flex;align-items:center;gap:10px;justify-content:center;min-height:160px}#s-nature .vcard{background:#fff;border:3px solid #3b2f5c;border-radius:20px}#s-nature .vcard.ok{background:#e9fae6}#s-nature .vcard.vghost{min-height:150px;justify-content:center;font-size:54px;opacity:.75;border-style:dashed}#s-nature .nfl{width:44px;height:32px;display:inline-block;vertical-align:middle}
+#s-nature .vsim{display:flex;gap:34px;align-items:flex-end}#s-nature .vsimb{width:130px;background:#fff;border:3px solid #3b2f5c;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}#s-nature .vsimb b{font-size:24px}#s-nature .vsimt{width:84px;height:190px;background:#eef2f8;border:3px solid #3b2f5c;border-radius:12px;position:relative;overflow:hidden}#s-nature .vsimf{position:absolute;left:0;right:0;bottom:0;transition:height .6s}
+#s-nature .vbilan{gap:10px;padding:8px 16px}#s-nature .vbilan .vsimt{height:100px}#s-nature .vbilan .vni{width:58px;height:58px}#s-nature .vbilan .vsimb{padding:4px 8px;gap:3px}#s-nature .vbilan .vopts{gap:10px}#s-nature .vbilan .vopt{min-height:58px;font-size:19px}
 /* tuyaux */
 .vscr .vpipe{display:flex;height:100%}.vscr .vpipe>svg{width:840px;height:100%;flex:none}.vscr .vpipeR .btn{height:70px;font-size:24px;padding:0 18px}.vscr .vpipeR{flex:1;padding:12px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
 .vscr .pcell{cursor:pointer}.vscr .vqueue{display:flex;flex-direction:column;gap:6px}.vscr .vqueue svg{width:56px;height:56px;opacity:.6}.vscr .vqueue svg.next{width:84px;height:84px;opacity:1;outline:4px solid var(--orange);border-radius:10px}
@@ -5104,162 +5103,7 @@ const kpVal=st=>parseFloat((st.v||'').replace(',','.'));
 
 /* ===== MARCHÉ : déplacé dans js/village.js (v65) ===== */
 /* ===== RUCHER : déplacé dans js/village.js (v66) ===== */
-/* ===== LA NATURE ===== */
-const PLIC=`<svg viewBox="0 0 60 76" width="60" height="76"><path d="M30 2 C30 2 4 36 4 50 a26 26 0 0 0 52 0 C56 36 30 2 30 2z" fill="#5aa9ff" stroke="#2f62c2" stroke-width="3"/><ellipse cx="20" cy="40" rx="6" ry="9" fill="#fff" opacity=".5"/><circle cx="22" cy="52" r="5" fill="#fff"/><circle cx="38" cy="52" r="5" fill="#fff"/><circle cx="23" cy="53" r="2.6" fill="#2b2350"/><circle cx="39" cy="53" r="2.6" fill="#2b2350"/><path d="M24 63 q6 5 12 0" stroke="#2b2350" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
-const WSTEPS=[
-  {k:'evap',t:'sun',n:'Évaporation',p:[640,110],a:['Le soleil chauffe la mer : l\'eau monte dans le ciel, en vapeur invisible !','Évaporation : chauffée par le soleil, l\'eau de la mer devient de la vapeur, un gaz invisible qui monte.']},
-  {k:'cond',t:'sky',n:'Condensation',p:[780,120],a:['En haut, il fait froid : la vapeur fait des petites gouttes. C\'est un nuage !','Condensation : en altitude il fait froid, la vapeur redevient de minuscules gouttelettes, qui forment un nuage.']},
-  {k:'prec',t:'cloud',n:'Précipitations',p:[820,330],a:['Le nuage est trop lourd : il pleut sur la montagne !','Précipitations : les gouttelettes se regroupent, deviennent trop lourdes et tombent en pluie, ou en neige quand il fait moins de 0 °C.']},
-  {k:'ruis',t:'river',n:'Ruissellement',p:[300,500],a:['L\'eau coule dans la rivière jusqu\'à la mer. Et ça recommence !','Ruissellement : l\'eau coule sur le sol, dans les ruisseaux et les rivières, jusqu\'à la mer.']},
-  {k:'infi',t:'ground',n:'Infiltration',p:[600,540],a:['','Infiltration : une partie de l\'eau traverse le sol et remplit la nappe phréatique. C\'est là qu\'on pompe une partie de l\'eau du robinet.']}];
-VFN.nature_eau=function(){
-  const A=isA(),W={i:0,cyc:0,cold:!A&&Math.random()<.5,busy:0,ok:0};VIL.w=W;
-  const steps=()=>A?WSTEPS.slice(0,4):WSTEPS;
-  const svg=()=>`<svg viewBox="0 0 1140 622" class="vwsvg" id="wSvg"><defs><linearGradient id="wSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient></defs>
-    <rect width="1140" height="622" fill="url(#wSky)"/>
-    <g data-w="sun" class="wsun"><circle cx="130" cy="110" r="70" fill="#ffd25a" opacity=".3"/><circle cx="130" cy="110" r="50" fill="#ffd25a"/><circle cx="130" cy="110" r="90" fill="transparent"/></g>
-    <rect data-w="sky" x="300" y="20" width="560" height="200" fill="transparent"/>
-    <path d="M620 470 L820 170 L1000 380 L1140 300 V540 H620z" fill="#8a96ad"/><path d="M820 170 l44 64 l-26 -10 l-22 18 l-24 -16 l-24 10z" fill="#fff"/>
-    <rect y="470" width="1140" height="152" fill="#8cce5e"/><rect y="540" width="1140" height="82" fill="#b08a5a"/><rect y="590" width="1140" height="32" fill="${A?'#b08a5a':'#5aa9ff'}" opacity="${A?1:.75}"/>${A?'':'<text x="1130" y="612" text-anchor="end" font-size="16" font-weight="900" fill="#fff">nappe phréatique</text>'}
-    <path d="M0 440 q200 -10 360 20 L360 540 H0z" fill="#3a8fe0"/><path d="M0 450 q200 -10 340 20" stroke="#fff" stroke-width="4" fill="none" opacity=".5"/><text x="80" y="510" font-size="26" font-weight="900" fill="#fff">la mer</text>
-    <path data-w="river" d="M840 330 q-60 80 -180 120 q-150 50 -300 30" stroke="#3a8fe0" stroke-width="26" fill="none" stroke-linecap="round" class="wriver"/><path d="M840 330 q-60 80 -180 120 q-150 50 -300 30" stroke="transparent" stroke-width="80" fill="none" data-w="river"/>
-    <rect data-w="ground" x="380" y="540" width="560" height="60" fill="transparent"/>
-    <g id="wVap" class="wvap">${[0,1,2,3,4].map(i=>`<path d="M${120+i*45} 430 q10 -20 0 -40 q-10 -20 0 -40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" style="animation-delay:${i*.25}s"/>`).join('')}</g>
-    <g data-w="cloud" id="wCloud" class="wcloud" style="transform:translate(780px,120px) scale(.3)"><ellipse cx="0" cy="0" rx="110" ry="48" fill="#fff"/><ellipse cx="-50" cy="-30" rx="60" ry="44" fill="#fff"/><ellipse cx="50" cy="-34" rx="66" ry="50" fill="#fff"/><ellipse cx="0" cy="0" rx="150" ry="90" fill="transparent"/></g>
-    <g id="wRain" class="wrain">${Array.from({length:18},(_,i)=>W.cold?`<text x="${700+(i%6)*45}" y="${170+Math.floor(i/6)*30}" font-size="22" style="animation-delay:${(i%5)*.15}s">❄️</text>`:`<line x1="${700+(i%6)*45}" y1="${170+Math.floor(i/6)*30}" x2="${694+(i%6)*45}" y2="${190+Math.floor(i/6)*30}" stroke="#3a8fe0" stroke-width="4" stroke-linecap="round" style="animation-delay:${(i%5)*.15}s"/>`).join('')}</g>
-    ${A?'':`<g><rect x="1050" y="40" width="20" height="120" rx="10" fill="#fff" stroke="#5d6c8c" stroke-width="3"/><rect x="1054" y="${W.cold?120:80}" width="12" height="${W.cold?36:76}" rx="6" fill="#e2263e"/><text x="1060" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#2b2350">${W.cold?'−5 °C':'8 °C'}</text><text x="1060" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#2b2350">montagne</text></g>`}
-  </svg><div class="vplic" id="wPlic" style="left:150px;top:420px">${PLIC}</div><div class="vwq ${A?'':'raf'}" id="wQ"></div><div class="vwn">${'💧'.repeat(W.ok)}</div>`;
-  const ask=()=>{const st=steps()[W.i];
-    if(A){vNudge(`[data-w="${st.t}"]`);$('wQ').innerHTML=`<div class="vq">${['Touche le soleil !','Touche le ciel !','Touche le nuage !','Touche la rivière !'][W.i]}</div>`;}
-    else{const names=shuf(steps().map(s=>s.n)).slice(0,3);if(!names.includes(st.n))names[Math.floor(Math.random()*3)]=st.n;
-      $('wQ').innerHTML=`<div class="vq">Que se passe-t-il ensuite pour Plic ?</div><div class="vopts">${names.map(n=>`<button class="vopt" data-n="${n}">${n}</button>`).join('')}</div>`;}};
-  const play=()=>{const st=steps()[W.i],sv=$('wSvg');W.busy=1;vNudge(null);sv.classList.add('s-'+st.k);
-    if(st.k==='evap'){SND.eau&&0;}if(st.k==='prec')(W.cold?tone(1500,0,.3,'sine',.05):SND.eau());if(st.k==='cond')noise(.8,.08,'bandpass',600);
-    const c=$('wCloud');if(st.k==='cond')c.style.transform='translate(780px,120px) scale(1)';if(st.k==='prec')c.style.transform='translate(820px,150px) scale(1.1)';if(st.k==='ruis'||st.k==='infi')c.style.transform='translate(820px,150px) scale(.5)';
-    const pl=$('wPlic');pl.style.left=st.p[0]+'px';pl.style.top=st.p[1]+'px';if(st.k==='prec'&&W.cold)pl.classList.add('snow');if(st.k==='ruis')pl.classList.remove('snow');
-    say(T(st.a[0],st.a[1]),T(undefined,false));
-    vLater(()=>{W.busy=0;W.i++;if(W.i>=steps().length){W.cyc++;cycleDone();}else ask();},A?3600:2600);};
-  const cycleDone=()=>{award('n_eau');if(!A&&W.cold)award('n_neige');const st=vStar('eau');sfx.fanfare();burst($('wPlic'),['💧','✨'],8,90);
-    say(T('Bravo ! Plic a fait le tour : c\'est le cycle de l\'eau !'+(st?' Une étoile !':''),`Cycle complet !${st?' +1 étoile.':''} C'est toujours la même eau qui tourne depuis des milliards d'années : les dinosaures ont peut-être bu la même goutte que toi !`),T(undefined,'Bravo !'));
-    vLater(()=>{W.i=0;W.cold=!A&&Math.random()<.5;vW().innerHTML=svg();ask();},6500);};
-  vW().innerHTML=svg();ask();say(T('Voici Plic, une goutte d\'eau. Aide-la à voyager !','Voici Plic, une goutte d\'eau de mer. Suis son voyage : le cycle de l\'eau.'));
-  V.tap=e=>{if(W.busy)return;const st=steps()[W.i];
-    if(A){const w=e.target.closest('[data-w]');if(!w)return;if(w.dataset.w===st.t){W.ok++;play();}else say(['Touche le soleil : il est tout jaune !','Touche le ciel, en haut !','Touche le nuage !','Touche la rivière bleue !'][W.i]);return;}
-    const b=e.target.closest('[data-n]');if(!b)return;if(b.dataset.n===st.n){W.ok++;sfx.ding();play();}else{sfx.whine();say('Pas encore : '+st.n.toLowerCase()+' d\'abord. Indice : '+T('',st.a[1].split(':')[1].split('.')[0].trim())+'…',false);}};
-};
-/* les saisons */
-const SEAS={printemps:{e:'🌸',sky:'#bfe6ff',tree:'#ffb3d1',grd:'#8cdc6a',ani:'🐦',x:['Au printemps, les arbres fleurissent et les hirondelles reviennent.','Printemps : les jours rallongent, les bourgeons éclosent, les hirondelles reviennent d\'Afrique.'],good:'pull',sun:200},
-  ete:{e:'☀️',sky:'#8fd3ff',tree:'#3fa34d',grd:'#a6dc76',ani:'🦋',x:['En été, il fait chaud et les fruits mûrissent.','Été : les jours sont les plus longs, le soleil monte haut dans le ciel.'],good:'maillot',sun:90},
-  automne:{e:'🍂',sky:'#d6e2ee',tree:'#ff8a3a',grd:'#c9b46a',ani:'🍄',x:['En automne, les feuilles tombent et on ramasse les champignons.','Automne : les arbres perdent leurs feuilles pour économiser l\'eau pendant l\'hiver.'],good:'cire',sun:240},
-  hiver:{e:'❄️',sky:'#c9d6e6',tree:'none',grd:'#f2f6fb',ani:'🦔',x:['En hiver, il fait froid. Le hérisson dort jusqu\'au printemps !','Hiver : jours courts, soleil bas. Le hérisson hiberne : son cœur passe d\'environ 200 à une vingtaine de battements par minute.'],good:'bonnet',sun:300}};
-const SNAME={printemps:'le printemps',ete:'l\'été',automne:'l\'automne',hiver:'l\'hiver'};
-const OUTF={pull:['🧥','Pull léger'],maillot:['🩱🧢','Maillot et casquette'],cire:['☔🥾','Ciré et bottes'],bonnet:['🧣🧤','Bonnet et gants']};
-const pict=(attr,v,[e,n],cls='')=>`<button class="vpict ${cls}" ${attr}="${v}"><span>${e}</span><small>${n}</small></button>`;
-function seasonSVG(k,w=640){const S2=SEAS[k];return `<svg viewBox="0 0 640 420" width="${w}"><rect width="640" height="420" fill="${S2.sky}"/><circle cx="520" cy="${S2.sun*.6}" r="40" fill="#ffd25a"/><rect y="310" width="640" height="110" fill="${S2.grd}"/>
-  <rect x="190" y="180" width="34" height="140" rx="10" fill="#8a5a36"/><path d="M207 200 l-60 -60 M207 220 l70 -70 M207 190 v-80" stroke="#8a5a36" stroke-width="12" stroke-linecap="round"/>
-  ${S2.tree!=='none'?`<circle cx="207" cy="130" r="90" fill="${S2.tree}"/><circle cx="160" cy="110" r="50" fill="${S2.tree}"/><circle cx="260" cy="105" r="55" fill="${S2.tree}"/>`:''}
-  ${k==='printemps'?Array.from({length:10},(_,i)=>`<circle cx="${140+(i*37)%150}" cy="${70+(i*23)%110}" r="7" fill="#fff"/>`).join(''):''}${k==='ete'?Array.from({length:7},(_,i)=>`<circle cx="${150+(i*41)%130}" cy="${110+(i*29)%80}" r="9" fill="#e2263e"/>`).join(''):''}
-  ${k==='automne'?Array.from({length:8},(_,i)=>`<text x="${120+(i*67)%400}" y="${200+(i*31)%110}" font-size="26" class="leaf" style="animation-delay:${i*.4}s">🍂</text>`).join(''):''}
-  ${k==='hiver'?Array.from({length:30},(_,i)=>`<circle cx="${(i*71)%640}" cy="${(i*43)%300}" r="4" fill="#fff" class="flake" style="animation-delay:${(i%7)*.4}s"/>`).join('')+'<ellipse cx="460" cy="330" rx="70" ry="20" fill="#fff"/>':''}
-  <text x="430" y="${k==='hiver'?345:370}" font-size="56">${S2.ani}</text>${k==='hiver'?'<text x="440" y="300" font-size="28">💤</text>':''}${k==='printemps'?'<text x="330" y="90" font-size="40">🐦</text>':''}</svg>`;}
-VFN.nature_saisons=function(){
-  const A=isA(),Z={order:shuf(Object.keys(SEAS)),i:0,ok:0,step:'dress'};VIL.z=Z;
-  if(A){const draw=()=>{Z.lock=0;const k=Z.order[Z.i],opts=shuf([SEAS[k].good,...shuf(Object.values(SEAS).map(s=>s.good).filter(g=>g!==SEAS[k].good&&!(['pull','cire'].includes(g)&&['pull','cire'].includes(SEAS[k].good)))).slice(0,2)]);
-      vW().innerHTML=`<div class="vseas"><div class="vseasL">${seasonSVG(k)}<div class="vseasn">${SEAS[k].e} ${SNAME[k]}</div></div><div class="vseasR"><div class="vav">${avatar(S.player)}</div><div class="vq">Qu'est-ce qu'on met ?</div><div class="vpicts">${opts.map(o=>pict('data-o',o,OUTF[o])).join('')}</div><div class="vq">${'⭐'.repeat(Z.ok)}</div></div></div>`;
-      say(`C'est ${SNAME[k]} ! ${SEAS[k].x[0]} Qu'est-ce qu'on met ?`);};
-    draw();V.tap=e=>{if(Z.lock)return;const b=e.target.closest('[data-o]');if(!b)return;const k=Z.order[Z.i];
-      if(b.dataset.o!==SEAS[k].good){sfx.whine();say({maillot:'Brr, en maillot ? Il fait trop froid !',bonnet:'Un bonnet ? Tu vas avoir trop chaud !',cire:'Il ne pleut pas, pas besoin de ciré !',pull:'Hum, pas tout à fait…'}[b.dataset.o]);return;}
-      Z.lock=1;Z.ok++;sfx.ding();Z.i++;if(Z.i>=4){award('n_saisons');const st=vStar('saisons');sfx.fanfare();say('Bravo ! Printemps, été, automne, hiver : les quatre saisons !'+(st?' Une étoile !':''));Z.i=0;Z.ok=0;Z.order=shuf(Object.keys(SEAS));vLater(draw,4000);}else{say('Super tenue !');vLater(draw,1500);}};return;}
-  /* Raf : la Terre penchée */
-  const POS=[{k:'juin',a:0},{k:'sept',a:90},{k:'dec',a:180},{k:'mars',a:270}];
-  const QZ=[{t:'Place la Terre pour l\'ÉTÉ en France.',pos:'juin'},{t:'Place la Terre pour l\'HIVER en France.',pos:'dec'},
-    {t:'Pourquoi fait-il plus chaud en été ?',o:['La Terre est plus près du Soleil','Les rayons arrivent plus droits et les jours sont plus longs','Le Soleil chauffe plus fort en été'],a:1,x:'L\'axe de la Terre est penché (23,4°). En été, notre moitié est penchée vers le Soleil : rayons plus droits, jours plus longs. La distance n\'y est pour rien : la Terre est même un peu plus près du Soleil en janvier !'},
-    {t:'En décembre, en Australie, c\'est…',o:['l\'hiver','l\'été','le printemps'],a:1,x:'En décembre, l\'hémisphère sud est penché vers le Soleil : c\'est l\'été en Australie. Le Père Noël y arrive en short !'},
-    {t:'À Paris, le 21 juin, combien d\'heures de jour environ ?',o:['8 heures','12 heures','16 heures'],a:2,x:'Environ 16 heures de jour le 21 juin, et seulement 8 heures le 21 décembre.'}];
-  const draw=()=>{Z.lock=0;const Q=QZ[Z.i];const sel=Z.sel;
-    const earth=(p)=>{const r=200,x=320+Math.cos(p.a*Math.PI/180)*r,y=230+Math.sin(p.a*Math.PI/180)*r*.45;const tilt=-23;const th=Math.atan2(y-230,x-320)*180/Math.PI;return `<g data-p="${p.k}" class="vearth ${sel===p.k?'sel':''}"><circle cx="${x}" cy="${y}" r="44" fill="transparent"/><circle cx="${x}" cy="${y}" r="30" fill="#4c8dff"/><g transform="translate(${x} ${y}) rotate(${th})"><path d="M0 -30 a30 30 0 0 1 0 60z" fill="#13235e" opacity=".75"/></g><g transform="translate(${x} ${y}) rotate(${tilt})"><line y1="-44" y2="44" stroke="#fff" stroke-width="3"/><circle cy="-14" r="5" fill="#ff5a5a"/></g></g>`;};
-    vW().innerHTML=`<div class="vorb"><svg viewBox="0 0 640 470"><rect width="640" height="470" fill="#141a33"/>${Array.from({length:30},(_,i)=>`<circle cx="${(i*97)%640}" cy="${(i*53)%470}" r="1.5" fill="#fff"/>`).join('')}
-      <ellipse cx="320" cy="230" rx="200" ry="90" fill="none" stroke="#5d6c8c" stroke-width="2" stroke-dasharray="6 6"/><circle cx="320" cy="230" r="48" fill="#ffd25a"/><text x="320" y="236" text-anchor="middle" font-size="16" font-weight="900" fill="#8a5a10">Soleil</text>
-      ${POS.map(earth).join('')}<text x="20" y="455" font-size="15" fill="#c9d2e3">Le point rouge = la France · l'axe garde toujours la même direction</text></svg>
-      <div class="vorbR"><div class="vq big">${Q.t}</div>${Q.o?`<div class="vopts col">${Q.o.map((o,i)=>`<button class="vopt" data-o="${i}">${o}</button>`).join('')}</div>`:'<div class="vq small">Touche une des 4 Terres.</div>'}<div class="vq">${'⭐'.repeat(Z.ok)} ${Z.i+1}/5</div></div></div>`;};
-  draw();say('Pourquoi y a-t-il des saisons ? Regarde la Terre tourner autour du Soleil : son axe est penché.',false);
-  V.tap=e=>{if(Z.lock)return;const Q=QZ[Z.i];if(!Q)return;let good=null,x='';
-    if(!Q.o){const p=e.target.closest('[data-p]');if(!p)return;Z.sel=p.dataset.p;good=p.dataset.p===Q.pos;x=good?(Q.pos==='juin'?'Oui : le pôle Nord et la France sont penchés vers le Soleil.':'Oui : notre moitié de Terre est penchée à l\'opposé du Soleil.'):'Regarde vers où penche le pôle Nord (en haut de l\'axe) : vers le Soleil = été.';}
-    else{const o=e.target.closest('[data-o]');if(!o)return;good=+o.dataset.o===Q.a;x=Q.x;}
-    Z.lock=1;if(good){Z.ok++;sfx.ding();}else sfx.whine();say((good?'Bravo ! ':'Non. ')+x,false);Z.i++;Z.sel=null;
-    if(Z.i>=QZ.length){if(Z.ok>=4)award('n_axe');award('n_saisons');const st=vStar('saisons');vLater(()=>{say(`${Z.ok}/5.${st?' +1 étoile.':''} Les saisons viennent de l'inclinaison de la Terre.`,false);Z.i=0;Z.ok=0;draw();},4200);}else vLater(draw,Q.o?4200:2200);};
-};
-/* la météo */
-const WX2={soleil:{e:'☀️',n:'Il fait beau',take:'lunettes'},pluie:{e:'🌧️',n:'Il pleut',take:'parapluie'},neige:{e:'❄️',n:'Il neige',take:'bonnet'},vent:{e:'💨',n:'Il y a du vent',take:'cerfvolant'},orage:{e:'⛈️',n:'Il y a de l\'orage',take:'maison'}};
-const TAKE={lunettes:['😎','Lunettes de soleil'],parapluie:['☂️','Parapluie'],bonnet:['🧣🧤','Bonnet et gants'],cerfvolant:['🪁','Cerf-volant'],maison:['🏠','On reste à l\'abri']};
-VFN.nature_meteo=function(){
-  const A=isA(),M2={i:0,ok:0,step:1};VIL.mt=M2;
-  if(A){const draw=()=>{M2.lock=0;const k=M2.k,W2=WX2[k];
-      const win=`<div class="vwin wx-${k}"><div class="vwinsky">${k==='soleil'?'☀️':k==='orage'?'⛈️':k==='neige'?'🌨️':k==='pluie'?'🌧️':'🌬️'}</div>${k==='pluie'||k==='orage'?'<div class="vrainf"></div>':''}${k==='neige'?'<div class="vsnowf"></div>':''}${k==='vent'?'<div class="vwindf">🍃 🍂 🍃</div>':''}</div>`;
-      const opts=M2.step===1?shuf([k,...shuf(Object.keys(WX2).filter(x=>x!==k)).slice(0,2)]).map(o=>`<button class="vopt big vemo" data-w="${o}">${WX2[o].e}</button>`).join(''):shuf([W2.take,...shuf(Object.values(WX2).map(x=>x.take).filter(t=>t!==W2.take)).slice(0,2)]).map(o=>pict('data-t',o,TAKE[o])).join('');
-      vW().innerHTML=`<div class="vmet">${win}<div class="vmetR"><div class="vq big">${M2.step===1?'Quel temps fait-il ?':'Qu\'est-ce qu\'on prend ?'}</div><div class="${M2.step===1?'vopts col':'vpicts'}">${opts}</div><div class="vq">${'⭐'.repeat(M2.ok)}</div></div></div>`;
-      if(k==='orage'&&M2.step===1)SND.orage();if(k==='pluie'&&M2.step===1)SND.eau();};
-    const next=()=>{M2.k=shuf(Object.keys(WX2).filter(k=>k!==M2.k))[0];M2.step=1;draw();say('Regarde par la fenêtre. Quel temps fait-il ?');};
-    next();V.tap=e=>{if(M2.lock)return;const w=e.target.closest('[data-w]'),t=e.target.closest('[data-t]');
-      if(M2.step===1&&w){if(w.dataset.w!==M2.k){sfx.whine();say('Regarde bien par la fenêtre !');return;}M2.lock=1;sfx.ding();wxSet(M2.k==='vent'?'vent':(M2.k==='pluie'||M2.k==='orage'||M2.k==='neige')?'pluie':'soleil',false);say(WX2[M2.k].n+' ! Qu\'est-ce qu\'on prend ?');M2.step=2;vLater(draw,500);return;}
-      if(M2.step===2&&t){if(t.dataset.t!==WX2[M2.k].take){sfx.whine();say('Hum, ce n\'est pas le meilleur choix…');return;}
-        M2.lock=1;M2.ok++;sfx.ding();say(M2.k==='orage'?'Oui ! Pendant l\'orage, on reste à l\'abri dans la maison.':'Bonne idée !');
-        if(M2.ok>=5){award('n_meteo');const st=vStar('meteo');sfx.fanfare();say(`Bravo, tu es ${G('présentateur','présentatrice')} météo !`+(st?' Une étoile !':''));M2.ok=0;}vLater(next,2200);}};return;}
-  /* Raf : la station météo */
-  const rounds=()=>{const r=n=>Math.floor(Math.random()*n);const T0=[-6,-2,3,8,14,21,27][r(7)],rain=[0,2,5,12,25][r(5)],dir=['nord','est','sud','ouest'][r(4)],p=[995,1002,1013,1025,1032][r(5)],trend=[-1,0,1][r(3)];return {T0,rain,dir,p,trend};};
-  const Qs=[
-    d=>({t:'Lis le thermomètre : quelle température ?',o:shuf([d.T0,d.T0+5,d.T0-4]).map(v=>v+' °C'),a:d.T0+' °C',x:d.T0<0?'Sous zéro : l\'eau gèle, attention au verglas !':'Le liquide monte quand il fait chaud : il se dilate.'}),
-    d=>({t:'Le pluviomètre : combien de pluie est tombée ?',o:shuf([d.rain,d.rain+8,Math.max(0,d.rain-1)+20]).map(v=>v+' mm'),a:d.rain+' mm',x:`${d.rain} mm de pluie = ${d.rain} litres d'eau sur chaque mètre carré.`}),
-    d=>({t:'La girouette : d\'où vient le vent ?',o:shuf(['nord','est','sud','ouest']).slice(0,3).concat([]).filter((v,i,a)=>a.indexOf(v)===i),a:d.dir,x:'La flèche de la girouette pointe vers l\'endroit d\'où vient le vent. En France, le vent d\'ouest vient de l\'océan et apporte souvent la pluie.'}),
-    d=>({t:`Baromètre : ${d.p} hPa, ${d.trend<0?'en forte baisse':d.trend>0?'en hausse':'stable'}. Quel temps demain ?`,o:['Beau temps','Pluie et vent','Neige garantie'],a:d.trend<0||(d.trend===0&&d.p<1005)?'Pluie et vent':'Beau temps',x:'Une pression qui baisse annonce une dépression : nuages, pluie et vent. Une pression haute (anticyclone) annonce du beau temps.'}),
-    d=>{const s=[3,6,9,12][Math.floor(Math.random()*4)];return {t:`Orage ! Tu comptes ${s} secondes entre l'éclair et le tonnerre. Il est à quelle distance ?`,o:shuf([s/3+' km',s+' km',s*3+' km']),a:s/3+' km',x:'La lumière arrive presque tout de suite, le son fait environ 340 m par seconde : 3 secondes = 1 km.'};}];
-  const draw=()=>{const d=M2.d,Q=M2.q;const ang={nord:0,est:90,sud:180,ouest:270}[d.dir];
-    if(!Q.o.includes(Q.a))Q.o[0]=Q.a;
-    vW().innerHTML=`<div class="vstat"><svg viewBox="0 0 700 500"><rect width="700" height="500" rx="20" fill="#e6f5ff"/>
-      <g><rect x="60" y="60" width="40" height="320" rx="20" fill="#fff" stroke="#5d6c8c" stroke-width="4"/>${Array.from({length:9},(_,i)=>`<line x1="100" y1="${340-i*35}" x2="116" y2="${340-i*35}" stroke="#2b2350" stroke-width="3"/><text x="122" y="${346-i*35}" font-size="16" font-weight="900">${-10+i*5}</text>`).join('')}<rect x="70" y="${340-(d.T0+10)*7}" width="20" height="${(d.T0+10)*7+30}" rx="10" fill="#e2263e"/><circle cx="80" cy="390" r="26" fill="#e2263e"/><text x="80" y="450" text-anchor="middle" font-size="18" font-weight="900">°C</text></g>
-      <g><path d="M220 80 h80 l-10 300 h-60z" fill="#fff" stroke="#5d6c8c" stroke-width="4"/><rect x="232" y="${380-d.rain*8}" width="56" height="${d.rain*8}" fill="#5aa9ff" opacity=".8"/>${[0,5,10,15,20,25,30].map(v=>`<line x1="296" y1="${380-v*8}" x2="306" y2="${380-v*8}" stroke="#2b2350" stroke-width="2"/><text x="310" y="${386-v*8}" font-size="14" font-weight="900">${v}</text>`).join('')}<text x="260" y="450" text-anchor="middle" font-size="18" font-weight="900">mm</text></g>
-      <g transform="translate(480 160)"><circle r="100" fill="#fff" stroke="#5d6c8c" stroke-width="4"/><text y="-74" text-anchor="middle" font-size="22" font-weight="900">N</text><text x="80" y="8" text-anchor="middle" font-size="22" font-weight="900">E</text><text y="92" text-anchor="middle" font-size="22" font-weight="900">S</text><text x="-80" y="8" text-anchor="middle" font-size="22" font-weight="900">O</text>
-        <g transform="rotate(${ang})"><line y1="40" y2="-60" stroke="#2b2350" stroke-width="6"/><path d="M0 -70 l-14 22 h28z" fill="#e2263e"/><path d="M0 40 l-18 26 h36z" fill="#2b2350"/></g></g>
-      <g transform="translate(480 400)"><rect x="-120" y="-50" width="240" height="90" rx="20" fill="#fff" stroke="#5d6c8c" stroke-width="4"/><text y="0" text-anchor="middle" font-size="30" font-weight="900">${d.p} hPa</text><text y="30" text-anchor="middle" font-size="22" font-weight="900" fill="${d.trend<0?'#e2263e':'#2b8c6f'}">${d.trend<0?'⬇️ baisse':d.trend>0?'⬆️ hausse':'➡️ stable'}</text></g></svg>
-      <div class="vstatR"><div class="vq big">${Q.t}</div><div class="vopts col">${Q.o.map(o=>`<button class="vopt" data-a="${o}">${o}</button>`).join('')}</div><div class="vq">${'⭐'.repeat(M2.ok)} ${M2.i+1}/5</div></div></div>`;};
-  const next=()=>{M2.d=rounds();M2.q=Qs[M2.i%Qs.length](M2.d);draw();};
-  next();say('La station météo : lis les instruments.',false);
-  V.tap=e=>{const b=e.target.closest('[data-a]');if(!b||M2.lock)return;const ok=b.dataset.a===M2.q.a;if(ok){M2.ok++;sfx.ding();}else sfx.whine();
-    say((ok?'Oui ! ':'Non, c\'est '+M2.q.a+'. ')+M2.q.x,false);M2.i++;M2.lock=1;
-    vLater(()=>{M2.lock=0;if(M2.i>=5){if(M2.ok>=4)award('n_station');award('n_meteo');const st=vStar('meteo');say(`${M2.ok}/5.${st?' +1 étoile.':''}`,false);M2.i=0;M2.ok=0;}next();},4200);};
-};
-/* qui mange qui ? */
-/* no = ce que l'animal mange aussi : jamais proposé comme mauvaise réponse */
-const FOODQ=[{a:'🐰',n:'le lapin',no:'🌾🌸',f:'🌿',fn:'de l\'herbe'},{a:'🐿️',n:'l\'écureuil',no:'🌾',f:'🌰',fn:'des noisettes'},{a:'🐝',n:'l\'abeille',f:'🌸',fn:'le nectar des fleurs'},{a:'🦔',n:'le hérisson',no:'🐛🪰',f:'🐌',fn:'des escargots'},{a:'🐸',n:'la grenouille',no:'🐛🐌',f:'🪰',fn:'des mouches'},{a:'🐮',n:'la vache',no:'🌿🌸',f:'🌾',fn:'de l\'herbe et du foin'},{a:'🐦',n:'la mésange',no:'🪰🌾🌰',f:'🐛',fn:'des chenilles'},{a:'🦉',n:'la chouette',no:'🐛🪰',f:'🐭',fn:'des souris'}];
-const CHAINS=[['☀️ Soleil','🌿 Herbe','🐰 Lapin','🦊 Renard'],['☀️ Soleil','🌿 Algues','🐟 Petit poisson','🐦 Héron'],['☀️ Soleil','🍃 Feuilles','🐛 Chenille','🐦 Mésange'],['☀️ Soleil','🌾 Graines','🐭 Souris','🦉 Chouette']];
-VFN.nature_eco=function(){
-  const A=isA(),E2={i:0,ok:0};VIL.e=E2;
-  if(A){const draw=()=>{E2.lock=0;const Q=E2.q;vW().innerHTML=`<div class="veco"><div class="vecoA">${Q.a}</div><div class="vq big">Qu'est-ce que mange ${Q.n} ?</div><div class="vopts">${Q.o.map(f=>`<button class="vopt huge" data-f="${f}">${f}</button>`).join('')}</div><div class="vq">${'⭐'.repeat(E2.ok)}</div></div>`;};
-    const next=()=>{const Q=FOODQ.filter(q=>q!==E2.q)[Math.floor(Math.random()*(FOODQ.length-1))];E2.q={...Q,o:shuf([Q.f,...shuf(FOODQ.filter(x=>x.f!==Q.f&&!(Q.no||'').includes(x.f)).map(x=>x.f)).slice(0,2)])};draw();say(`Qu'est-ce que mange ${Q.n} ?`);};
-    next();V.tap=e=>{if(E2.lock)return;const b=e.target.closest('[data-f]');if(!b)return;if(b.dataset.f!==E2.q.f){sfx.whine();say('Non, '+E2.q.n+' ne mange pas ça !');return;}
-      E2.lock=1;E2.ok++;sfx.crunch();burst(vW().querySelector('.vecoA'),['❤️','😋'],5,80);say(`Miam ! ${E2.q.n.charAt(0).toUpperCase()+E2.q.n.slice(1)} mange ${E2.q.fn}.`);
-      if(E2.ok>=6){award('n_chaine');const st=vStar('eco');sfx.fanfare();say('Bravo ! Tu sais qui mange qui dans la nature.'+(st?' Une étoile !':''));E2.ok=0;}vLater(next,2200);};return;}
-  /* Raf : chaînes alimentaires puis équilibre */
-  E2.ch=shuf(CHAINS).slice(0,3);E2.ci=0;
-  const drawChain=()=>{E2.lock=0;const C=E2.ch[E2.ci];E2.cards=E2.cards||shuf(C.slice());
-    vW().innerHTML=`<div class="veco"><div class="vq big">Construis la chaîne alimentaire : d'abord ce qui donne l'énergie, puis « … est mangé par … ».</div>
-      <div class="vchain">${E2.pick.map(c=>`<span class="vcard ok">${c}</span>`).join('<b>➜</b>')}${E2.pick.length?'<b>➜</b>':''}<span class="vcard vghost">?</span></div>
-      <div class="vopts">${E2.cards.filter(c=>!E2.pick.includes(c)).map(c=>`<button class="vopt big" data-c="${c}">${c}</button>`).join('')}</div><div class="vq">Chaîne ${E2.ci+1}/3</div></div>`;};
-  E2.pick=[];drawChain();say('Une chaîne alimentaire montre qui mange qui. La flèche veut dire « est mangé par ». Tout commence avec l\'énergie du Soleil.',false);
-  const SIM={avec:{G:[80,70,75,72,78,74,76,75],L:[20,26,24,22,25,23,24,24],R:[4,5,6,5,4,5,5,5]},sans:{G:[80,62,35,10,4,20,45,60],L:[20,34,56,70,30,8,6,9],R:[0,0,0,0,0,0,0,0]}};
-  const drawSim=()=>{const s=SIM[E2.mode],t=E2.t;const bar=(v,max,c,e)=>`<div class="vsimb"><div class="vsimf" style="height:${v/max*100}%;background:${c}"></div><span>${e}</span><b>${v}</b></div>`;
-    vW().innerHTML=`<div class="veco"><div class="vq big">L'équilibre de la prairie · saison ${t+1}/8</div><div class="vsim">${bar(s.G[t],100,'#3fbf55','🌿')}${bar(s.L[t],80,'#c9a27a','🐰')}${bar(s.R[t],10,'#ff7a3c','🦊')}</div>
-      ${E2.mode==='avec'&&t<7?'<button class="btn b-blue" data-s="next">⏩ Saison suivante</button>':E2.mode==='avec'?'<div class="vq">Stable : les renards mangent juste assez de lapins.</div><button class="btn b-orange" data-s="sans">🚫 Enlever les renards</button>':t<7?'<button class="btn b-blue" data-s="next">⏩ Saison suivante</button>':`<div class="vq">Que s'est-il passé ?</div><div class="vopts col">${E2.qo.map((o,i)=>`<button class="vopt" data-q="${i}">${o}</button>`).join('')}</div>`}</div>`;};
-  const startSim=()=>{E2.lock=0;E2.mode='avec';E2.t=0;E2.qo=shuf(['Sans renards, les lapins se multiplient, mangent toute l\'herbe, puis beaucoup meurent de faim','Sans renards, tout le monde va mieux, pour toujours','Les lapins ont mangé les renards']);drawSim();say('Maintenant, une prairie avec de l\'herbe, des lapins et des renards. Fais avancer les saisons.',false);};
-  V.tap=e=>{
-    if(E2.lock)return;
-    if(E2.ci<3){const b=e.target.closest('[data-c]');if(!b)return;const C=E2.ch[E2.ci],c=b.dataset.c;
-      if(c===C[E2.pick.length]){E2.pick.push(c);sfx.pop();if(E2.pick.length===4){E2.lock=1;E2.ok++;sfx.ding();say('Bravo ! '+C.join(' → ').replace(/[^\p{L}\s→']/gu,'').replace(/\s+/g,' ')+'. Quand ils meurent, les décomposeurs (vers de terre, champignons) recyclent tout en engrais pour les plantes.',false);E2.ci++;E2.pick=[];E2.cards=null;
-        if(E2.ci>=3){award('n_chaine');vLater(startSim,4500);}else vLater(drawChain,3500);}else drawChain();}
-      else{sfx.whine();say(E2.pick.length?'Qui mange '+E2.pick[E2.pick.length-1].split(' ').slice(1).join(' ').toLowerCase()+' ?':'Par quoi commence toute chaîne ? Ce qui donne l\'énergie.',false);}return;}
-    const s=e.target.closest('[data-s]');if(s){if(s.dataset.s==='next'){E2.t++;sfx.click();drawSim();}else{E2.mode='sans';E2.t=0;sfx.click();drawSim();say('Les renards ont disparu. Fais avancer les saisons…',false);}return;}
-    const q=e.target.closest('[data-q]');if(q){const ok=E2.qo[+q.dataset.q].startsWith('Sans renards, les lapins');if(ok){E2.lock=1;award('n_equilibre');const st=vStar('eco');sfx.fanfare();say(`Exactement !${st?' +1 étoile.':''} Chaque espèce compte : les prédateurs aussi gardent la nature en équilibre.`,false);vLater(()=>{E2.ci=0;E2.ch=shuf(CHAINS).slice(0,3);E2.pick=[];E2.cards=null;drawChain();},6000);}else{sfx.whine();say('Regarde les barres : que deviennent l\'herbe puis les lapins ?',false);}}};
-};
+/* ===== LA NATURE : déplacée dans js/village.js (v67) ===== */
 /* ===== LES TUYAUX ===== */
 const PD4=[[0,-1],[1,0],[0,1],[-1,0]];/* N E S O : bits 1 2 4 8 */
 const prot=m=>((m<<1)|(m>>3))&15;
