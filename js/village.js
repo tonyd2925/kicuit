@@ -1,5 +1,5 @@
 /* =========================================================================
- * LE VILLAGE (v65-v67) : dessins et jeux du marché, du rucher et de la nature
+ * LE VILLAGE (v65-v68) : carte du village, dessins et jeux du marché, du rucher, de la nature et des tuyaux
  * - Style « 3D douce », contour prune #3b2f5c, dégradés va* dans #g3defs (kicuit.html)
  * - VCL = clients, VP = produits (boîte 64 x 64), vfond(y) = étal et comptoir
  * - Zéro filtre SVG, zéro emoji hors particules, gestes délégués par V.tap
@@ -696,4 +696,146 @@ VFN.nature_eco=function(){
       else{sfx.whine();say(E2.pick.length?CNOM[E2.pick[E2.pick.length-1]][1]:'Par quoi commence toute chaîne ? Ce qui donne l\'énergie.',false);}return;}
     const s=e.target.closest('[data-s]');if(s){if(s.dataset.s==='next'){E2.t++;sfx.click();drawSim();}else{E2.mode='sans';E2.t=0;sfx.click();drawSim();say('Les renards ont disparu. Fais avancer les saisons…',false);}return;}
     const q=e.target.closest('[data-q]');if(q){const ok=E2.qo[+q.dataset.q].startsWith('Sans renards, les lapins');if(ok){E2.lock=1;award('n_equilibre');const st=vStar('eco');sfx.fanfare();say(`Exactement !${st?' +1 étoile.':''} Chaque espèce compte : les prédateurs aussi gardent la nature en équilibre.`,false);vLater(()=>{E2.ci=0;E2.ch=shuf(CHAINS).slice(0,3);E2.pick=[];E2.cards=null;drawChain();},6000);}else{sfx.whine();say('Regarde les barres : que deviennent l\'herbe puis les lapins ?',false);}}};
+};
+/* ===== LES TUYAUX (v68) ===== */
+const PD4=[[0,-1],[1,0],[0,1],[-1,0]];/* N E S O : bits 1 2 4 8 */
+const prot=m=>((m<<1)|(m>>3))&15;
+const PIECES=[5,10,3,6,12,9];
+function pipeOut(m,inS){/* inS = côté d'entrée 0..3 ; renvoie le côté de sortie ou -1 */
+  if(!(m&(1<<inS)))return -1;if(m===15)return (inS+2)%4;const o=[0,1,2,3].filter(s=>s!==inS&&(m&(1<<s)));return o.length===1?o[0]:-1;}
+/* une case et son tuyau. Le groupe .pin est animé, jamais le groupe extérieur (sa position est dans transform) */
+function pipeG(x,y,s,m,wet,extra=''){const c=s/2,mid=[[c,0],[s,c],[c,s],[0,c]],b=[0,1,2,3].filter(i=>m&(1<<i)),n=v=>+v.toFixed(1);
+  const seg=(i,o)=>`M${mid[i]} ${(i+o)%2?`Q${c} ${c} `:'L'}${mid[o]}`,d=m===15?seg(0,2)+seg(3,1):b.length===2?seg(b[0],b[1]):'';
+  let w='';if(wet){const e=wet.o>=0?seg(wet.i,wet.o):`M${mid[wet.i]} L${c} ${c}`,a=`fill="none" pathLength="1" stroke-dasharray="${Math.min(1,wet.p)} 2" d="${e}"`;w=`<path ${a} stroke="#3a9ff0" stroke-width="${n(s*.2)}"/><path ${a} stroke="#b9e4ff" stroke-width="${n(s*.05)}"/>`;}
+  const st=(col,l)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${n(l)}"/>`;
+  return `<g transform="translate(${x} ${y})" ${extra}><g class="pin"><rect x="1" y="1" width="${s-2}" height="${s-2}" rx="10" fill="#f6e4c2" stroke="#d3ae7a" stroke-width="2.5"/>${m?st(VK,s*.38)+st('#9fb0cc',s*.38-6)+st('#dbe4f2',s*.24)+w+b.map(i=>`<rect x="${n(i%2?(i===1?s-9:1):c-s*.23)}" y="${n(i%2?c-s*.23:(i===2?s-9:1))}" width="${n(i%2?8:s*.46)}" height="${n(i%2?s*.46:8)}" rx="2.500" fill="#7f91b3" stroke="${VK}" stroke-width="2.500"/>`).join(''):`<g fill="#e3c79a"><circle cx="${n(s*.26)}" cy="${n(s*.3)}" r="3"/><circle cx="${n(s*.7)}" cy="${n(s*.62)}" r="4"/><circle cx="${n(s*.36)}" cy="${n(s*.76)}" r="2.500"/></g>`}</g></g>`;}
+function pipeFlow(G,C,R,sr,tr){/* suit l'eau depuis la gauche de (0,sr) ; renvoie {path:[{c,r,i,o}],ok,leak:{c,r,side}} */
+  let c=0,r=sr,inS=3;const path=[];const seen=new Set();
+  for(let k=0;k<C*R*2+2;k++){
+    if(c<0||r<0||c>=C||r>=R){const prev=path[path.length-1];if(prev&&prev.c===C-1&&prev.r===tr&&prev.o===1)return {path,ok:true};return {path,ok:false,leak:prev?{c:prev.c,r:prev.r,side:prev.o}:null};}
+    const m=G[r][c],o=pipeOut(m,inS);
+    if(o<0){const prev=path[path.length-1];return {path,ok:false,leak:prev?{c:prev.c,r:prev.r,side:prev.o}:{c:0,r:sr,side:3},stopAt:{c,r}};}
+    const key=c+','+r+','+inS;if(seen.has(key))return {path,ok:false};seen.add(key);
+    path.push({c,r,i:inS,o});c+=PD4[o][0];r+=PD4[o][1];inS=(o+2)%4;}
+  return {path,ok:false};}
+/* un bout de tuyau hors de la grille */
+const ntube=(d,s,plein)=>[[VK,s*.38],['#9fb0cc',s*.38-6],['#dbe4f2',s*.24]].concat(plein?[['#3a9ff0',s*.2],['#b9e4ff',s*.05]]:[]).map(([c,w])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w.toFixed(1)}" stroke-linejoin="round"/>`).join('');
+/* le château d'eau : cuve au-dessus de l'arrivée (y = hauteur du tuyau), pieds jusqu'au sol, vanne rouge */
+function nchateau(x,y,ox,s,sol,ouvert){const h=y-s*.19-14,vx=(x+ox)/2+8;
+  return `<g ${VS}><path d="M${x-40} ${h-8}L${x-54} ${sol}M${x+40} ${h-8}L${x+54} ${sol}" stroke-width="13"/><path d="M${x-40} ${h-8}L${x-54} ${sol}M${x+40} ${h-8}L${x+54} ${sol}" stroke="#a9b7cf" stroke-width="7"/>${sol-y>90?`<path d="M${x-47} ${(y+sol)/2+20}H${x+47}" stroke-width="11"/><path d="M${x-47} ${(y+sol)/2+20}H${x+47}" stroke="#a9b7cf" stroke-width="5"/>`:''}</g>
+  ${ntube(`M${x} ${h-6}V${y}H${ox}`,s,ouvert)}<g ${VS}><rect x="${x-52}" y="${h-74}" width="104" height="74" rx="12" fill="#8fd0ff"/><path d="M${x-52} ${h-46}q13-9 26 0t26 0 26 0 26 0v34q0 12-12 12h-80q-12 0-12-12z" fill="#4aa8f5"/><path d="M${x-62} ${h-72}L${x} ${h-108}L${x+62} ${h-72}z" fill="#e8584f"/></g><path d="M${x-40} ${h-64}v24" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><text x="${x}" y="${h-14}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" stroke="${VK}" stroke-width="5" paint-order="stroke">EAU</text>
+  <g transform="translate(${vx} ${y-s*.19-13}) rotate(${ouvert?90:0})"><circle r="15" fill="#e8584f" ${VS}/><path d="M-10 0H10M0-10V10" stroke="${VK}" stroke-width="3.500" stroke-linecap="round"/><circle r="4.500" fill="#ffd25a" ${VS}/></g>`;}
+/* l'arrivée : une plante sous le robinet (Nana) ou une maison (Raf), sur une terrasse à sa hauteur */
+function narrivee(A,ex,y,s,ok,id){const gx=ex+76,sol=A?y+s*.19+104:y+52;
+  return `<path d="M${ex+18} 700V${sol+8}q0-12 14-12H1040V700z" fill="#b98556" ${VS}/><path d="M${ex+18} ${sol+18}v-10q0-12 14-12H1040v22q-30 12-60 0t-60 0-60 0-60 0z" fill="#7cc85c" ${VS}/>
+  ${A?`${ntube(`M${ex} ${y}H${gx-14}q14 0 14 14V${y+s*.19+10}`,s,ok)}${ok?`<path d="M${gx} ${y+s*.19+10}V${sol-60}" stroke="#4aa8f5" stroke-width="12" stroke-linecap="round"/>`:''}<rect x="${gx-s*.25}" y="${y+s*.19+4}" width="${s*.5}" height="9" rx="3" fill="#7f91b3" ${VS}/><g id="${id}">${ok?`<g transform="translate(${gx-52} ${sol-106}) scale(.92)">${VFL.tournesol()}</g>`:`<path d="M${gx} ${sol}v-28" ${VS} stroke-width="8"/><path d="M${gx} ${sol}v-28" stroke="#5cab45" stroke-width="4"/>${nfeuille(gx,sol-26,-10,.62)}${nfeuille(gx,sol-26,-128,.62,'#7ccc55')}`}<ellipse cx="${gx}" cy="${sol}" rx="30" ry="8" fill="#8a5a36" ${VS}/></g>`
+  :`${ntube(`M${ex} ${y}H${ex+40}`,s,ok)}<g id="${id}">${vn('maison',ex+80,sol-48,1.16)}${ok?`<g transform="translate(${ex+80} ${y-94})"><circle r="32" fill="#fff" ${VS}/><path d="M-20-12h12q6 0 6 8" fill="none" ${VS} stroke-width="6"/><path d="M-14 0q2-10 12-10T10 0z" fill="#a9b7cf" ${VS}/><path d="M-10 7l-3 12M-2 7v13M6 7l3 12" stroke="#3a9ff0" stroke-width="4" stroke-linecap="round"/></g>`:''}</g>`}`;}
+/* fuite : l'eau jaillit du côté ouvert (0 N, 1 E, 2 S, 3 O) */
+const nfuite=(x,y,side)=>`<g transform="translate(${x} ${y}) rotate(${side*90})"><g class="vsplash"><path d="M-9 8C-10-14-34-22-40-46c14 6 20 8 26 20-2-18-2-28 0-42 8 12 10 20 14 34 4-14 6-22 14-34 2 14 2 24 0 42 6-12 12-14 26-20-6 24-30 32-31 54z" fill="#4aa8f5" ${VS}/><path d="M-4 0q-2-16-14-26M5 0q2-16 13-26" fill="none" stroke="#d3efff" stroke-width="4" stroke-linecap="round"/><g fill="#8fd0ff" ${VS}><circle cx="-34" cy="-62" r="6"/><circle cx="0" cy="-80" r="7"/><circle cx="36" cy="-62" r="6"/></g></g></g>`;
+const nrocher=(x,y,s)=>`<g transform="translate(${x} ${y})"><rect x="1" y="1" width="${s-2}" height="${s-2}" rx="10" fill="#e3c79a" stroke="#d3ae7a" stroke-width="2.500"/><g transform="scale(${s/100})"><ellipse cx="50" cy="82" rx="40" ry="7" fill="${VK}" opacity=".18"/><path d="M12 80C6 56 20 38 34 32 46 14 70 18 78 36c14 8 16 30 10 44-20 8-56 8-76 0z" fill="#a3abbd" ${VS}/><path d="M34 34q14 8 18 26M78 38q-10 6-10 18" fill="none" stroke="#7d879e" stroke-width="4" stroke-linecap="round"/><path d="M24 56q4-10 12-13" fill="none" stroke="#e6eaf2" stroke-width="6" stroke-linecap="round"/></g></g>`;
+/* la tranchée où l'on pose les tuyaux */
+const ntranchee=(ox,oy,w,h)=>`<rect x="${ox-13}" y="${oy-13}" width="${w+26}" height="${h+26}" rx="20" fill="#b98556" ${VS}/>`;
+const nsol=`<path d="M-40 566q200-14 460-4t700-4V720H-40z" fill="#7cc85c" ${VS}/>`;
+/* ===== CARTE DU VILLAGE (v68) ===== */
+const nsvg=(svg,x,y,w,h)=>svg.replace(/^<svg([^>]*)>/,(m,a)=>`<svg${a.replace(/ (?:x|y|width|height|class)="[^"]*"/g,'')} x="${x}" y="${y}" width="${w}" height="${h}">`);
+/* chaque lieu : une scène de 780 x 480 (le bandeau cache le bas, entre 150 et 630) */
+const VCARTE={
+marche:()=>`${etal(780,480)}<g transform="translate(20 92) scale(.86)">${VCL.marguerite()}</g><g transform="translate(560 92) scale(.86)">${VCL.minou()}</g>${comptoir(318,780,480)}${nsvg(cagette('pomme','1 €'),208,196,176,145)}${nsvg(cagette('carotte','1 €'),392,196,176,145)}`,
+ruche:()=>`${nsvg(vpre(200),0,0,780,480)}<g transform="translate(556 96) scale(1.75)">${VFL.pommier()}</g>${nsvg(HIVE,70,130,216,230)}${nsvg(HIVE,310,112,216,230)}<g transform="translate(24 296) scale(1)">${VFL.lavande()}</g><g transform="translate(650 296)">${VFL.trefle()}</g><g transform="translate(262 290) scale(.95)">${VFL.bleuet()}</g>${nsvg(beeSVG(1),270,54,96,77)}${nsvg(beeSVG(1),478,24,78,62)}${nsvg(beeSVG(1),44,66,78,62)}`,
+nature:()=>`<rect width="780" height="480" fill="url(#vaCiel)"/>${vn('soleil',96,92,1.25)}<path d="M330 400L520 96q12-16 24 0L760 400z" fill="#94a1bc" ${VS}/><path d="M464 186l56-90q12-16 24 0l62 88-28-10-22 24-24-20-22 24-22-22z" fill="#fff" ${VS}/><path d="M120 400L268 190q12-14 24 0L450 400z" fill="#a9b4ca" ${VS}/><path d="M226 250l42-60q12-14 24 0l44 58-24-8-18 18-22-16-22 16z" fill="#fff" ${VS}/>${vn('pluie',430,92,1.5)}<path d="M-10 350q200-46 420-10t390-14V500H-10z" fill="#a6db80" ${VS}/><path d="M420 500C400 430 520 380 640 392c80 8 150 20 160 30v78z" fill="#5ab8ff" ${VS}/><path d="M560 424q14-8 28 0t28 0M650 450q14-8 28 0t28 0" fill="none" stroke="#d3efff" stroke-width="5" stroke-linecap="round"/>${nsapin(70,372,1.35)}${nsapin(142,392,1.7,'#5bab5e')}${nrond(470,372,1.2)}${vn('renard',250,344,1.15)}${vn('lapin',350,366,.8)}${vn('heron',706,336,1.25,0,-1)}`,
+tuyaux:()=>`${nsvg(vpre(210),0,0,780,480)}${nchateau(128,184,214,94,420,1)}${[[214,137,12],[214,231,3],[308,231,10],[402,231,10]].map(([x,y,m])=>pipeG(x,y,94,m,{i:{12:3,3:0,10:3}[m],o:{12:2,3:1,10:1}[m],p:1})).join('')}${ntube('M496 278H560',94,1)}${vn('maison',628,226,1.95)}<g transform="translate(512 268) scale(.9)">${VFL.tournesol()}</g>`};
+function villageSVG(){
+  const et=(x,y,t)=>`<rect x="${x-52}" y="${y-30}" width="104" height="42" rx="18" fill="#fff" stroke="${VK}" stroke-width="3"/><svg x="${x-44}" y="${y-26}" width="34" height="34" viewBox="0 0 64 64">${ICO.star}</svg><text x="${x+18}" y="${y+1}" text-anchor="middle" font-size="25" font-weight="900" fill="${VK}">${t}</text>`;
+  const box=(k,x,y,w,h)=>{const o=vOpen(k);return `<g class="room" data-vp="${k}"><rect x="${x}" y="${y+7}" width="${w}" height="${h}" rx="30" fill="${VK}" opacity=".22"/><clipPath id="vm_${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30"/></clipPath><g clip-path="url(#vm_${k})"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 780 480" preserveAspectRatio="xMidYMid slice">${VCARTE[k]()}</svg>${o?'':`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f4f0ff" opacity=".66"/>`}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="none" stroke="${VK}" stroke-width="5"/>${o?'':`<g transform="translate(${x+w/2} ${y+h/2-50}) scale(1.5) translate(${-x-w/2} ${-y-h/2+50})">${lockSVG(x+w/2,y+h/2-50)}</g>${et(x+w/2,y+h/2+50,VPL[k].req)}`}${o&&!((P().v||{}).seen||{})[k]?`<g class="vbadge"><rect x="${x+w-150}" y="${y+14}" width="136" height="40" rx="20" fill="#e2263e" stroke="#fff" stroke-width="3"/><text x="${x+w-82}" y="${y+42}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">NOUVEAU</text></g>`:''}${banner(x+w/2,y+h-58,VPL[k].n,230)}</g>`;};
+  const mas=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 8c-14-10-4-30 8-28 2-18 34-18 36 0 14-2 22 18 8 28-8 8-44 8-52 0z" fill="${c}" ${VS}/></g>`;
+  return `<svg viewBox="0 0 1180 820" class="full"><rect width="1180" height="820" fill="url(#vaCiel)"/><g fill="#fff"><ellipse cx="1080" cy="70" rx="54" ry="16"/><ellipse cx="1102" cy="56" rx="30" ry="19"/></g><path d="M0 150q300-60 620-24t560-20V820H0z" fill="#c6e8ab"/><path d="M0 230q300-40 600 0t580-10V820H0z" fill="#a6db80"/>
+    <path d="M590 116V830M-10 470H1190" stroke="${VK}" stroke-width="46" opacity=".22"/><path d="M590 116V830M-10 470H1190" stroke="#efdcc0" stroke-width="40"/><path d="M590 130V820M0 470H1180" stroke="#dcc39c" stroke-width="4" stroke-dasharray="3 26" stroke-linecap="round"/>
+    ${mas(18,300,1.1,'#6cc04a')}${mas(16,640,1,'#7ccc55')}${mas(1164,330,1.1,'#6cc04a')}${mas(1166,680,1,'#7ccc55')}${box('marche',40,130,520,320)}${box('ruche',620,130,520,320)}${box('nature',40,490,520,316)}${box('tuyaux',620,490,520,316)}</svg>`;
+}
+const TLV={n:[[3,2],[3,3],[4,3],[4,3],[5,3]],r:[[4,3],[5,3],[5,4],[6,4],[6,4,1],[7,4,1],[7,5,1],[7,5,1]]};
+VFN.tuyaux_tourne=function(){
+  const A=isA(),T2={busy:0};VIL.t=T2;const v=V_();
+  const gen=()=>{const L=TLV[A?'n':'r'],lv=Math.min(v.tl%100,L.length-1),[C,R,cross]=L[lv];const rows=[Math.floor(Math.random()*R),Math.floor(Math.random()*R)].sort((a,b)=>a-b);/* le château d'eau n'est jamais plus bas que l'arrivée */Object.assign(T2,{C,R,lv,sr:rows[0],tr:rows[1]});
+    /* chemin au hasard (recherche en profondeur) */
+    const vis=new Set(),path=[];const dfs=(c,r)=>{vis.add(c+','+r);path.push([c,r]);if(c===C-1&&r===T2.tr)return true;
+      for(const d of shuf([0,1,2,3])){const nc=c+PD4[d][0],nr=r+PD4[d][1];if(nc<0||nr<0||nc>=C||nr>=R||vis.has(nc+','+nr))continue;if(dfs(nc,nr))return true;}path.pop();return false;};
+    dfs(0,T2.sr);const G=Array.from({length:R},()=>Array(C).fill(0));
+    path.forEach(([c,r],i)=>{const sideTo=(a,b)=>PD4.findIndex(d=>d[0]===b[0]-a[0]&&d[1]===b[1]-a[1]);const inS=i===0?3:sideTo([c,r],path[i-1]),outS=i===path.length-1?1:sideTo([c,r],path[i+1]);G[r][c]=(1<<inS)|(1<<outS);});
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(!G[r][c])G[r][c]=cross&&Math.random()<.15?15:PIECES[Math.floor(Math.random()*6)];
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=Math.floor(Math.random()*4);for(let i=0;i<k;i++)G[r][c]=prot(G[r][c]);}
+    if(pipeFlow(G,C,R,T2.sr,T2.tr).ok)G[T2.sr][0]=prot(G[T2.sr][0]);
+    T2.G=G;T2.wet=null;T2.s=Math.min(130,Math.floor(Math.min(620/C,490/R)));draw();
+    say(T('Tourne les tuyaux pour que l\'eau arrive à la fleur ! Puis ouvre le robinet.',`Niveau ${lv+1} : tourne les tuyaux pour relier le château d'eau à la maison, puis ouvre l'eau.`));};
+  const draw=()=>{const {C,R,s,G}=T2,ox=150,oy=Math.round((560-R*s)/2)+24;T2.ox=ox;T2.oy=oy;
+    let cells='';for(let r=0;r<R;r++)for(let c=0;c<C;c++){const w=T2.wet&&T2.wet[c+','+r];cells+=pipeG(ox+c*s,oy+r*s,s,G[r][c],w,`data-pc="${c},${r}" class="pcell"`);}
+    const sy=oy+T2.sr*s+s/2,ty=oy+T2.tr*s+s/2,ex=ox+C*s;
+    vW().innerHTML=`<div class="vpipe">${vpre(250)}<svg viewBox="0 0 900 600" id="tSvg">${nsol}${nchateau(72,sy,ox,s,574,!!T2.wet)}${narrivee(A,ex,ty,s,T2.won,'tGoal')}${ntranchee(ox,oy,C*s,R*s)}${cells}<g id="tLeak"></g></svg>
+      <div class="vpipeR"><div class="vq">Niveau ${T2.lv+1}/${TLV[A?'n':'r'].length}</div><button class="btn b-blue ${A?'cnudge':''}" data-t="go" style="height:110px;font-size:30px">${IC('drop')} ${T('L\'eau !','Ouvrir l\'eau')}</button>
+      ${A?'':'<div class="vq small">La pression vient de la hauteur du château d\'eau : 10 mètres d\'eau au-dessus du robinet = 1 bar. Plus il est haut, plus l\'eau sort fort.</div>'}</div></div>`;};
+  const run=()=>{T2.wet={};draw();const f=pipeFlow(T2.G,T2.C,T2.R,T2.sr,T2.tr);T2.busy=1;T2.wet={};let k=0,p=0;const sp=A?.04:.06;
+    SND.eau();const myWet=T2.wet;vRaf(()=>{if(!$('tSvg')||T2.wet!==myWet)return false;if(k>=f.path.length){end(f);return false;}const st=f.path[k];p+=sp;T2.wet[st.c+','+st.r]={i:st.i,o:st.o,p};
+      const g=document.querySelector(`[data-pc="${st.c},${st.r}"]`);if(g)g.outerHTML=pipeG(T2.ox+st.c*T2.s,T2.oy+st.r*T2.s,T2.s,T2.G[st.r][st.c],T2.wet[st.c+','+st.r],`data-pc="${st.c},${st.r}" class="pcell"`);
+      if(p>=1){p=0;k++;}});};
+  const end=f=>{T2.busy=0;
+    if(f.ok){T2.won=1;draw();sfx.fanfare();burst($('tGoal'),['💧','✨','🌸'],8,90);const v=V_();v.tl++;saveDB();award('t_robinet');const st=vStar('tourne');
+      const L=TLV[A?'n':'r'];if(v.tl>=L.length)award('t_maitre');
+      say(T('Bravo ! L\'eau arrive à la fleur !'+(st?' Une étoile !':''),'L\'eau arrive à la maison !'+(st?' +1 étoile.':'')),T(undefined,'Bravo !'));T2.won=0;T2.busy=1;vLater(()=>{T2.busy=0;gen();},3200);return;}
+    sfx.splash();award('t_fuite');const L2=f.leak;if(L2){const x=T2.ox+L2.c*T2.s+T2.s/2+PD4[L2.side][0]*T2.s/2,y=T2.oy+L2.r*T2.s+T2.s/2+PD4[L2.side][1]*T2.s/2;$('tLeak').innerHTML=nfuite(x,y,L2.side);}
+    say(T('Oups ! Ça fuit ! Tourne les tuyaux et réessaie.','Fuite ! L\'eau sort là où le tuyau n\'est pas raccordé. Corrige et rouvre l\'eau.'),T(undefined,'Fuite !'));vLater(()=>{if(T2.busy)return;T2.wet=null;if($('tSvg'))draw();},1800);};
+  gen();
+  V.tap=e=>{if(T2.busy)return;if(e.target.closest('[data-t="go"]'))return run();const g=e.target.closest('[data-pc]');if(!g)return;const [c,r]=g.dataset.pc.split(',').map(Number);
+    T2.G[r][c]=prot(T2.G[r][c]);T2.wet=null;tone(500,700,.06,'triangle',.12);g.outerHTML=pipeG(T2.ox+c*T2.s,T2.oy+r*T2.s,T2.s,T2.G[r][c],null,`data-pc="${c},${r}" class="pcell"`);};
+};
+/* course contre l'eau (façon Pipe Mania) */
+VFN.tuyaux_course=function(){
+  const A=isA(),K={};VIL.k=K;
+  const start=()=>{const C=A?5:7,R=A?4:5,lv=K.lv||0,rows=[Math.floor(Math.random()*R),Math.floor(Math.random()*R)].sort((a,b)=>a-b);/* l'eau descend : l'arrivée n'est jamais plus haute */Object.assign(K,{C,R,lv,G:Array.from({length:R},()=>Array(C).fill(0)),rock:new Set(),sr:rows[0],tr:rows[1],q:[],cd:A?30:Math.max(10,18-lv*2),flow:null,state:'build',wet:{},s:Math.floor(Math.min(620/C,490/R)),press:0,swaps:0});
+    if(!A)for(let i=0;i<Math.min(4,lv+1);i++){const c=1+Math.floor(Math.random()*(C-2)),r=Math.floor(Math.random()*R);K.rock.add(c+','+r);}
+    for(let i=0;i<5;i++)K.q.push(newPiece());draw();
+    say(T('Pose les tuyaux de l\'eau jusqu\'à la fleur ! Touche une case.',`Course : pose les tuyaux avant que l'eau arrive ! ${K.cd} secondes.`));
+    vEvery(tick,100);};
+  const newPiece=()=>A?PIECES[Math.floor(Math.random()*6)]:(Math.random()<.1?15:PIECES[Math.floor(Math.random()*6)]);
+  const draw=()=>{const {C,R,s,G}=K,ox=150,oy=Math.round((560-R*s)/2)+24;K.ox=ox;K.oy=oy;let cells='';
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const key=c+','+r;cells+=K.rock.has(key)?nrocher(ox+c*s,oy+r*s,s):pipeG(ox+c*s,oy+r*s,s,G[r][c],K.wet[key],`data-kc="${key}"`);}
+    const sy=oy+K.sr*s+s/2,ty=oy+K.tr*s+s/2,ex=ox+C*s;
+    vW().innerHTML=`<div class="vpipe">${vpre(250)}<svg viewBox="0 0 900 600" id="kSvg">${nsol}${nchateau(72,sy,ox,s,574,K.state!=='build')}${narrivee(A,ex,ty,s,K.state==='won','kGoal')}${ntranchee(ox,oy,C*s,R*s)}${cells}<g id="kLeak"></g></svg>
+      <div class="vpipeR"><div class="vq">À poser</div><div class="vqueue">${K.q.slice(0,4).map((m,i)=>`<svg viewBox="0 0 80 80" class="${i===0?'next':''}">${pipeG(0,0,80,m)}</svg>`).join('')}</div>
+      <div class="vtimer">${IC(K.state==='build'?'timer':'drop')}<b id="kT">${K.state==='build'?Math.ceil(K.cd):''}</b></div>${A?'':`<div class="vpress"><i id="kP" style="height:${K.press}%"></i><span>pression</span></div><div class="vq small">Niveau ${K.lv+1}</div>`}
+      ${K.state==='build'?`<button class="btn b-blue" data-k="now">${IC('drop')} Ouvrir</button>`:''}</div></div>`;};
+  const redrawCell=(c,r)=>{const g=document.querySelector(`[data-kc="${c},${r}"]`);if(g)g.outerHTML=pipeG(K.ox+c*K.s,K.oy+r*K.s,K.s,K.G[r][c],K.wet[c+','+r],`data-kc="${c},${r}"`);};
+  const tick=()=>{if(K.state==='build'){K.cd-=.1;const t=$('kT');if(t)t.textContent=Math.max(0,Math.ceil(K.cd));if(K.cd<=0)openWater();return;}
+    if(K.state!=='flow')return;const F=K.flow;
+    if(F.wait){const m=(F.c>=0&&F.r>=0&&F.c<K.C&&F.r<K.R)?K.G[F.r][F.c]:0;if(m&&pipeOut(m,F.in)>=0){F.wait=0;F.p=0;F.out=pipeOut(m,F.in);}else{F.wt=(F.wt||0)+.1;if(A&&m&&F.wt>1.5){const g=document.querySelector(`[data-kc="${F.c},${F.r}"]`);if(g&&!g.classList.contains('cnudge'))g.classList.add('cnudge');}if(F.wt>8){F.wt=0;say(m?'Tourne le tuyau où l\'eau attend !':'L\'eau attend : pose un tuyau devant elle !');}return;}}
+    F.p+=0.1/F.dt;K.press=Math.min(100,K.press+(A?.2:.4));const pp=$('kP');if(pp)pp.style.height=K.press+'%';
+    K.wet[F.c+','+F.r]={i:F.in,o:F.out,p:F.p};redrawCell(F.c,F.r);
+    if(F.p>=1){K.wet[F.c+','+F.r].p=1;F.n++;const nc=F.c+PD4[F.out][0],nr=F.r+PD4[F.out][1],nin=(F.out+2)%4;
+      if(nc>=K.C&&nr===K.tr&&F.out===1)return win();
+      const inside=nc>=0&&nr>=0&&nc<K.C&&nr<K.R,m=inside&&!K.rock.has(nc+','+nr)?K.G[nr][nc]:0,o=m?pipeOut(m,nin):-1;
+      if(o<0){if(!inside&&!A)return lose(F.c,F.r,F.out);if(A&&inside&&!K.rock.has(nc+','+nr)&&!K.G[nr][nc]){Object.assign(F,{c:nc,r:nr,in:nin,out:-1,p:0,wait:1});if(!F.said){F.said=1;say('L\'eau attend : vite, pose un tuyau devant elle !');}return;}
+        if(A){const c2=inside&&!K.rock.has(nc+','+nr)?{nc,nr,nin}:null;const alt=[1,2,3].some(k=>{let m=K.G[F.r][F.c];for(let i=0;i<k;i++)m=prot(m);const o=pipeOut(m,F.in);return o>=0&&o!==F.out;});
+          if(!c2&&!alt){K.wet={};K.flow=null;K.state='build';K.cd=8;draw();say('Oups, l\'eau tape le mur ! On vide les tuyaux : tourne-les, et l\'eau repartira toute seule.');return;}
+          K.state='stuck';F.c2=c2;say(F.c2?'Oh, ce tuyau ne va pas dans le bon sens : touche-le pour le tourner !':'Oh oh, l\'eau va dans le mur ! Touche le dernier tuyau pour le tourner.');return;}
+        return lose(F.c,F.r,F.out);}
+      Object.assign(F,{c:nc,r:nr,in:nin,out:o,p:0});}};
+  const openWater=()=>{if(K.state!=='build')return;K.state='flow';const m=K.G[K.sr][0],o=m?pipeOut(m,3):-1;
+    K.flow={c:0,r:K.sr,in:3,out:o,p:0,dt:A?2.5:Math.max(1,2.2-K.lv*.3),n:0};SND.eau();draw();
+    if(o<0){if(A){K.flow.wait=1;say('L\'eau attend au début : pose un tuyau qui la fait entrer !');return;}return lose(-1,K.sr,1);}};
+  const win=()=>{K.state='won';draw();sfx.fanfare();burst($('kGoal'),['💧','✨','🎉'],10,100);award('t_course');const st=vStar('course');
+    say(T('Bravo ! L\'eau est arrivée !'+(st?' Une étoile !':''),`Gagné ! ${K.flow.n} tuyaux traversés.${st?' +1 étoile.':''}`),T(undefined,'Gagné !'));K.lv=(K.lv||0)+1;vLater(()=>{vStop();bind();start();},3500);};
+  const lose=(c,r,side)=>{K.state='lost';sfx.splash();award('t_fuite');const x=K.ox+c*K.s+K.s/2+PD4[side][0]*K.s/2,y=K.oy+r*K.s+K.s/2+PD4[side][1]*K.s/2;const lk=$('kLeak');if(lk)lk.innerHTML=nfuite(x,y,side);
+    say(T('Oups, l\'eau s\'échappe ! On recommence !','Fuite ! L\'eau sous pression jaillit par le tuyau ouvert. On recommence !'),T(undefined,'Fuite !'));vLater(()=>{vStop();bind();start();},3000);};
+  const bind=()=>{V.tap=e=>{
+    if(e.target.closest('[data-k="now"]')){K.cd=0;return;}
+    const g=e.target.closest('[data-kc]');if(!g)return;const [c,r]=g.dataset.kc.split(',').map(Number),key=c+','+r;
+    if(A&&K.state==='stuck'){const F=K.flow;
+      if(c===F.c&&r===F.r){let m=K.G[r][c];for(let i=0;i<4;i++){m=prot(m);const o=pipeOut(m,F.in);if(o>=0&&o!==F.out){K.G[r][c]=m;F.out=o;F.p=0;K.wet[key]={i:F.in,o,p:0};redrawCell(c,r);K.state='flow';tone(500,700,.06,'triangle',.12);return;}}return;}
+      if(F.c2&&c===F.c2.nc&&r===F.c2.nr&&!K.wet[key]){K.G[r][c]=prot(K.G[r][c]);tone(500,700,.06,'triangle',.12);redrawCell(c,r);const o=pipeOut(K.G[r][c],F.c2.nin);if(o>=0){Object.assign(F,{c:c,r:r,in:F.c2.nin,out:o,p:0});K.state='flow';}return;}
+      return;}
+    if(K.wet[key])return;
+    if(A&&K.G[r][c]){K.G[r][c]=prot(K.G[r][c]);tone(500,700,.06,'triangle',.12);redrawCell(c,r);return;}
+    if(K.state!=='build'&&K.state!=='flow')return;
+    if(K.G[r][c])K.swaps++;K.G[r][c]=K.q.shift();K.q.push(newPiece());sfx.stick();
+    if(K.flow&&K.flow.wait&&K.flow.c===c&&K.flow.r===r){const o=pipeOut(K.G[r][c],K.flow.in);if(o>=0){K.flow.out=o;}}
+    draw();};};
+  bind();start();
 };

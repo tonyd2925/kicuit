@@ -411,6 +411,15 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(villageJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v68 : tuyaux et carte du village dessinés, zéro emoji dans tout le village */
+    {
+      const bloc = kicuitJs.slice(kicuitJs.indexOf('LE VILLAGE : marché, rucher'), kicuitJs.indexOf('GARAGE : déplacé'));
+      const reste = bloc.replace(/burst\([^;]*;/g, '').match(/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF\u2B00-\u2BFF\u23E9-\u23FA]/gu) || [];
+      assert(bloc.length > 500 && !reste.length, 'v68 : zéro emoji dans le code du village resté dans kicuit.html', reste.join(' '));
+      assert(['tourne', 'course'].every(k => villageJs.includes('VFN.tuyaux_' + k + '=') && !kicuitJs.includes('VFN.tuyaux_' + k + '=')), 'v68 : les 2 jeux de tuyaux sont dans js/village.js, une seule fois');
+      const carte = villageJs.slice(villageJs.indexOf('const VCARTE={'), villageJs.indexOf('function villageSVG'));
+      assert(['marche', 'ruche', 'nature', 'tuyaux'].every(k => new RegExp('^' + k + ':', 'm').test(carte)) && !kicuitJs.includes('function villageSVG'), 'v68 : les 4 lieux de la carte du village sont dessinés');
+    }
     /* v67 : nature dessinée */
     {
       const vnBloc = villageJs.slice(villageJs.indexOf('const VN={'), villageJs.indexOf('VN.neige='));
@@ -427,8 +436,8 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
       const fl = [...villageJs.slice(villageJs.indexOf('const FLW=')).split('\n')[0].matchAll(/k:'([a-z]+)'/g)].map(m => m[1]);
       assert(fl.length === 6 && fl.every(k => new RegExp('^' + k + ':', 'm').test(villageJs.slice(villageJs.indexOf('const VFL={')))), 'v66 : les 6 fleurs du rucher ont chacune leur dessin');
       assert(['ruche_butiner', 'ruche_ruche', 'ruche_miel'].every(k => villageJs.includes('VFN.' + k + '=') && !kicuitJs.includes('VFN.' + k + '=')), 'v66 : les 3 jeux du rucher sont dans js/village.js, une seule fois');
-      const cssR = kicuitHtml.slice(kicuitHtml.indexOf('/* rucher (dessins'), kicuitHtml.indexOf('/* tuyaux */'));
-      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(cssR), 'v66-v67 : zéro emoji dans le style du rucher et de la nature');
+      const cssR = kicuitHtml.slice(kicuitHtml.indexOf('/* rucher (dessins'), kicuitHtml.indexOf('/* ===== Charte unique'));
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(cssR), 'v66-v68 : zéro emoji dans le style du rucher, de la nature et des tuyaux');
     }
     /* v65 : marché dessiné */
     {
@@ -438,7 +447,7 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
       const prods = [...villageJs.slice(villageJs.indexOf('const MG_N=')).matchAll(/\{k:'([a-z]+)',n:/g)].map(m => m[1]);
       assert(prods.length >= 20 && prods.every(k => new RegExp('^' + k + ':`', 'm').test(villageJs)), 'v65 : tous les produits du marché sont dessinés');
       const sansFx = villageJs.replace(/burst\([^;]*;/g, '');
-      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65-v67 : zéro emoji dans le marché, le rucher et la nature (hors particules)');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF]/u.test(sansFx), 'v65-v68 : zéro emoji dans tout js/village.js (hors particules)');
       const ids = new Set([...villageJs.matchAll(/url\(#(va[A-Za-z]+)\)/g)].map(m => m[1]));
       assert([...ids].every(id => kicuitHtml.includes('id="' + id + '"')), 'v65 : chaque dégradé du village existe dans #g3defs');
       assert(/['"]\.\/js\/village\.js['"]/.test(swJs) && /src="js\/village\.js"/.test(kicuitHtml) && !/<filter/.test(villageJs), 'v65 : js/village.js chargé, préchargé hors ligne, sans <filter>');

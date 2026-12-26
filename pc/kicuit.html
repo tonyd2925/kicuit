@@ -1391,11 +1391,13 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #s-nature .vchain{display:flex;align-items:center;gap:10px;justify-content:center;min-height:160px}#s-nature .vcard{background:#fff;border:3px solid #3b2f5c;border-radius:20px}#s-nature .vcard.ok{background:#e9fae6}#s-nature .vcard.vghost{min-height:150px;justify-content:center;font-size:54px;opacity:.75;border-style:dashed}#s-nature .nfl{width:44px;height:32px;display:inline-block;vertical-align:middle}
 #s-nature .vsim{display:flex;gap:34px;align-items:flex-end}#s-nature .vsimb{width:130px;background:#fff;border:3px solid #3b2f5c;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}#s-nature .vsimb b{font-size:24px}#s-nature .vsimt{width:84px;height:190px;background:#eef2f8;border:3px solid #3b2f5c;border-radius:12px;position:relative;overflow:hidden}#s-nature .vsimf{position:absolute;left:0;right:0;bottom:0;transition:height .6s}
 #s-nature .vbilan{gap:10px;padding:8px 16px}#s-nature .vbilan .vsimt{height:100px}#s-nature .vbilan .vni{width:58px;height:58px}#s-nature .vbilan .vsimb{padding:4px 8px;gap:3px}#s-nature .vbilan .vopts{gap:10px}#s-nature .vbilan .vopt{min-height:58px;font-size:19px}
-/* tuyaux */
-.vscr .vpipe{display:flex;height:100%}.vscr .vpipe>svg{width:840px;height:100%;flex:none}.vscr .vpipeR .btn{height:70px;font-size:24px;padding:0 18px}.vscr .vpipeR{flex:1;padding:12px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
-.vscr .pcell{cursor:pointer}.vscr .vqueue{display:flex;flex-direction:column;gap:6px}.vscr .vqueue svg{width:56px;height:56px;opacity:.6}.vscr .vqueue svg.next{width:84px;height:84px;opacity:1;outline:4px solid var(--orange);border-radius:10px}
-.vscr .vtimer{font-size:40px;font-weight:900}.vscr .vpress{width:40px;height:140px;border-radius:20px;background:#fff;border:3px solid #8a96ad;position:relative;overflow:hidden}.vscr .vpress i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ff7a3c,#3a8fe0)}.vscr .vpress span{position:absolute;left:46px;bottom:4px;font-size:14px;font-weight:900}
-.vscr .vsplash{animation:vspl .5s ease-out infinite alternate}@keyframes vspl{to{transform:translateY(-12px) scale(1.15)}}
+/* tuyaux (dessins dans js/village.js) */
+#s-tuyaux .vpipe{display:flex;height:100%;position:relative}#s-tuyaux .vpipe>svg:not(.vfond){position:relative;width:840px;height:100%;flex:none;overflow:visible}
+#s-tuyaux .vpipeR{position:relative;z-index:1;flex:1;padding:12px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#fff3d6;border-left:3px solid #3b2f5c}#s-tuyaux .vpipeR .btn{height:70px;font-size:24px;padding:0 18px}#s-tuyaux .btn .ic{width:1.3em;height:1.3em}
+#s-tuyaux [data-pc],#s-tuyaux [data-kc]{cursor:pointer}#s-tuyaux g.cnudge{animation:none}#s-tuyaux g.cnudge>.pin{animation:cNudge 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#s-tuyaux .vqueue{display:flex;flex-direction:column;align-items:center;gap:8px}#s-tuyaux .vqueue svg{width:58px;height:58px;opacity:.75}#s-tuyaux .vqueue svg.next{width:92px;height:92px;opacity:1;outline:5px solid var(--orange);outline-offset:2px;border-radius:12px;margin-bottom:6px}
+#s-tuyaux .vtimer{font-size:40px;font-weight:900;display:flex;align-items:center;gap:8px;min-height:52px}#s-tuyaux .vpress{width:40px;height:120px;border-radius:20px;background:#fff;border:3px solid #3b2f5c;position:relative}#s-tuyaux .vpress i{position:absolute;left:3px;right:3px;bottom:3px;max-height:calc(100% - 6px);border-radius:16px;background:linear-gradient(#ff7a3c,#3a9ff0)}#s-tuyaux .vpress span{position:absolute;left:48px;bottom:4px;font-size:14px;font-weight:900}
+#s-tuyaux .vsplash{animation:vspl .5s ease-out infinite alternate}@keyframes vspl{from{transform:scale(.85)}to{transform:scale(1.12)}}
 
 /* ===== Charte unique (v43) : une seule famille de boutons de choix, un seul style de sélection et d'appui ===== */
 :root{--sh:#d9d2e8;--r:24px;--selbg:#fff4e6}
@@ -2992,7 +2994,7 @@ const ROOMS={
   album:{x:598,y:274,w:266,h:196,n:'Album',open:true,bg:'#efe9ff'}
 };
 function lockSVG(x,y){return `<g transform="translate(${x} ${y})"><ellipse cy="36" rx="24" ry="5" fill="#2b2350" opacity=".18"/><path d="M-14 0 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="#5d6c8c" stroke-width="7"/><path d="M-14 -4 v-8 a14 14 0 0 1 22 -11" fill="none" stroke="#aab6cf" stroke-width="2.5" stroke-linecap="round"/><rect x="-22" y="-2" width="44" height="34" rx="9" fill="url(#hGold)" stroke="#5d6c8c" stroke-width="4"/><rect x="-16" y="3" width="32" height="6" rx="3" fill="#fff" opacity=".45"/><circle cy="13" r="5" fill="#5d6c8c"/><rect x="-2" y="14" width="4" height="9" rx="2" fill="#5d6c8c"/></g>`}
-const ROOM_IC={cuisine:'pot',labo:'flask',corps:'heart',album:'album',Jardin:'carrot',Fromagerie:'cheese',Garage:'wrench'};
+const ROOM_IC={cuisine:'pot',labo:'flask',corps:'heart',album:'album',Jardin:'carrot',Fromagerie:'cheese',Garage:'wrench','Le marché':'basket','Le rucher':'honey','La nature':'leaf','Les tuyaux':'drop'};
 function banner(cx,y,txt,w=210){const ic=ICO[ROOM_IC[txt]||ROOM_IC[Object.keys(ROOMS).find(k=>ROOMS[k].n===txt)]];if(ic){w+=40;}
   const tx=ic?cx+18:cx;return `<g><rect x="${cx-w/2}" y="${y+4}" width="${w}" height="42" rx="16" fill="#2b2350" opacity=".2"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="42" rx="16" fill="#fff" stroke="#2b2350" stroke-width="3"/>${ic?`<svg x="${cx-w/2+6}" y="${y+3}" width="36" height="36" viewBox="0 0 64 64">${ic}</svg>`:''}<text x="${tx}" y="${y+30}" text-anchor="middle" font-size="24" font-weight="900" fill="#2b2350" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">${txt}</text></g>`}
 function banner0(cx,y,txt,w=210){return `<g><rect x="${cx-w/2}" y="${y+4}" width="${w}" height="42" rx="16" fill="#2b2350" opacity=".2"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="42" rx="16" fill="#fff" stroke="#2b2350" stroke-width="3"/><text x="${cx}" y="${y+30}" text-anchor="middle" font-size="24" font-weight="900" fill="#2b2350" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">${txt}</text></g>`}
@@ -3229,7 +3231,7 @@ ${[[40,790],[250,800],[330,770],[470,792],[700,790],[760,812],[880,800],[1160,80
 ${daisy(312,792,'#fff')}${daisy(458,756,'#ffb3cc')}${daisy(716,768,'#fff')}${daisy(872,774,'#fff')}${daisy(742,800,'#ffb3cc')}${daisy(226,778,'#fff')}
 <ellipse cx="590" cy="714" rx="330" ry="20" fill="url(#g3Shad)"/><ellipse cx="1030" cy="710" rx="150" ry="14" fill="url(#g3Shad)"/><ellipse cx="152" cy="516" rx="150" ry="14" fill="url(#g3Shad)"/><ellipse cx="157" cy="750" rx="150" ry="12" fill="url(#g3Shad)"/>
 <path d="M560 700 q-20 60 -60 120 h160 q-40 -60 -60 -120z" fill="url(#hPath)"/><g fill="#d9bf8c" opacity=".8"><ellipse cx="588" cy="728" rx="16" ry="6"/><ellipse cx="572" cy="756" rx="20" ry="7"/><ellipse cx="600" cy="782" rx="24" ry="8"/><ellipse cx="560" cy="806" rx="26" ry="8"/></g>
-<g class="room" data-room="village"><rect x="1010" y="770" width="20" height="50" rx="4" fill="url(#hWood)" stroke="#6e4526" stroke-width="3"/><g class="open-pulse"><path d="M892 728 h232 l46 36 l-46 36 h-232 a8 8 0 0 1 -8 -8 v-56 a8 8 0 0 1 8 -8z" fill="#2b2350" opacity=".25"/><path d="M892 720 h232 l46 36 l-46 36 h-232 a8 8 0 0 1 -8 -8 v-56 a8 8 0 0 1 8 -8z" fill="url(#hSign)" stroke="#2b2350" stroke-width="4" stroke-linejoin="round"/><path d="M896 728 h226 l36 28 l-36 28 h-226z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".85"/><text x="1012" y="768" text-anchor="middle" font-size="33" font-weight="900" fill="#fff" stroke="#1d3f9a" stroke-width="1" font-family="${F}">🏘️ Le village</text></g>${hubVilBadge()}<rect x="880" y="708" width="300" height="112" fill="transparent"/></g>
+<g class="room" data-room="village"><rect x="1010" y="770" width="20" height="50" rx="4" fill="url(#hWood)" stroke="#6e4526" stroke-width="3"/><g class="open-pulse"><path d="M892 728 h232 l46 36 l-46 36 h-232 a8 8 0 0 1 -8 -8 v-56 a8 8 0 0 1 8 -8z" fill="#2b2350" opacity=".25"/><path d="M892 720 h232 l46 36 l-46 36 h-232 a8 8 0 0 1 -8 -8 v-56 a8 8 0 0 1 8 -8z" fill="url(#hSign)" stroke="#2b2350" stroke-width="4" stroke-linejoin="round"/><path d="M896 728 h226 l36 28 l-36 28 h-226z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".85"/><svg x="894" y="732" width="50" height="48" viewBox="0 0 64 64">${ICO.village}</svg><text x="1036" y="768" text-anchor="middle" font-size="33" font-weight="900" fill="#fff" stroke="#1d3f9a" stroke-width="1" font-family="${F}">Le village</text></g>${hubVilBadge()}<rect x="880" y="708" width="300" height="112" fill="transparent"/></g>
 <g class="room" data-room="jardin"><rect x="22" y="524" width="270" height="226" rx="22" fill="#6fb04a"/><rect x="22" y="520" width="270" height="226" rx="22" fill="url(#hLawn)"/><ellipse cx="60" cy="566" rx="34" ry="24" fill="url(#hTree)"/><ellipse cx="252" cy="564" rx="36" ry="26" fill="url(#hTree)"/>${fence}<rect x="26" y="584" width="262" height="10" rx="3" fill="#fff6e0" stroke="#c8a97a" stroke-width="2"/><rect x="40" y="624" width="234" height="40" rx="14" fill="#55351c"/><rect x="40" y="620" width="234" height="40" rx="14" fill="url(#hSoil)"/><path d="M56 634 h202 M56 648 h202" stroke="#5a3a20" stroke-width="2" stroke-linecap="round" opacity=".5"/>${carrots}${flowers}${gardenOpen()?'':`<rect x="22" y="520" width="270" height="226" rx="22" fill="#fff" opacity=".45"/>${lockSVG(157,560)}`}<g class="${gardenOpen()?'open-pulse':''}">${banner(157,690,'Jardin',150)}</g>${progSVG('jardin',157,725)}<rect x="22" y="520" width="270" height="226" fill="transparent"/></g>
 <g class="room" data-room="fromage"><rect x="34" y="398" width="236" height="114" fill="url(#hBarn)"/><rect x="34" y="398" width="236" height="114" fill="url(#hPlank)"/><rect x="34" y="398" width="236" height="16" fill="#2b2350" opacity=".18"/><rect x="34" y="398" width="236" height="114" fill="none" stroke="#7d3424" stroke-width="5"/><path d="M20 404 L152 300 L284 404z" fill="url(#hBarnR)" stroke="#5a2418" stroke-width="5" stroke-linejoin="round"/><path d="M44 392 L152 308" stroke="#fff" stroke-width="5" opacity=".2" stroke-linecap="round"/><path d="M16 406 L152 298 L288 406" fill="none" stroke="#fff3e0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="100" y="426" width="104" height="86" fill="#fff3e0"/><rect x="106" y="432" width="92" height="80" fill="#e8cfa6"/><path d="M106 432 L198 512 M198 432 L106 512" stroke="#fff3e0" stroke-width="7"/><rect x="149" y="432" width="6" height="80" fill="#fff3e0"/>
@@ -5052,30 +5054,7 @@ const VFN={};
 function vOpenTab(k,t){vStop();vW().innerHTML='';VFN[k+'_'+t]();}
 function vEnter(k){VIL.cur=k;{const v=V_();v.seen=v.seen||{};if(!v.seen[k]){v.seen[k]=1;saveDB();}}go('s-'+k);vTabs(k);vOpenTab(k,VIL.tab[k]);updGift();}
 
-/* la carte du village */
-function villageSVG(){
-  const lock=(k,x,y,w,h)=>vOpen(k)?'':`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#fff" opacity=".5"/>${lockSVG(x+w/2,y+h/2-20)}`;
-  const box=(k,x,y,w,h,bg,inner)=>`<g class="room" data-vp="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${bg}" stroke="#fff" stroke-width="6"/>${inner}${lock(k,x,y,w,h)}${vOpen(k)&&!((P().v||{}).seen||{})[k]?`<g class="vbadge"><rect x="${x+w-150}" y="${y+14}" width="136" height="40" rx="20" fill="#e2263e"/><text x="${x+w-82}" y="${y+42}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">NOUVEAU</text></g>`:''}${banner(x+w/2,y+h-58,VPL[k].n,230)}${vOpen(k)?'':`<text x="${x+w/2}" y="${y+h/2+44}" text-anchor="middle" font-size="24" font-weight="900" fill="#2b2350">⭐ ${VPL[k].req}</text>`}</g>`;
-  const marche=`<rect x="100" y="250" width="380" height="20" fill="#c99b6b"/><rect x="110" y="270" width="12" height="110" fill="#8a5a36"/><rect x="458" y="270" width="12" height="110" fill="#8a5a36"/>
-    ${Array.from({length:8},(_,i)=>`<path d="M${90+i*50} 170 h50 v54 q-25 22 -50 0z" fill="${i%2?'#fff':'#ff5a5a'}" stroke="#d94a4a" stroke-width="2"/>`).join('')}
-    <rect x="130" y="216" width="90" height="38" rx="8" fill="#c4874e"/><text x="175" y="246" text-anchor="middle" font-size="30">🍎🍎</text><rect x="235" y="216" width="90" height="38" rx="8" fill="#c4874e"/><text x="280" y="246" text-anchor="middle" font-size="30">🥕🥕</text><rect x="340" y="216" width="90" height="38" rx="8" fill="#c4874e"/><text x="385" y="246" text-anchor="middle" font-size="30">🍯🧀</text>
-    <text x="420" y="330" font-size="60">⚖️</text><text x="150" y="350" font-size="56">🐮</text>`;
-  const ruche=`<path d="M640 300 q150 -40 470 0 v80 h-470z" fill="#9bd46c"/>${[700,820,940].map(x=>`<g><rect x="${x}" y="230" width="90" height="80" rx="6" fill="#fff6d6" stroke="#c9a227" stroke-width="4"/><rect x="${x}" y="254" width="90" height="6" fill="#e8d08a"/><rect x="${x}" y="280" width="90" height="6" fill="#e8d08a"/><path d="M${x-8} 232 h106 l-12 -20 h-82z" fill="#c4553d"/><rect x="${x+30}" y="298" width="30" height="8" rx="3" fill="#6b4a2a"/><rect x="${x+10}" y="310" width="10" height="22" fill="#8a5a36"/><rect x="${x+70}" y="310" width="10" height="22" fill="#8a5a36"/></g>`).join('')}
-    ${['#ff5c8a','#ffd25a','#a77bf3','#ff7a59','#ffffff'].map((c,i)=>`<circle cx="${670+i*95}" cy="352" r="13" fill="${c}"/><circle cx="${670+i*95}" cy="352" r="5" fill="#ffb020"/>`).join('')}
-    <text x="800" y="210" font-size="34">🐝</text><text x="1010" y="196" font-size="30">🐝</text><text x="880" y="186" font-size="26">🐝</text>`;
-  const nature=`<path d="M60 760 L210 560 L300 660 L380 540 L520 760z" fill="#8a96ad"/><path d="M210 560 l30 40 l-20 -6 l-20 14 l-16 -12z M380 540 l34 46 l-18 -6 l-16 12 l-18 -10z" fill="#fff"/>
-    <ellipse cx="420" cy="540" rx="70" ry="28" fill="#fff"/><ellipse cx="460" cy="526" rx="46" ry="26" fill="#fff"/>${[0,1,2,3].map(i=>`<line x1="${400+i*20}" y1="568" x2="${394+i*20}" y2="590" stroke="#4c8dff" stroke-width="4" stroke-linecap="round"/>`).join('')}
-    <path d="M300 760 q40 -60 120 -70 q60 -10 100 70z" fill="#5aa9ff"/><circle cx="110" cy="540" r="34" fill="#ffd25a"/>
-    <text x="90" y="720" font-size="54">🌲</text><text x="150" y="740" font-size="46">🦊</text><text x="250" y="745" font-size="44">🌳</text>`;
-  const tuyaux=`<rect x="760" y="530" width="140" height="90" rx="20" fill="#9ec9ff" stroke="#4a6fa8" stroke-width="5"/><text x="830" y="585" text-anchor="middle" font-size="22" font-weight="900" fill="#2f4a78">EAU</text>
-    <path d="M780 620 l-20 130 M880 620 l20 130 M790 680 h100" stroke="#6f7a92" stroke-width="10" stroke-linecap="round"/>
-    <path d="M900 600 h90 q20 0 20 20 v60 h80" fill="none" stroke="#4c8dff" stroke-width="18" stroke-linecap="round"/><path d="M900 600 h90 q20 0 20 20 v60 h80" fill="none" stroke="#9ec9ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 14"/>
-    <path d="M1060 640 l40 -30 l40 30 v60 h-80z" fill="#ffe1b8" stroke="#b98a5a" stroke-width="4"/><text x="1080" y="760" font-size="40">🚰</text>`;
-  return `<svg viewBox="0 0 1180 820" class="full"><rect width="1180" height="820" fill="url(#hsky2)"/>
-    <defs><linearGradient id="hsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset=".6" stop-color="#e9f8ff"/><stop offset=".6" stop-color="#a6dc76"/><stop offset="1" stop-color="#7cc15a"/></linearGradient></defs>
-    <path d="M590 140 V820 M30 470 H1150" stroke="#e9d3a8" stroke-width="40" stroke-linecap="round"/>
-    ${box('marche',40,130,520,320,'#fff1e0',marche)}${box('ruche',620,130,520,320,'#fff8d6',ruche)}${box('nature',40,490,520,316,'#e6f5ff',nature)}${box('tuyaux',620,490,520,316,'#e8f0ff',tuyaux)}</svg>`;
-}
+/* la carte du village : villageSVG() est dans js/village.js (v68) */
 function enterVillage(){vStop();VIL.cur=null;go('s-village');$('vilArt').innerHTML=villageSVG();updGift();
   const open=Object.keys(VPL).filter(vOpen);
   say(T(open.length?'Le village ! Où veux-tu aller ?':'Le village ! Le marché s\'ouvre avec 5 étoiles.','Le village : choisis un lieu.'));}
@@ -5104,118 +5083,7 @@ const kpVal=st=>parseFloat((st.v||'').replace(',','.'));
 /* ===== MARCHÉ : déplacé dans js/village.js (v65) ===== */
 /* ===== RUCHER : déplacé dans js/village.js (v66) ===== */
 /* ===== LA NATURE : déplacée dans js/village.js (v67) ===== */
-/* ===== LES TUYAUX ===== */
-const PD4=[[0,-1],[1,0],[0,1],[-1,0]];/* N E S O : bits 1 2 4 8 */
-const prot=m=>((m<<1)|(m>>3))&15;
-const PIECES=[5,10,3,6,12,9];
-function pipeOut(m,inS){/* inS = côté d'entrée 0..3 ; renvoie le côté de sortie ou -1 */
-  if(!(m&(1<<inS)))return -1;if(m===15)return (inS+2)%4;const o=[0,1,2,3].filter(s=>s!==inS&&(m&(1<<s)));return o.length===1?o[0]:-1;}
-function pipeG(x,y,s,m,wet,extra=''){const c=s/2,mid=[[c,0],[s,c],[c,s],[0,c]];
-  const base=[0,1,2,3].filter(i=>m&(1<<i)).map(i=>`M${c} ${c} L${mid[i][0]} ${mid[i][1]}`).join(' ');
-  let w='';if(wet){const a=mid[wet.i],b=mid[wet.o>=0?wet.o:wet.i],len=s,d=`M${a[0]} ${a[1]} L${c} ${c}${wet.o>=0?` L${b[0]} ${b[1]}`:''}`;w=`<path d="${d}" stroke="#3a8fe0" stroke-width="${s*.2}" fill="none" stroke-linejoin="round" stroke-dasharray="${len*Math.min(1,wet.p)} ${len*2}"/>`;}
-  return `<g transform="translate(${x} ${y})" ${extra}><rect width="${s}" height="${s}" rx="10" fill="#f2e6d0" stroke="#d9c6a6" stroke-width="2"/>${m?`<path d="${base}" stroke="#7d8aa6" stroke-width="${s*.34}" fill="none"/>${m===15?'':`<circle cx="${c}" cy="${c}" r="${s*.17}" fill="#7d8aa6"/>`}<path d="${base}" stroke="#c9d2e3" stroke-width="${s*.24}" fill="none"/>${m===15?'':`<circle cx="${c}" cy="${c}" r="${s*.12}" fill="#c9d2e3"/>`}${w}${[0,1,2,3].filter(i=>m&(1<<i)).map(i=>`<rect x="${i%2?(i===1?s-6:0):c-s*.2}" y="${i%2?c-s*.2:(i===2?s-6:0)}" width="${i%2?6:s*.4}" height="${i%2?s*.4:6}" fill="#5d6c8c"/>`).join('')}`:''}</g>`;}
-function pipeFlow(G,C,R,sr,tr){/* suit l'eau depuis la gauche de (0,sr) ; renvoie {path:[{c,r,i,o}],ok,leak:{c,r,side}} */
-  let c=0,r=sr,inS=3;const path=[];const seen=new Set();
-  for(let k=0;k<C*R*2+2;k++){
-    if(c<0||r<0||c>=C||r>=R){const prev=path[path.length-1];if(prev&&prev.c===C-1&&prev.r===tr&&prev.o===1)return {path,ok:true};return {path,ok:false,leak:prev?{c:prev.c,r:prev.r,side:prev.o}:null};}
-    const m=G[r][c],o=pipeOut(m,inS);
-    if(o<0){const prev=path[path.length-1];return {path,ok:false,leak:prev?{c:prev.c,r:prev.r,side:prev.o}:{c:0,r:sr,side:3},stopAt:{c,r}};}
-    const key=c+','+r+','+inS;if(seen.has(key))return {path,ok:false};seen.add(key);
-    path.push({c,r,i:inS,o});c+=PD4[o][0];r+=PD4[o][1];inS=(o+2)%4;}
-  return {path,ok:false};}
-const TLV={n:[[3,2],[3,3],[4,3],[4,3],[5,3]],r:[[4,3],[5,3],[5,4],[6,4],[6,4,1],[7,4,1],[7,5,1],[7,5,1]]};
-VFN.tuyaux_tourne=function(){
-  const A=isA(),T2={busy:0};VIL.t=T2;const v=V_();
-  const gen=()=>{const L=TLV[A?'n':'r'],lv=Math.min(v.tl%100,L.length-1),[C,R,cross]=L[lv];const rows=[Math.floor(Math.random()*R),Math.floor(Math.random()*R)].sort((a,b)=>a-b);/* le château d'eau n'est jamais plus bas que l'arrivée */Object.assign(T2,{C,R,lv,sr:rows[0],tr:rows[1]});
-    /* chemin au hasard (recherche en profondeur) */
-    const vis=new Set(),path=[];const dfs=(c,r)=>{vis.add(c+','+r);path.push([c,r]);if(c===C-1&&r===T2.tr)return true;
-      for(const d of shuf([0,1,2,3])){const nc=c+PD4[d][0],nr=r+PD4[d][1];if(nc<0||nr<0||nc>=C||nr>=R||vis.has(nc+','+nr))continue;if(dfs(nc,nr))return true;}path.pop();return false;};
-    dfs(0,T2.sr);const G=Array.from({length:R},()=>Array(C).fill(0));
-    path.forEach(([c,r],i)=>{const sideTo=(a,b)=>PD4.findIndex(d=>d[0]===b[0]-a[0]&&d[1]===b[1]-a[1]);const inS=i===0?3:sideTo([c,r],path[i-1]),outS=i===path.length-1?1:sideTo([c,r],path[i+1]);G[r][c]=(1<<inS)|(1<<outS);});
-    for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(!G[r][c])G[r][c]=cross&&Math.random()<.15?15:PIECES[Math.floor(Math.random()*6)];
-    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=Math.floor(Math.random()*4);for(let i=0;i<k;i++)G[r][c]=prot(G[r][c]);}
-    if(pipeFlow(G,C,R,T2.sr,T2.tr).ok)G[T2.sr][0]=prot(G[T2.sr][0]);
-    T2.G=G;T2.wet=null;T2.s=Math.min(130,Math.floor(Math.min(700/C,520/R)));draw();
-    say(T('Tourne les tuyaux pour que l\'eau arrive à la fleur ! Puis ouvre le robinet.',`Niveau ${lv+1} : tourne les tuyaux pour relier le château d'eau à la maison, puis ouvre l'eau.`));};
-  const draw=()=>{const {C,R,s,G}=T2,ox=110,oy=(560-R*s)/2+20;T2.ox=ox;T2.oy=oy;
-    let cells='';for(let r=0;r<R;r++)for(let c=0;c<C;c++){const w=T2.wet&&T2.wet[c+','+r];cells+=pipeG(ox+c*s,oy+r*s,s,G[r][c],w,`data-pc="${c},${r}" class="pcell"`);}
-    const sy=oy+T2.sr*s+s/2,ty=oy+T2.tr*s+s/2,ex=ox+C*s;
-    vW().innerHTML=`<div class="vpipe"><svg viewBox="0 0 900 600" id="tSvg"><rect width="900" height="600" fill="#e8f0ff"/>
-      <g><rect x="8" y="${sy-70}" width="80" height="60" rx="10" fill="#9ec9ff" stroke="#4a6fa8" stroke-width="4"/><path d="M48 ${sy-10} V${sy} H${ox}" stroke="#7d8aa6" stroke-width="${s*.34}" fill="none"/><path d="M48 ${sy-10} V${sy} H${ox}" stroke="#3a8fe0" stroke-width="${s*.2}" fill="none"/><text x="48" y="${sy-32}" text-anchor="middle" font-size="16" font-weight="900" fill="#2f4a78">EAU</text></g>
-      ${cells}
-      <g><path d="M${ex} ${ty} H${ex+40}" stroke="#7d8aa6" stroke-width="${s*.34}"/><text x="${ex+70}" y="${ty+24}" text-anchor="middle" font-size="${A?64:56}" id="tGoal">${A?(T2.won?'🌻':'🌱'):(T2.won?'🚿':'🏠')}</text></g>
-      <g id="tLeak"></g></svg>
-      <div class="vpipeR"><div class="vq">Niveau ${T2.lv+1}/${TLV[A?'n':'r'].length}</div><button class="btn b-blue ${A?'cnudge':''}" data-t="go" style="height:110px;font-size:30px">💧 ${T('L\'eau !','Ouvrir l\'eau')}</button>
-      ${A?'':'<div class="vq small">La pression vient de la hauteur du château d\'eau : 10 mètres d\'eau au-dessus du robinet = 1 bar. Plus il est haut, plus l\'eau sort fort.</div>'}</div></div>`;};
-  const run=()=>{const f=pipeFlow(T2.G,T2.C,T2.R,T2.sr,T2.tr);T2.busy=1;T2.wet={};let k=0,p=0;const sp=A?.04:.06;
-    SND.eau();const myWet=T2.wet;vRaf(()=>{if(!$('tSvg')||T2.wet!==myWet)return false;if(k>=f.path.length){end(f);return false;}const st=f.path[k];p+=sp;T2.wet[st.c+','+st.r]={i:st.i,o:st.o,p};
-      const g=document.querySelector(`[data-pc="${st.c},${st.r}"]`);if(g)g.outerHTML=pipeG(T2.ox+st.c*T2.s,T2.oy+st.r*T2.s,T2.s,T2.G[st.r][st.c],T2.wet[st.c+','+st.r],`data-pc="${st.c},${st.r}" class="pcell"`);
-      if(p>=1){p=0;k++;}});};
-  const end=f=>{T2.busy=0;
-    if(f.ok){T2.won=1;draw();sfx.fanfare();burst($('tGoal'),['💧','✨','🌸'],8,90);const v=V_();v.tl++;saveDB();award('t_robinet');const st=vStar('tourne');
-      const L=TLV[A?'n':'r'];if(v.tl>=L.length)award('t_maitre');
-      say(T('Bravo ! L\'eau arrive à la fleur !'+(st?' Une étoile !':''),'L\'eau arrive à la maison !'+(st?' +1 étoile.':'')),T(undefined,'Bravo !'));T2.won=0;T2.busy=1;vLater(()=>{T2.busy=0;gen();},3200);return;}
-    sfx.splash();award('t_fuite');const L2=f.leak;if(L2){const x=T2.ox+L2.c*T2.s+T2.s/2+PD4[L2.side][0]*T2.s/2,y=T2.oy+L2.r*T2.s+T2.s/2+PD4[L2.side][1]*T2.s/2;$('tLeak').innerHTML=`<text x="${x}" y="${y+20}" text-anchor="middle" font-size="60" class="vsplash">💦</text>`;}
-    say(T('Oups ! Ça fuit ! Tourne les tuyaux et réessaie.','Fuite ! L\'eau sort là où le tuyau n\'est pas raccordé. Corrige et rouvre l\'eau.'),T(undefined,'Fuite !'));vLater(()=>{if(T2.busy)return;T2.wet=null;if($('tSvg'))draw();},1800);};
-  gen();
-  V.tap=e=>{if(T2.busy)return;if(e.target.closest('[data-t="go"]'))return run();const g=e.target.closest('[data-pc]');if(!g)return;const [c,r]=g.dataset.pc.split(',').map(Number);
-    T2.G[r][c]=prot(T2.G[r][c]);T2.wet=null;tone(500,700,.06,'triangle',.12);g.outerHTML=pipeG(T2.ox+c*T2.s,T2.oy+r*T2.s,T2.s,T2.G[r][c],null,`data-pc="${c},${r}" class="pcell"`);};
-};
-/* course contre l'eau (façon Pipe Mania) */
-VFN.tuyaux_course=function(){
-  const A=isA(),K={};VIL.k=K;
-  const start=()=>{const C=A?5:7,R=A?4:5,lv=K.lv||0;Object.assign(K,{C,R,lv,G:Array.from({length:R},()=>Array(C).fill(0)),rock:new Set(),sr:Math.floor(Math.random()*R),tr:Math.floor(Math.random()*R),q:[],cd:A?30:Math.max(10,18-lv*2),flow:null,state:'build',wet:{},s:Math.floor(Math.min(620/C,500/R)),press:0,swaps:0});
-    if(!A)for(let i=0;i<Math.min(4,lv+1);i++){const c=1+Math.floor(Math.random()*(C-2)),r=Math.floor(Math.random()*R);K.rock.add(c+','+r);}
-    for(let i=0;i<5;i++)K.q.push(newPiece());draw();
-    say(T('Pose les tuyaux de l\'eau jusqu\'à la fleur ! Touche une case.',`Course : pose les tuyaux avant que l'eau arrive ! ${K.cd} secondes.`));
-    vEvery(tick,100);};
-  const newPiece=()=>A?PIECES[Math.floor(Math.random()*6)]:(Math.random()<.1?15:PIECES[Math.floor(Math.random()*6)]);
-  const draw=()=>{const {C,R,s,G}=K,ox=130,oy=(540-R*s)/2+30;K.ox=ox;K.oy=oy;let cells='';
-    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const key=c+','+r;cells+=K.rock.has(key)?`<g transform="translate(${ox+c*s} ${oy+r*s})"><rect width="${s}" height="${s}" rx="10" fill="#d9c6a6"/><text x="${s/2}" y="${s*.68}" text-anchor="middle" font-size="${s*.6}">🪨</text></g>`:pipeG(ox+c*s,oy+r*s,s,G[r][c],K.wet[key],`data-kc="${key}"`);}
-    const sy=oy+K.sr*s+s/2,ty=oy+K.tr*s+s/2,ex=ox+C*s;
-    vW().innerHTML=`<div class="vpipe"><svg viewBox="0 0 960 600" id="kSvg"><rect width="960" height="600" fill="#e8f0ff"/>
-      <g><path d="M40 ${sy} H${ox}" stroke="#7d8aa6" stroke-width="${s*.34}"/><path d="M40 ${sy} H${ox}" stroke="#3a8fe0" stroke-width="${s*.2}" stroke-dasharray="${K.state==='build'?'0 999':'999 0'}"/><circle cx="40" cy="${sy}" r="28" fill="#9ec9ff" stroke="#4a6fa8" stroke-width="4"/><text x="40" y="${sy+8}" text-anchor="middle" font-size="22">💧</text></g>
-      ${cells}<g><path d="M${ex} ${ty} H${ex+40}" stroke="#7d8aa6" stroke-width="${s*.34}"/><text x="${ex+75}" y="${ty+22}" text-anchor="middle" font-size="58" id="kGoal">${A?'🌱':'🏠'}</text></g><g id="kLeak"></g></svg>
-      <div class="vpipeR"><div class="vq">À poser</div><div class="vqueue">${K.q.slice(0,4).map((m,i)=>`<svg viewBox="0 0 80 80" class="${i===0?'next':''}">${pipeG(0,0,80,m)}</svg>`).join('')}</div>
-      <div class="vtimer" id="kT">${K.state==='build'?'⏳ '+Math.ceil(K.cd):'💧'}</div>${A?'':`<div class="vpress"><i id="kP" style="height:${K.press}%"></i><span>pression</span></div><div class="vq small">Niveau ${K.lv+1}</div>`}
-      ${K.state==='build'?`<button class="btn b-blue" data-k="now">💧 Ouvrir</button>`:''}</div></div>`;};
-  const redrawCell=(c,r)=>{const g=document.querySelector(`[data-kc="${c},${r}"]`);if(g)g.outerHTML=pipeG(K.ox+c*K.s,K.oy+r*K.s,K.s,K.G[r][c],K.wet[c+','+r],`data-kc="${c},${r}"`);};
-  const tick=()=>{if(K.state==='build'){K.cd-=.1;const t=$('kT');if(t)t.textContent='⏳ '+Math.max(0,Math.ceil(K.cd));if(K.cd<=0)openWater();return;}
-    if(K.state!=='flow')return;const F=K.flow;
-    if(F.wait){const m=(F.c>=0&&F.r>=0&&F.c<K.C&&F.r<K.R)?K.G[F.r][F.c]:0;if(m&&pipeOut(m,F.in)>=0){F.wait=0;F.p=0;F.out=pipeOut(m,F.in);}else{F.wt=(F.wt||0)+.1;if(A&&m&&F.wt>1.5){const g=document.querySelector(`[data-kc="${F.c},${F.r}"]`);if(g&&!g.classList.contains('cnudge'))g.classList.add('cnudge');}if(F.wt>8){F.wt=0;say(m?'Tourne le tuyau où l\'eau attend !':'L\'eau attend : pose un tuyau devant elle !');}return;}}
-    F.p+=0.1/F.dt;K.press=Math.min(100,K.press+(A?.2:.4));const pp=$('kP');if(pp)pp.style.height=K.press+'%';
-    K.wet[F.c+','+F.r]={i:F.in,o:F.out,p:F.p};redrawCell(F.c,F.r);
-    if(F.p>=1){K.wet[F.c+','+F.r].p=1;F.n++;const nc=F.c+PD4[F.out][0],nr=F.r+PD4[F.out][1],nin=(F.out+2)%4;
-      if(nc>=K.C&&nr===K.tr&&F.out===1)return win();
-      const inside=nc>=0&&nr>=0&&nc<K.C&&nr<K.R,m=inside&&!K.rock.has(nc+','+nr)?K.G[nr][nc]:0,o=m?pipeOut(m,nin):-1;
-      if(o<0){if(!inside&&!A)return lose(F.c,F.r,F.out);if(A&&inside&&!K.rock.has(nc+','+nr)&&!K.G[nr][nc]){Object.assign(F,{c:nc,r:nr,in:nin,out:-1,p:0,wait:1});if(!F.said){F.said=1;say('L\'eau attend : vite, pose un tuyau devant elle !');}return;}
-        if(A){const c2=inside&&!K.rock.has(nc+','+nr)?{nc,nr,nin}:null;const alt=[1,2,3].some(k=>{let m=K.G[F.r][F.c];for(let i=0;i<k;i++)m=prot(m);const o=pipeOut(m,F.in);return o>=0&&o!==F.out;});
-          if(!c2&&!alt){K.wet={};K.flow=null;K.state='build';K.cd=8;draw();say('Oups, l\'eau tape le mur ! On vide les tuyaux : tourne-les, et l\'eau repartira toute seule.');return;}
-          K.state='stuck';F.c2=c2;say(F.c2?'Oh, ce tuyau ne va pas dans le bon sens : touche-le pour le tourner !':'Oh oh, l\'eau va dans le mur ! Touche le dernier tuyau pour le tourner.');return;}
-        return lose(F.c,F.r,F.out);}
-      Object.assign(F,{c:nc,r:nr,in:nin,out:o,p:0});}};
-  const openWater=()=>{if(K.state!=='build')return;K.state='flow';const m=K.G[K.sr][0],o=m?pipeOut(m,3):-1;
-    K.flow={c:0,r:K.sr,in:3,out:o,p:0,dt:A?2.5:Math.max(1,2.2-K.lv*.3),n:0};SND.eau();draw();
-    if(o<0){if(A){K.flow.wait=1;say('L\'eau attend au début : pose un tuyau qui la fait entrer !');return;}return lose(-1,K.sr,1);}};
-  const win=()=>{K.state='won';sfx.fanfare();burst($('kGoal'),['💧','✨','🎉'],10,100);award('t_course');const st=vStar('course');
-    say(T('Bravo ! L\'eau est arrivée !'+(st?' Une étoile !':''),`Gagné ! ${K.flow.n} tuyaux traversés.${st?' +1 étoile.':''}`),T(undefined,'Gagné !'));K.lv=(K.lv||0)+1;vLater(()=>{vStop();bind();start();},3500);};
-  const lose=(c,r,side)=>{K.state='lost';sfx.splash();award('t_fuite');const x=K.ox+c*K.s+K.s/2+PD4[side][0]*K.s/2,y=K.oy+r*K.s+K.s/2+PD4[side][1]*K.s/2;const lk=$('kLeak');if(lk)lk.innerHTML=`<text x="${x}" y="${y+20}" text-anchor="middle" font-size="70" class="vsplash">💦</text>`;
-    say(T('Oups, l\'eau s\'échappe ! On recommence !','Fuite ! L\'eau sous pression jaillit par le tuyau ouvert. On recommence !'),T(undefined,'Fuite !'));vLater(()=>{vStop();bind();start();},3000);};
-  const bind=()=>{V.tap=e=>{
-    if(e.target.closest('[data-k="now"]')){K.cd=0;return;}
-    const g=e.target.closest('[data-kc]');if(!g)return;const [c,r]=g.dataset.kc.split(',').map(Number),key=c+','+r;
-    if(A&&K.state==='stuck'){const F=K.flow;
-      if(c===F.c&&r===F.r){let m=K.G[r][c];for(let i=0;i<4;i++){m=prot(m);const o=pipeOut(m,F.in);if(o>=0&&o!==F.out){K.G[r][c]=m;F.out=o;F.p=0;K.wet[key]={i:F.in,o,p:0};redrawCell(c,r);K.state='flow';tone(500,700,.06,'triangle',.12);return;}}return;}
-      if(F.c2&&c===F.c2.nc&&r===F.c2.nr&&!K.wet[key]){K.G[r][c]=prot(K.G[r][c]);tone(500,700,.06,'triangle',.12);redrawCell(c,r);const o=pipeOut(K.G[r][c],F.c2.nin);if(o>=0){Object.assign(F,{c:c,r:r,in:F.c2.nin,out:o,p:0});K.state='flow';}return;}
-      return;}
-    if(K.wet[key])return;
-    if(A&&K.G[r][c]){K.G[r][c]=prot(K.G[r][c]);tone(500,700,.06,'triangle',.12);redrawCell(c,r);return;}
-    if(K.state!=='build'&&K.state!=='flow')return;
-    if(K.G[r][c])K.swaps++;K.G[r][c]=K.q.shift();K.q.push(newPiece());sfx.stick();
-    if(K.flow&&K.flow.wait&&K.flow.c===c&&K.flow.r===r){const o=pipeOut(K.G[r][c],K.flow.in);if(o>=0){K.flow.out=o;}}
-    draw();};};
-  bind();start();
-};
+/* ===== LES TUYAUX : déplacés dans js/village.js (v68) ===== */
 
 /* ---------- GARAGE : déplacé dans js/garage.js (v51) ---------- */
 
