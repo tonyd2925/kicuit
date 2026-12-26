@@ -80,7 +80,7 @@ const cubeJs = cubeScripts.join('\n');
  * 1. SYNTAXE JAVASCRIPT (Node vm.Script)
  * ========================================================================= */
 console.log('\n[1/7] Syntaxe JavaScript');
-const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js'];
+const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js'];
 for (const f of jsFiles) {
   try {
     new vm.Script(readText(f), { filename: f });
@@ -120,7 +120,7 @@ if (PRE_ONLY) {
   warn('Parité pc/ sautée en mode --pre (vérifiée après ./famille.sh)');
 } else {
   const MIRROR_FILES = [
-    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'cube.html', 'version.js', 'famille.js',
+    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js', 'cube.html', 'version.js', 'famille.js',
     'sw.js', 'solver-worker.js', 'icon-180.png', 'icon-512.png',
     'vendor/cubejs/cube.js', 'vendor/cubejs/solve.js'
   ];
@@ -228,14 +228,14 @@ assert(!/\$\(['"]kGift['"]\)\.style\.right/.test(kicuitJs),
   const { STICK, VIS, SID, ST_ART, stickerArt, sart } = sandbox.__out;
   const ids = STICK.map(s => s.id);
   const uniq = new Set(ids);
-  assert(STICK.length === 172 && uniq.size === 172,
-    'P0.2 : 172 autocollants uniques dans STICK (160 base + 10 Coop + 2 Miel)', `total=${STICK.length}, uniques=${uniq.size}`);
+  assert(STICK.length === 174 && uniq.size === 174,
+    'P0.2 : 174 autocollants uniques dans STICK (160 base + 10 Coop + 2 Miel + 2 Étal)', `total=${STICK.length}, uniques=${uniq.size}`);
   sandbox.S.player = 'anna';
   const nanaVis = VIS();
   sandbox.S.player = 'rafael';
   const rafVis = VIS();
-  assert(rafVis.length === 172, 'P0.2 : Raf voit 172 autocollants', `raf=${rafVis.length}`);
-  assert(nanaVis.length === 148, 'P0.2 : Nana voit 148 autocollants (24 réservés Raf)', `nana=${nanaVis.length}`);
+  assert(rafVis.length === 174, 'P0.2 : Raf voit 174 autocollants', `raf=${rafVis.length}`);
+  assert(nanaVis.length === 150, 'P0.2 : Nana voit 150 autocollants (24 réservés Raf)', `nana=${nanaVis.length}`);
   assert(!nanaVis.some(s => s.id === 'l_court'), 'P0.2 : l_court est bien exclu pour Nana (réservé Raf)');
   assert(rafVis.some(s => s.id === 'l_court'), 'P0.2 : l_court est présent pour Raf');
   // Vérifier que chaque appel award('...') dans kicuit.html et js/garage.js référence un sticker qui existe dans SID
@@ -411,6 +411,16 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(villageJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v70 : mon étal */
+    {
+      const etal = readText('js/etal.js');
+      const etp = [...etal.slice(etal.indexOf('const ETP={'), etal.indexOf('function etStock')).matchAll(/(?:^|[{,\s])([a-z_]+):\{n:'/g)].map(m => m[1]);
+      const ch = (kicuitJs.match(/const CHORDER=\[([^\]]*)/) || ['', ''])[1].match(/[a-z]+/g) || [];
+      assert(etp.length === 15 && ch.every(k => etp.includes('ch_' + k)), 'v70 : les 15 produits de l\'étal, dont tous les fromages', etp.join(' '));
+      assert([...etal.matchAll(/,a:(\d)/g)].every(m => +m[1] <= 3), 'v70 : Nana ne compte jamais plus de 6 pièces par commande');
+      const sansFx = etal.replace(/burst\([^;]*;/g, '').replace(/✔/g, '');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]/u.test(sansFx) && !/<filter/.test(etal) && swJs.includes('./js/etal.js') && /src="js\/etal\.js"/.test(kicuitHtml), 'v70 : js/etal.js chargé, préchargé hors ligne, sans emoji ni <filter>');
+    }
     /* v69 : jardin et fromagerie sans emoji (hors particules), icônes existantes */
     {
       const ferme = readText('js/ferme.js');

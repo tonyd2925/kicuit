@@ -1421,15 +1421,18 @@ function ctTab(){
       const v=V_(),f=F_();
       const chKey=Object.keys(f.stock||{}).find(k=>f.stock[k]>0);
       let cargo='un panier de produits frais';
-      if(chKey){f.stock[chKey]--;cargo='un '+CH[chKey].n;}
-      else if(v.honey>0){v.honey--;cargo='un pot de miel du rucher';}
+      let gain=0;/* la livraison remplit la tirelire de l'étal (v70) */
+      const et=k=>isA()?ETP[k].a*100:ETP[k].p;
+      if(chKey){f.stock[chKey]--;cargo='un '+CH[chKey].n;gain=et('ch_'+chKey);}
+      else if(v.honey>0){v.honey--;cargo='un pot de miel du rucher';gain=et('miel');}
+      if(gain)v.tire=(v.tire||0)+gain;
       v.served=(v.served||0)+2;P().deliveries=(P().deliveries||0)+1;saveDB();
       gsnd.honk();sfx.fanfare();
       if(carBox)carBox.animate([{transform:'translateX(0)'},{transform:'translateX(90px)'},{transform:'translateX(0)'}],{duration:900,easing:'ease-in-out'});
       burst($('gaWork'),['✨','⭐','🧺'],12,200);
       const st2=firstStar('ga_deliver'+AB());
       if(vOpen('marche'))award('m_client');
-      say(T(`Vroum ! Tu as livré ${cargo} au Marché !`+(st2?' Une étoile !':''),`Livraison réussie : ${cargo} livré au Marché (+2 clients servis !)`+(st2?' +1 étoile !':'')),T('Livré !','Livraison réussie !'));
+      say(T(`Vroum ! Tu as livré ${cargo} au Marché !`+(st2?' Une étoile !':''),`Livraison réussie : ${cargo} livré au Marché (+2 clients servis${gain?', + '+euroS(gain)+' dans ta tirelire':''} !)`+(st2?' +1 étoile !':'')),T('Livré !','Livraison réussie !'));
       return;
     }
     const b=e.target.closest('[data-go]');if(!b)return;

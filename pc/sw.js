@@ -1,6 +1,6 @@
-const C='kicuit-v69';
+const C='kicuit-v70';
 const PREFIX='kicuit-';
-const FILES=['./','./index.html','./version.js','./famille.js','./kicuit.html','./js/garage.js','./js/corps.js','./js/ritual.js','./js/coop.js','./js/village.js','./js/ferme.js','./cube.html','./solver-worker.js','./vendor/cubejs/cube.js','./vendor/cubejs/solve.js','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
+const FILES=['./','./index.html','./version.js','./famille.js','./kicuit.html','./js/garage.js','./js/corps.js','./js/ritual.js','./js/coop.js','./js/village.js','./js/ferme.js','./js/etal.js','./cube.html','./solver-worker.js','./vendor/cubejs/cube.js','./vendor/cubejs/solve.js','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(
