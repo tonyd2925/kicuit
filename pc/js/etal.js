@@ -70,7 +70,7 @@ VFN.marche_etal=function(){
     E.tot=E.cmd.reduce((s,[k,n])=>s+n*prix(k),0);
     E.cher=A?null:(E.cmd.find(([k])=>{const r=prix(k)/ETP[k].p;return r>1.05&&Math.random()<(r-1)*1.7;})||[])[0];
     draw();const c=E.cmd.map(([k,n])=>etNb(n,k)).join(' et ');
-    if(E.cher){E.step='part';E.ref++;draw();sfx.whine();say(`${ETP[E.cher].n.replace(/^./,x=>x.toUpperCase())} à ${euro(prix(E.cher))} ? C'est trop cher pour moi !`,false);vLater(client,2900);return;}
+    if(E.cher){E.step='part';E.ref++;if(prix(E.cher)>=ETP[E.cher].p*1.5)savant('prix',`${euro(prix(E.cher))} au lieu de ${euro(ETP[E.cher].p)}`);draw();sfx.whine();say(`${ETP[E.cher].n.replace(/^./,x=>x.toUpperCase())} à ${euro(prix(E.cher))} ? C'est trop cher pour moi !`,false);vLater(client,2900);return;}
     say(A?`Bonjour ! Je voudrais ${c}, s'il te plaît.`:`Bonjour ! Je voudrais ${c}, s'il vous plaît.`,A?undefined:false);};
   const mis=k=>E.pris[k]||0,reste=()=>E.cmd.find(([k,n])=>mis(k)<n);
   const panL=()=>E.cmd.flatMap(([k])=>Array(mis(k)).fill(k));

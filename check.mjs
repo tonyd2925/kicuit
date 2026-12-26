@@ -80,7 +80,7 @@ const cubeJs = cubeScripts.join('\n');
  * 1. SYNTAXE JAVASCRIPT (Node vm.Script)
  * ========================================================================= */
 console.log('\n[1/7] Syntaxe JavaScript');
-const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js'];
+const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js', 'js/savant.js'];
 for (const f of jsFiles) {
   try {
     new vm.Script(readText(f), { filename: f });
@@ -120,7 +120,7 @@ if (PRE_ONLY) {
   warn('Parité pc/ sautée en mode --pre (vérifiée après ./famille.sh)');
 } else {
   const MIRROR_FILES = [
-    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js', 'cube.html', 'version.js', 'famille.js',
+    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'js/etal.js', 'js/savant.js', 'cube.html', 'version.js', 'famille.js',
     'sw.js', 'solver-worker.js', 'icon-180.png', 'icon-512.png',
     'vendor/cubejs/cube.js', 'vendor/cubejs/solve.js'
   ];
@@ -228,14 +228,14 @@ assert(!/\$\(['"]kGift['"]\)\.style\.right/.test(kicuitJs),
   const { STICK, VIS, SID, ST_ART, stickerArt, sart } = sandbox.__out;
   const ids = STICK.map(s => s.id);
   const uniq = new Set(ids);
-  assert(STICK.length === 174 && uniq.size === 174,
-    'P0.2 : 174 autocollants uniques dans STICK (160 base + 10 Coop + 2 Miel + 2 Étal)', `total=${STICK.length}, uniques=${uniq.size}`);
+  assert(STICK.length === 176 && uniq.size === 176,
+    'P0.2 : 176 autocollants uniques dans STICK (160 base + 10 Coop + 2 Miel + 2 Étal + 2 Savant)', `total=${STICK.length}, uniques=${uniq.size}`);
   sandbox.S.player = 'anna';
   const nanaVis = VIS();
   sandbox.S.player = 'rafael';
   const rafVis = VIS();
-  assert(rafVis.length === 174, 'P0.2 : Raf voit 174 autocollants', `raf=${rafVis.length}`);
-  assert(nanaVis.length === 150, 'P0.2 : Nana voit 150 autocollants (24 réservés Raf)', `nana=${nanaVis.length}`);
+  assert(rafVis.length === 176, 'P0.2 : Raf voit 176 autocollants', `raf=${rafVis.length}`);
+  assert(nanaVis.length === 150, 'P0.2 : Nana voit 150 autocollants (26 réservés Raf)', `nana=${nanaVis.length}`);
   assert(!nanaVis.some(s => s.id === 'l_court'), 'P0.2 : l_court est bien exclu pour Nana (réservé Raf)');
   assert(rafVis.some(s => s.id === 'l_court'), 'P0.2 : l_court est présent pour Raf');
   // Vérifier que chaque appel award('...') dans kicuit.html et js/garage.js référence un sticker qui existe dans SID
@@ -411,6 +411,18 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(villageJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v71 : carnet de savant */
+    {
+      const sav = readText('js/savant.js'), tout = kicuitJs + villageJs + readText('js/corps.js') + readText('js/etal.js');
+      const cles = [...sav.matchAll(/^  ([a-z]+):\{t:'/gm)].map(m => m[1]);
+      const sans = cles.filter(k => !tout.includes(`savant('${k}'`));
+      assert(/#s-labo \.dark\{[^}]*height:\d{3}px/.test(kicuitHtml), 'v71 : la zone des trois lumières a une vraie hauteur');
+      assert(cles.length === 10 && !sans.length, 'v71 : 10 expériences, chacune branchée sur un vrai atelier', sans.join(' '));
+      const pages = [...sav.matchAll(/h:\[([\s\S]*?)\],v:(\d)[\s\S]*?g:\[([\s\S]*?)\],w:(\d)/g)];
+      assert(pages.length === 10 && new Set(pages.map(p => p[2])).size === 3 && new Set(pages.map(p => p[4])).size === 3, 'v71 : la bonne réponse n\'est pas toujours à la même place');
+      assert(/if\(!S\.player\|\|isA\(\)\|\|savEtat\(k\)!==1\)return/.test(sav), 'v71 : un test ne compte qu\'après une hypothèse, et jamais pour Nana');
+      assert(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]/u.test(sav.replace(/burst\([^;]*;/g, '')) && !/<filter/.test(sav) && swJs.includes('./js/savant.js') && /src="js\/savant\.js"/.test(kicuitHtml), 'v71 : js/savant.js chargé, préchargé hors ligne, sans emoji ni <filter>');
+    }
     /* v70 : mon étal */
     {
       const etal = readText('js/etal.js');

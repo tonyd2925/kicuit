@@ -1031,7 +1031,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #s-labo .pot svg{width:80px;height:90px}
 #s-labo .bowlc{width:300px;text-align:center}#s-labo .bowlc svg{width:300px;height:210px}
 #s-labo .cname{font-size:32px;font-weight:900}
-#s-labo .dark{position:relative;width:1000px;flex:1;background:#0b0b14;border-radius:24px;margin-bottom:14px;overflow:hidden}
+#s-labo .dark{position:relative;width:1000px;height:530px;background:#0b0b14;border-radius:24px;margin-bottom:14px;overflow:hidden}
 #s-labo .lspot{position:absolute;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;mix-blend-mode:screen;touch-action:none;cursor:grab}
 /* garage : atelier de mécanique (v51+) */
 #s-garage{background:linear-gradient(#dfe6f2,#c9d2e3)}
@@ -1345,6 +1345,20 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #s-marche .etnon svg{animation:etnon .45s ease-in-out 3}@keyframes etnon{0%,100%{transform:none}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 #s-marche .etfin{flex-direction:row;gap:22px;padding:12px 18px}#s-marche .etgain{width:360px;display:flex;flex-direction:column;align-items:center;gap:8px}#s-marche .etgain .btn{height:62px;font-size:22px;padding:0 26px}#s-marche .etgain .vticket{width:100%}#s-marche .etsou{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}#s-marche .etsou .coin{--s:.68!important}#s-marche .etbig{font-size:44px;line-height:1}
 #s-marche .etbou{flex:1;display:flex;flex-direction:column;gap:8px}#s-marche .etdec{display:grid;grid-template-columns:1fr 1fr;gap:12px}#s-marche .etd{height:122px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #3b2f5c;padding:6px 10px}#s-marche .etd svg{width:170px;height:98px}#s-marche .etd b{font-size:24px;white-space:nowrap}#s-marche .etd.cher{opacity:.5}
+/* carnet de savant (js/savant.js) */
+.savbtn .badge{position:absolute;right:-6px;top:-6px;min-width:34px;height:34px;border-radius:17px;background:var(--orange);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center}.savbtn{overflow:visible!important}
+#savT{position:absolute;left:440px;top:112px;z-index:79;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #3b2f5c;border-radius:24px;padding:8px 22px 8px 12px;font-size:23px;font-weight:900;color:var(--ink);text-align:left;transform:translateY(-260%);visibility:hidden;transition:transform .35s,visibility .35s}#savT.on{transform:none;visibility:visible}#savT svg{width:58px;height:58px}#savT small{display:block;font-size:15px;opacity:.75}
+#savM{z-index:85}#savIn{width:1080px;height:675px;margin-top:110px;max-width:none;max-height:none;padding:18px 24px;display:flex;flex-direction:column;gap:12px;background:#fffaf0;border:4px solid #3b2f5c;border-radius:30px;overflow:hidden}
+#savIn .svtop{display:flex;align-items:center;gap:16px}#savIn h2{flex:1;margin:0;font-size:32px;text-align:center}#savIn .svtop .btn{height:58px;font-size:21px;padding:0 20px}#savIn .ic{display:inline-block}#savIn .svn{font-size:20px;font-weight:900;background:#ffe9c9;border-radius:16px;padding:6px 16px}
+#savIn .svg10{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:14px}#savIn .svc{background:#fff;border:3px solid #3b2f5c;border-radius:22px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-size:18px;line-height:1.15}#savIn .svc b{min-height:42px;display:flex;align-items:center;text-align:center}#savIn .svc span{font-size:16px;font-weight:900;background:#efeaf8;border-radius:14px;padding:5px 11px}#savIn .svc:active{transform:scale(.97)}
+#savIn .svc.e1 span{background:#dcefff}#savIn .svc.e2{box-shadow:0 0 0 5px var(--orange)}#savIn .svc.e2 span{background:#ffe0d2}#savIn .svc.e3{background:#eefbe9}#savIn .svc.e3 span{background:#fff0b8}
+#savIn .svi svg{width:96px;height:96px;display:block}
+#savIn .svp{flex:1;display:flex;min-height:0;border:3px solid #3b2f5c;border-radius:22px;background:#fff;overflow:hidden}#savIn .svl,#savIn .svr{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:11px;background:repeating-linear-gradient(#fff 0 33px,#e6eefb 33px 35px)}#savIn .svl{border-right:3px dashed #b9a9dd}
+#savIn .svq{display:flex;align-items:center;gap:14px;background:#fff3d6;border:3px solid #3b2f5c;border-radius:20px;padding:10px 14px}#savIn .svq p{margin:0;font-size:22px;font-weight:900;line-height:1.25}#savIn .svq .svi{flex:none}
+#savIn h3{margin:0;font-size:23px;display:flex;align-items:center;gap:10px}#savIn h3 i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}#savIn h3.pas{opacity:.5}
+#savIn .svo{display:flex;flex-direction:column;gap:9px}#savIn .svb{min-height:60px;padding:8px 16px;border-radius:18px;background:#fff;border:3px solid #3b2f5c;font-size:19px;font-weight:900;color:var(--ink);text-align:left;line-height:1.2}#savIn .svb[disabled]{opacity:.5}#savIn .svb.sel{opacity:1;background:#fff1ea;box-shadow:0 0 0 4px var(--orange)}#savIn .svb.vrai{opacity:1;background:#e3f8e6}#savIn .svb.non{opacity:.45}
+#savIn .svr p{margin:0;font-size:20px;font-weight:800;line-height:1.3;background:#fff}#savIn .svr>.btn{height:72px;font-size:25px;align-self:flex-start;padding:0 26px}#savIn .svres{border:3px solid #5aa9ff;border-radius:18px;padding:10px 14px;background:#eef7ff!important}#savIn .svmot{color:#7a5cd6}#savIn .svregle{border:3px solid #3fbf6a;border-radius:18px;padding:12px 14px;background:#e9fae6!important;font-size:22px!important}
+#savIn .svtampon{align-self:center;margin-top:8px;border:5px solid #e8584f;color:#e8584f;border-radius:16px;padding:6px 24px;font-size:28px;font-weight:900;transform:rotate(-6deg)}
 /* rucher (dessins dans js/village.js) */
 #s-ruche .vmead{position:absolute;inset:0}#s-ruche .vmead>*:not(.vfond),#s-ruche .vmiel>*:not(.vfond){z-index:1}
 #s-ruche .vhive{position:absolute;left:22px;top:196px;width:176px;border-radius:30px}#s-ruche .vhivebox svg{width:176px;height:188px}
@@ -1526,6 +1540,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
     <button class="iconbtn" id="dayBtn" aria-label="Moment de la journée">☀️</button>
     <button class="iconbtn" id="gazBtn" aria-label="Gazette du jour">📰<span class="badge">3</span></button>
     <button class="iconbtn" id="memBtn" aria-label="Boîte à souvenirs">🧠</button>
+    <button class="iconbtn savbtn hidden" aria-label="Carnet de savant" style="right:20px;top:300px"></button>
     <div class="modal hidden" id="hatM"><div class="card wardrobe" id="hatIn"></div></div>
     <div class="modal hidden" id="ritualM"><div class="card rit-card" id="ritualIn"></div></div>
     <div class="modal hidden" id="sleepM"><div class="card rit-card" id="sleepIn"></div></div>
@@ -1604,6 +1619,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
   <section class="screen" id="s-labo"><div class="rbg" id="lBg"></div>
     <button class="iconbtn" id="lHome" aria-label="Maison" style="left:20px;top:14px">🏠</button>
     <button class="iconbtn gift hidden" aria-label="Pochettes cadeaux" style="right:20px;top:14px">🎁<span class="badge">0</span></button>
+    <button class="iconbtn savbtn hidden" aria-label="Carnet de savant" style="right:120px;top:14px"></button>
     <div id="lTabs"></div>
     <div id="lWork"></div>
   </section>
@@ -1656,6 +1672,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
   </section>
 
   <div id="bubble"><div class="bh" id="bubbleHead"></div><div id="bubbleText"></div></div>
+  <div class="modal hidden" id="savM"><div class="card" id="savIn"></div></div>
+  <button id="savT"></button>
   <div id="toast"><div class="tpk" id="toastPk"></div><span>Nouvelle pochette !</span></div>
   <div class="modal hidden" id="packM"><div id="packIn"></div></div>
 </div>
@@ -2230,6 +2248,8 @@ const STICK=[
   {id:'g_rupteur',pg:'ateliers',n:'Zone rouge',e:'🔴',rar:'b',bg:'#ffe3ef',secret:true,how:'Fais monter le moteur dans le rouge'},
   {id:'g_klaxon',pg:'ateliers',n:'Pouet pouet',e:'📯',rar:'c',bg:'#ffe9d6',secret:true,how:'Klaxonne 10 fois'},
   {id:'g_gazole',pg:'ateliers',n:'Mauvais pistolet',e:'🛢️',rar:'b',bg:'#efe6ff',secret:true,how:'Essaie le gazole dans une voiture essence'},
+  {id:'l_savant',pg:'ateliers',n:'Apprenti savant',e:'🔬',rar:'b',bg:'#e8f1ff',how:'Fais 3 découvertes dans ton carnet de savant'},
+  {id:'l_savant10',pg:'ateliers',n:'Grand savant',e:'📓',rar:'h',bg:'#efe6ff',how:'Remplis tout ton carnet de savant'},
   {id:'or_ateliers',pg:'ateliers',n:'Petit génie',e:'🧠',rar:'o',bg:'#fff3c4',how:'Complète toute la page Ateliers'},
   {id:'m_client',pg:'village',n:'Premier client',e:'🧺',rar:'c',bg:'#ffe9d6',how:'Sers ton premier client au marché'},
   {id:'m_10',pg:'village',n:'Marchand du village',e:'🏪',rar:'b',bg:'#fff3c4',how:'Sers 10 clients au marché'},
@@ -2280,7 +2300,7 @@ const STICK=[
   {id:'or_coop',pg:'coop',n:'Champions ensemble',e:'🏆',rar:'o',bg:'#fff3c4',how:'Complète toute la page Ensemble'}
 ];
 /* autocollants réservés à Raf (fromages, plats et défis que Nana ne peut pas faire) */
-['f_poilu','r_tartiflette','r_gratinComte','c_os','c_fibres','c_cote','l_court','l_serie','l_led','l_predict','l_engrenages','g_bougie','g_etoile','g_gazole','m_calcul','m_monnaie','u_cellules','u_danse','u_pique','u_pesticide','n_neige','n_axe','n_station','n_equilibre'].forEach(id=>{const s=STICK.find(x=>x.id===id);if(s)s.raf=1;});
+['f_poilu','r_tartiflette','r_gratinComte','c_os','c_fibres','c_cote','l_court','l_serie','l_led','l_predict','l_engrenages','g_bougie','g_etoile','g_gazole','m_calcul','m_monnaie','u_cellules','u_danse','u_pique','u_pesticide','n_neige','n_axe','n_station','n_equilibre','l_savant','l_savant10'].forEach(id=>{const s=STICK.find(x=>x.id===id);if(s)s.raf=1;});
 const VIS=()=>STICK.filter(s=>!(isA()&&s.raf));
 const SID=Object.fromEntries(STICK.map(s=>[s.id,s]));
 const RARN={c:'',b:'Brillant !',h:'Holographique !!',o:'Doré !'};
@@ -2453,6 +2473,8 @@ const ST_ART=(()=>{
     l_led:()=>S(`<circle cx="90" cy="68" r="54" fill="#ff5a6a" opacity=".2"/><g class="st-hop"><line x1="72" y1="102" x2="72" y2="152" stroke="#e2263e" stroke-width="7" stroke-linecap="round"/><line x1="108" y1="102" x2="108" y2="138" stroke="#2f62c2" stroke-width="7" stroke-linecap="round"/><path d="M58 96 V64 A32 32 0 0 1 122 64 V96 Z" fill="url(#stBerry)" stroke="${P}" stroke-width="4.4"/><rect x="52" y="94" width="76" height="12" rx="5" fill="#c92238" stroke="${P}" stroke-width="3.8"/><ellipse cx="76" cy="58" rx="6" ry="12" fill="#fff" opacity=".45" transform="rotate(-18 76 58)"/></g><text x="54" y="144" font-size="22" font-weight="900" fill="#e2263e" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">+</text><text x="122" y="138" font-size="22" font-weight="900" fill="#2f62c2" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">−</text>`),
     l_court:()=>S(`<circle cx="92" cy="96" r="64" fill="#ff7a59" opacity=".16"/><g class="smoke-puffs"><path d="M52 46 C42 46 38 34 48 28 C52 17 70 16 78 24 C88 15 108 18 111 30 C123 30 126 46 114 50 C102 53 64 52 52 46 Z" fill="url(#stSmoke)" stroke="${P}" stroke-width="3.8" stroke-linejoin="round"/><circle cx="128" cy="28" r="7.5" fill="url(#stSmoke)" stroke="${P}" stroke-width="3.4"/><path d="M56 32 Q66 24 76 29" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g><g class="bat-grp" transform="rotate(-7 90 112)"><ellipse cx="90" cy="153" rx="44" ry="10" fill="${P}" opacity=".16"/><rect x="64" y="64" width="14" height="16" rx="4" fill="#e2263e" stroke="${P}" stroke-width="3.8"/><rect x="102" y="64" width="14" height="16" rx="4" fill="#2f62c2" stroke="${P}" stroke-width="3.8"/><path d="M71 67 C68 42 112 42 109 67" fill="none" stroke="${P}" stroke-width="11" stroke-linecap="round"/><path d="M71 67 C68 42 112 42 109 67" fill="none" stroke="#ff3b4e" stroke-width="5.5" stroke-linecap="round"/><rect x="52" y="76" width="76" height="76" rx="13" fill="url(#stBatHot)" stroke="${P}" stroke-width="4.2"/><path d="M52 89 C52 81 58 76 65 76 H115 C122 76 128 81 128 89 V101 H52 Z" fill="url(#stBatCap)" stroke="${P}" stroke-width="4.2"/><rect x="59" y="106" width="7" height="36" rx="3.5" fill="#fff" opacity=".42"/><text x="71" y="95" text-anchor="middle" font-size="17" font-weight="900" fill="#ff7888" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">+</text><text x="109" y="95" text-anchor="middle" font-size="18" font-weight="900" fill="#82b4ff" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">−</text><text x="90" y="133" text-anchor="middle" font-size="21" font-weight="900" fill="#2b2350" font-family="ui-rounded,'Arial Rounded MT Bold',sans-serif">4,5 V</text></g><g class="zap-bolt"><path d="M133 44 L117 65 L129 66 L116 86 L144 61 L131 60 Z" fill="url(#stBolt)" stroke="${P}" stroke-width="3.6" stroke-linejoin="round"/><path d="M40 54 L53 69 L44 71 L54 84 L32 69 L41 67 Z" fill="url(#stBolt)" stroke="${P}" stroke-width="3.4" stroke-linejoin="round"/><path d="M90 36 L94 45 L103 45 L95 51 L98 60 L90 54 L82 60 L85 51 L77 45 L86 45 Z" fill="#fff799" stroke="${P}" stroke-width="3" stroke-linejoin="round"/></g>`),
     l_flotte:()=>S(`<rect x="26" y="42" width="128" height="106" rx="16" fill="#eef8ff" stroke="${P}" stroke-width="4.2"/><path d="M30 82 Q60 74 90 82 Q120 90 150 82 V134 Q150 144 138 144 H42 Q30 144 30 134Z" fill="url(#stWater)" opacity=".75"/><g class="st-hop"><path d="M44 78 H108 L98 94 H54Z" fill="#ff7a59" stroke="${P}" stroke-width="3.8" stroke-linejoin="round"/><path d="M76 78 V52 L98 70 H76Z" fill="#ffd23a" stroke="${P}" stroke-width="3.4" stroke-linejoin="round"/></g><circle cx="116" cy="128" r="14" fill="#5ec26a" stroke="${P}" stroke-width="3.6"/><circle cx="122" cy="108" r="4" fill="#fff"/>`),
+    l_savant:()=>S(`<path d="M30 34 H112 q10 0 10 10 V148 H40 q-10 0 -10 -10Z" fill="#7a5cd6" stroke="${P}" stroke-width="4.2" stroke-linejoin="round"/><path d="M46 34 V148" stroke="${P}" stroke-width="3.6"/><path d="M24 56 h14 M24 82 h14 M24 108 h14" stroke="#ffd25a" stroke-width="7" stroke-linecap="round"/><rect x="58" y="50" width="50" height="30" rx="6" fill="#fff6df" stroke="${P}" stroke-width="3.2"/><path d="M66 61 h34 M66 70 h22" stroke="${P}" stroke-width="3" stroke-linecap="round"/><g class="st-hop"><path d="M122 122 l28 28" stroke="${P}" stroke-width="15" stroke-linecap="round"/><path d="M122 122 l28 28" stroke="#e8584f" stroke-width="8" stroke-linecap="round"/><circle cx="104" cy="104" r="27" fill="#d8f1ff" stroke="${P}" stroke-width="4.6"/><path d="M90 100 q3 -12 14 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>${sp(146,52,9)}`),
+    l_savant10:()=>S(`<circle cx="90" cy="90" r="70" fill="#ffe680" opacity=".4"/><path d="M30 34 H112 q10 0 10 10 V148 H40 q-10 0 -10 -10Z" fill="#3fae8a" stroke="${P}" stroke-width="4.2" stroke-linejoin="round"/><path d="M46 34 V148" stroke="${P}" stroke-width="3.6"/><path d="M24 56 h14 M24 82 h14 M24 108 h14" stroke="#ffd25a" stroke-width="7" stroke-linecap="round"/><g class="st-hop"><path d="M78 70 h22 v22 l20 34 q4 10 -7 10 H65 q-11 0 -7 -10 l20 -34Z" fill="#eef7ff" stroke="${P}" stroke-width="4" stroke-linejoin="round"/><path d="M69 114 h40 l9 15 q2 5 -4 5 H64 q-6 0 -4 -5Z" fill="#ff7aa8"/><path d="M73 68 h32" stroke="${P}" stroke-width="7" stroke-linecap="round"/><circle cx="82" cy="122" r="4" fill="#fff"/><circle cx="95" cy="118" r="3" fill="#fff"/><circle cx="90" cy="54" r="5" fill="#ff7aa8" stroke="${P}" stroke-width="2.4"/></g><path d="M138 96 l8 16 l17 2 l-13 12 l4 17 l-16 -8 l-16 8 l4 -17 l-13 -12 l17 -2Z" fill="url(#stGoldRim)" stroke="${P}" stroke-width="3.4" stroke-linejoin="round"/>${sp(148,56,9)}`),
     l_predict:()=>S(`<path d="M52 132 H128 L120 150 H60Z" fill="url(#stGoldRim)" stroke="${P}" stroke-width="4" stroke-linejoin="round"/><g class="st-hop"><circle cx="90" cy="84" r="50" fill="#8f6be8" stroke="${P}" stroke-width="4.4"/><circle cx="90" cy="84" r="38" fill="#b79aff" opacity=".45"/><ellipse cx="70" cy="62" rx="12" ry="8" fill="#fff" opacity=".55" transform="rotate(-30 70 62)"/>${st(90,82,18)}${sp(68,98,7)}${sp(114,72,8)}</g>`),
     l_aimant:()=>S(`<g class="st-hop" transform="rotate(-24 76 88)"><path d="M46 46 V98 A32 32 0 0 0 110 98 V46 H90 V98 A12 12 0 0 1 66 98 V46Z" fill="#ff4949" stroke="${P}" stroke-width="4.2" stroke-linejoin="round"/><rect x="46" y="46" width="20" height="18" fill="#e8eef8" stroke="${P}" stroke-width="3.6"/><rect x="90" y="46" width="20" height="18" fill="#e8eef8" stroke="${P}" stroke-width="3.6"/></g><g fill="none" stroke="#60b8ff" stroke-width="3.8" stroke-linecap="round"><path d="M116 74 Q124 84 116 94"/><path d="M128 66 Q138 84 128 102"/></g><circle cx="140" cy="64" r="11" fill="url(#stSteel)" stroke="${P}" stroke-width="3.4"/><circle cx="140" cy="64" r="4" fill="#ffe3ef" stroke="${P}" stroke-width="2.4"/><rect x="132" y="100" width="22" height="12" rx="6" transform="rotate(24 143 106)" fill="none" stroke="${P}" stroke-width="4"/>`),
     l_couleur:()=>S(`<path d="M90 30 C46 30 24 62 28 98 C32 134 62 152 94 150 C110 150 114 138 108 128 C102 116 112 106 128 108 C148 110 160 94 154 70 C148 44 122 30 90 30Z" fill="#f5d9ac" stroke="${P}" stroke-width="4.2"/><g stroke="${P}" stroke-width="3.2"><circle cx="62" cy="70" r="13" fill="#2cc8ff"/><circle cx="96" cy="54" r="13" fill="#ff4da6"/><circle cx="128" cy="72" r="13" fill="#ffe033"/><circle cx="56" cy="108" r="13" fill="#5ec26a"/></g><g class="st-hop"><path d="M104 142 L152 86" stroke="${P}" stroke-width="10" stroke-linecap="round"/><path d="M104 142 L152 86" stroke="#8f6be8" stroke-width="4.5" stroke-linecap="round"/><path d="M92 150 C92 138 106 134 110 144 C104 154 96 154 92 150Z" fill="#ff4da6" stroke="${P}" stroke-width="3"/></g>`),
@@ -3277,7 +3299,7 @@ ${hubTrophiesSVG()}${hubFestSVG()}${fireflies}
 </svg>`}
 function enterHub(){
   applyDayCycle();
-  go('s-hub');$('hubArt').innerHTML=hubSVG();$('hubAv').innerHTML=avatar(S.player);$('hubStarN').textContent=P().stars;$('voiceBtn').innerHTML=IC(DB.voice?'sound':'mute');updGift();
+  go('s-hub');$('hubArt').innerHTML=hubSVG();$('hubAv').innerHTML=avatar(S.player);$('hubStarN').textContent=P().stars;savBadge();$('voiceBtn').innerHTML=IC(DB.voice?'sound':'mute');updGift();
   if(typeof updRitualBadges==='function')updRitualBadges();
   if(typeof GENTLE!=='undefined'&&GENTLE.pendingSleep){setTimeout(()=>showGentleSleep(),400);}
   const pk=P().packs.length?T(' Une pochette t\'attend !',' Une pochette t\'attend dans le cadeau.'):'';
@@ -3708,7 +3730,7 @@ function mess(rid,res){
     s.innerHTML=splatSVG(c);kit.appendChild(s);onTap(s,()=>wipe(s));
   }
   const p=P();p.c.streak=0;
-  if(boom){p.c.booms++;award('boom');if(p.c.booms>=3)award('boom3');}else award('deborde');
+  if(boom){p.c.booms++;award('boom');if(p.c.booms>=3)award('boom3');}else{award('deborde');savant('deborde');}
   saveDB();S.k.phase='clean';renderBtns();
   say(T(res.anna||LINES[res.st][0],LINES[res.st][1]+res.why+' Nettoie les taches !'),isA()?undefined:LINES[res.st][1]);
 }
@@ -3990,7 +4012,7 @@ function launchBee(i){
     if(GS.bee!==bee)return;bee.state='hover';
     el.animate([{transform:`translate(${t.x-28}px,${t.y-28}px) scaleX(-1) rotate(-8deg)`},{transform:`translate(${t.x-24}px,${t.y-32}px) scaleX(-1) rotate(8deg)`}],{duration:220,iterations:8,direction:'alternate'});
     await sleep(1800);if(GS.bee!==bee)return;
-    const p=G_().plots[i];if(p.c&&p.st===3){p.pol=true;renderPlot(i,true);burst(document.querySelector(`.plot[data-i="${i}"]`),['✨','🌼'],5,70);award('abeille');
+    const p=G_().plots[i];if(p.c&&p.st===3){p.pol=true;savant('abeille');renderPlot(i,true);burst(document.querySelector(`.plot[data-i="${i}"]`),['✨','🌼'],5,70);award('abeille');
       if(!seen('bee'))say(T("L'abeille butine la fleur : bientôt un fruit !","L'abeille a pollinisé la fleur : le fruit va pouvoir pousser."));}
     beeAway(bee);
   };
@@ -4359,6 +4381,7 @@ function runStep(){
     fLater(()=>{
       if(FS.steps[FS.i]!=='caille')return;
       const okT=FS.temp>=c.t[0]-3&&FS.temp<=c.t[1]+3,okD=FS.drops>=c.d[0];
+      if(FS.temp>=55)savant('presure',FS.temp);
       if(!okT||!okD){fFail(!okT?(FS.temp>c.t[1]?'Lait trop chaud : les ferments sont morts, rien ne caille !':'Lait trop froid : rien ne caille !'):'Pas assez de présure : rien ne caille !');return;}
       $('fCuve').innerHTML=cuveSVG('caille');$('fCh').textContent=T('Touche le caillé avec ton doigt !','Teste le caillé du doigt : il doit se casser net.');
       FS.ready=true;say(T('Touche le caillé avec ton doigt !','Teste le caillé du doigt.'));
@@ -4735,7 +4758,7 @@ const LTABS=[{id:'circuit',n:'Circuit',e:'⚡',ic:'bolt'},{id:'flotte',n:'Flotte
 const LS={tab:'circuit'};
 const LAB_SCOPE=registerRoom('s-labo',{leave(){FL.busy=false;FL.pick=null;}});
 function L_(){const p=P();p.l=p.l||{circ:0,gear:0,float:{},pred:0,mag:{},cols:{},light:0};return p.l;}
-function enterLabo(){go('s-labo');L_();renderLTabs();openLTab(LS.tab);updGift();}
+function enterLabo(){go('s-labo');savBadge();L_();renderLTabs();openLTab(LS.tab);updGift();}
 function renderLTabs(){$('lTabs').innerHTML=LTABS.map(t=>`<button class="ltab ${t.id===LS.tab?'on':''}" data-t="${t.id}">${IC(t.ic)||t.e}${t.n}</button>`).join('');}
 onTap($('lTabs'),e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,go_=()=>{sfx.click();LS.tab=t;renderLTabs();openLTab(LS.tab);};if(t!==LS.tab)nanaGuard(b,go_,{below:true,tab:true,icon:IC((LTABS.find(x=>x.id===t)||{}).ic)||'▶'});else go_();});
 function openLTab(t){LAB_SCOPE.stop();FL.busy=false;FL.pick=null;$('lWork').innerHTML='';({circuit:circuitStart,flotte:flotteStart,aimant:aimantStart,couleur:couleurStart,engrenage:gearStart})[t]();}
@@ -4885,7 +4908,7 @@ async function dropObj(o,pred){
     el.animate([{transform:'translateY(40px)'},{transform:o.f?'translateY(-6px)':'translateY(210px)'}],{duration:o.f?700:1100,easing:'ease-out',fill:'forwards'});
     if(o.f)el.classList.add('bob');
     await sleep(900);if(S.screen!=='s-labo'||LS.tab!=='flotte'||!$('tank'))return;
-    L.float[o.id]=1;let msg=(o.f?'Ça flotte ! ':'Ça coule ! ');
+    L.float[o.id]=1;if(o.id==='bateau')savant('bateau');let msg=(o.f?'Ça flotte ! ':'Ça coule ! ');
     if(pred!=null){if(pred===o.f){L.pred++;msg+='Bonne prédiction ! ';sfx.ding();}else{msg+='Raté, ';sfx.yuck();}}
     saveDB();
     say(T(msg,msg+o.w),T(undefined,o.f?'Ça flotte !':'Ça coule !'));
@@ -4916,7 +4939,7 @@ function aimantStart(){
   const mg=$('magnet');
   dragEl(mg,{onMove:()=>{
     const mc=pos(mg);
-    document.querySelectorAll('.mobj').forEach(el=>{const o=MAG_OBJ.find(x=>x.id===el.dataset.o);if(!o.m||MG.stuck[o.id])return;const c=pos(el);
+    document.querySelectorAll('.mobj').forEach(el=>{const o=MAG_OBJ.find(x=>x.id===el.dataset.o),c=pos(el);if(o.id==='canette'&&Math.hypot(c.x-mc.x,c.y-mc.y)<130)savant('canette');if(!o.m||MG.stuck[o.id])return;
       if(Math.hypot(c.x-mc.x,c.y-mc.y)<130){MG.stuck[o.id]=1;sfx.stick();el.classList.add('stuck');mg.appendChild(el);el.style.left=(20+Object.keys(MG.stuck).length*14)+'px';el.style.top='96px';
         if(o.w)say(o.w,false);
         if(MAG_OBJ.filter(x=>x.m).every(x=>MG.stuck[x.id])){sfx.fanfare();award('l_aimant');firstStar('aimant'+(isA()?'n':'r'));
@@ -4956,7 +4979,7 @@ function lightZone(){
 function checkWhite(){
   const s=[...document.querySelectorAll('.lspot')].map(el=>pos(el));
   const close=s.every(a=>s.every(b=>Math.hypot(a.x-b.x,a.y-b.y)<60));
-  if(close){sfx.fanfare();award('l_lumiere');firstStar('lumiere'+(isA()?'n':'r'));say(T('Du blanc ! Les trois lumières ensemble font du blanc !','Blanc ! En lumière, les couleurs s\'additionnent : rouge + vert + bleu = blanc. En peinture, elles se soustraient.'),T(undefined,'Du blanc !'));}
+  if(close){sfx.fanfare();award('l_lumiere');savant('lumiere');firstStar('lumiere'+(isA()?'n':'r'));say(T('Du blanc ! Les trois lumières ensemble font du blanc !','Blanc ! En lumière, les couleurs s\'additionnent : rouge + vert + bleu = blanc. En peinture, elles se soustraient.'),T(undefined,'Du blanc !'));}
 }
 $('lWork').addEventListener('pointerup',e=>{
   if(LS.tab!=='couleur')return;
@@ -5015,6 +5038,7 @@ function renderGears(){
   if(jam&&!GS2.wasJam){sfx.alert();if(!isA())say('Bloqué : trois roues qui se touchent toutes ne peuvent pas tourner (deux tourneraient dans le même sens).',false);}
   GS2.wasJam=jam;
   if(turns&&!ok&&!GS2.free&&!GS2.wasOk&&!isA()){say(lv.dir?'Ça tourne, mais pas dans le bon sens. Chaque roue inverse le sens de la suivante.':'Ça tourne, mais pas assez vite. Une petite roue entraînée par une grande tourne plus vite.',false);}
+  if(turns&&nodes.length>1)savant('engrenage');
   if(ok&&!GS2.wasOk){sfx.ding();const L=L_();award('l_engrenage');if(GS2.lv>=L.gear){L.gear=GS2.lv+1;saveDB();firstStar('gear'+GS2.lv+(isA()?'n':'r'));}
     if(L.gear>=gearLevels().length&&!isA())award('l_engrenages');
     say(T('Ça tourne ! Bravo !',lv.dir?"Bravo ! Avec deux roues au milieu, le sens s'inverse trois fois : l'horloge tourne dans le sens inverse.":lv.fast?'Bravo ! La petite roue tourne plus vite que la grande.':'Ça tourne : les roues se transmettent le mouvement.'),T(undefined,'Ça tourne !'));}
@@ -5372,5 +5396,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 <script src="js/village.js"></script>
 <script src="js/ferme.js"></script>
 <script src="js/etal.js"></script>
+<script src="js/savant.js"></script>
 </body>
 </html>

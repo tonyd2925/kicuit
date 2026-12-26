@@ -705,7 +705,7 @@ function runTick(){
   let wv=R.wv;if(R.sniff>0){R.sniff--;wv=0;}if(R.gap>108)wv=0;
   R.gap=Math.max(0,R.gap+(wv-spd)*.6);
   const tgt=R.stop?125:([0,100,145,180][R.v]+(100-R.o2)*.15)*(A?.9:1);R.bpm+=(tgt-R.bpm)*.035;
-  if(R.bpm>=(A?125:150)){R.hi++;if(R.hi===10){award('c_coeur');if(A)coach('Écoute : boum boum ! Quand tu cours, ton cœur bat très vite.',true);else say('Plus de 150 battements par minute : ton cœur envoie plus de sang, donc plus d\'oxygène, à tes muscles.',false);}}
+  if(R.bpm>=(A?125:150)){R.hi++;if(R.hi===10){award('c_coeur');savant('coeur',Math.round(R.bpm));if(A)coach('Écoute : boum boum ! Quand tu cours, ton cœur bat très vite.',true);else say('Plus de 150 battements par minute : ton cœur envoie plus de sang, donc plus d\'oxygène, à tes muscles.',false);}}
   if(R.bpm>140&&Math.random()<.07){const d=document.createElement('div');d.className='sweat';d.innerHTML=corNutSVG('w');d.style.left=(80+rnd(0,60))+'px';d.style.top='110px';$('rTrack').appendChild(d);setTimeout(()=>d.remove(),1000);
     if(A&&!R.said.sweat){R.said.sweat=1;coach('Tu transpires : la sueur rafraîchit ton corps !');}
     if(!A&&!R.said.sweat){R.said.sweat=1;say('Tu transpires : la sueur qui sèche sur la peau refroidit le corps.',false);}}
