@@ -1,1 +1,1 @@
-window.KICUIT_VERSION = "Version 71 · 26/12/2026";
+window.KICUIT_VERSION = "Version 72 · 26/12/2026";
