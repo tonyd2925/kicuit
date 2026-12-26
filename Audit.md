@@ -663,46 +663,46 @@ Cette section sert de **feuille de suivi opérationnelle** pour exécuter tout l
 - [x] **P1.11** : Annuler le timer `speak()` via `clearTimeout` et passer `immediate = true` sur `#bubble`.
 - [x] **P2.1–P2.4 + Socle v47** : Corriger `pc/` (`KF.a[0]/KF.r[0]`, `G(masc, fém)` partout, textes iPad/Safari/10 ans, `pc/manifest.webmanifest`), assainir `parImport()` + inclure `cube-*` dans la sauvegarde parents + fiabiliser `<label for="parFile">` iOS, corriger les 3 articles du quiz des os + texte engrenage `horloge` + pivot `#gaFuelN` + `wait` Garage + `oesoPush` `scaleX` + retirer `feGaussianBlur` de `gutStage` + nettoyer le code mort + ajouter `node check.mjs` dans `bump-version.sh` + `registerRoom()` sur les 15 écrans.
 
-> **Note de Claude (13/12, soir) :** les cases des phases 1 à 3 ci-dessous n'ont pas été tenues à jour pendant la réalisation. L'état réel est celui des sections 0.4 et 0.5 ; ces listes restent une référence de contenu.
+> **Note de Claude (26/12/2026, version 69) :** cases revérifiées une par une dans le code. Une case cochée est faite ; une case vide dit ce qu'il reste.
 
 ### Phase 1 — v2.0 Alpha : Socle, Unité DA & Identité Sonore
-- [ ] **Architecture sans bundler** : découper `kicuit.html` en `css/` (règles strictement scopées par `#s-<ecran>`) + `js/` (`art.js`, `audio.js`, `core.js`, 1 fichier par atelier) + registre `registerRoom(id, { enter, leave })` nettoyant automatiquement timers/audio/modales ; lister tous les fichiers dans `sw.js`.
-- [ ] **Sauvegarde unifiée `kicuit_v2`** : migration automatique sans perte depuis `kicuit_v1` / `kicuit_pc_v1` + `cube-*` (préserver strictement les clés `anna`/`rafael`).
-- [ ] **SVG Palier 1 — Réutilisation existante (0 nouveau dessin)** : brancher `STICK_REUSE` + `badgeSVG()` sur `sart()` (passe les autocollants de 24 à ~82/160 en SVG sans rien redessiner) et réutiliser `ingSVG`/`dishSVG`/`cheeseSVG`/`IC()`/`plantSVG` dans `cropIcon`, *Voyage du repas*, *Marché* et *Labo*.
-- [ ] **SVG Palier 2 — Top ~25 nouveaux `<symbol>` ciblés** : dessiner uniquement les gros visuels à fort impact (voyants ISO + outils Garage, mains 5 doigts + écharde + outils Docteur Kicuit, ~11 objets/aliments manquants) pour monter à ~120/160 autocollants SVG ; conserver les emojis sur les particules (`✨⭐🎉`) et labels secondaires.
-- [ ] **Kicuit & Wanji vivants** : implémenter les 6 humeurs modulaires (`idle`, `happy`, `proud`, `curious`, `oops`, `alert`), clignement naturel (œil droit demi-vairon préservé), animations de toque/antenne/queue et réactions au toucher.
-- [ ] **Atmosphère & Fenêtres vivantes** : cycle lumineux matin/jour/fin d'après-midi/soirée calme (fenêtres ambre + lucioles CSS), météo et ciel synchronisés dans les fenêtres des ateliers (`roomBgSVG`).
-- [ ] **Unification `cube.html`** : charte crème/prune Kicuit, police système arrondie, mini-Kicuit coach, stickers 3D biseautés, et sélection explicite de voix `fr-FR`.
-- [ ] **Audio & Foley v2.0** : micro-jingles d'entrée par pièce (1–1,5 s), Foley différencié bois/métal/verre/papier, petits bips affectifs de Kicuit & réactions Wanji (actifs même sans TTS pour Raf), interrupteur Mode calme 🌙.
+- [ ] **Architecture sans bundler** : découper `kicuit.html` en `css/` (règles strictement scopées par `#s-<ecran>`) + `js/` (`art.js`, `audio.js`, `core.js`, 1 fichier par atelier) + registre `registerRoom(id, { enter, leave })` nettoyant automatiquement timers/audio/modales ; lister tous les fichiers dans `sw.js`. **→ Reste (vérifié le 26/12/2026) :** registre `registerRoom` et 6 ateliers sortis dans `js/` ; la cuisine, le jardin, la fromagerie, le labo, l'album et le CSS sont encore dans `kicuit.html`.
+- [ ] **Sauvegarde unifiée `kicuit_v2`** : migration automatique sans perte depuis `kicuit_v1` / `kicuit_pc_v1` + `cube-*` (préserver strictement les clés `anna`/`rafael`). **→ Reste (vérifié le 26/12/2026) :** pas faite, et pas nécessaire : la sauvegarde parents regroupe déjà Kicuit et le Cube dans un seul fichier.
+- [x] **SVG Palier 1 — Réutilisation existante (0 nouveau dessin)** : brancher `STICK_REUSE` + `badgeSVG()` sur `sart()` (passe les autocollants de 24 à ~82/160 en SVG sans rien redessiner) et réutiliser `ingSVG`/`dishSVG`/`cheeseSVG`/`IC()`/`plantSVG` dans `cropIcon`, *Voyage du repas*, *Marché* et *Labo*.
+- [x] **SVG Palier 2 — Top ~25 nouveaux `<symbol>` ciblés** : dessiner uniquement les gros visuels à fort impact (voyants ISO + outils Garage, mains 5 doigts + écharde + outils Docteur Kicuit, ~11 objets/aliments manquants) pour monter à ~120/160 autocollants SVG ; conserver les emojis sur les particules (`✨⭐🎉`) et labels secondaires.
+- [x] **Kicuit & Wanji vivants** : implémenter les 6 humeurs modulaires (`idle`, `happy`, `proud`, `curious`, `oops`, `alert`), clignement naturel (œil droit demi-vairon préservé), animations de toque/antenne/queue et réactions au toucher.
+- [ ] **Atmosphère & Fenêtres vivantes** : cycle lumineux matin/jour/fin d'après-midi/soirée calme (fenêtres ambre + lucioles CSS), météo et ciel synchronisés dans les fenêtres des ateliers (`roomBgSVG`). **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf les lucioles.
+- [ ] **Unification `cube.html`** : charte crème/prune Kicuit, police système arrondie, mini-Kicuit coach, stickers 3D biseautés, et sélection explicite de voix `fr-FR`. **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf les stickers 3D biseautés.
+- [x] **Audio & Foley v2.0** : micro-jingles d'entrée par pièce (1–1,5 s), Foley différencié bois/métal/verre/papier, petits bips affectifs de Kicuit & réactions Wanji (actifs même sans TTS pour Raf), interrupteur Mode calme 🌙.
 
 ### Phase 2 — v2.0 Beta : Refonte Garage & Corps humain + Monde & Album 2.0
-- [ ] **Refonte complète du Garage** :
-  - [ ] Mode optionnel « Fiche de révision / Contrôle Technique » avant livraison au Marché.
-  - [ ] Nouveau tableau de bord illustré `#3b2f5c` avec voyants ISO SVG, ceinture à tirer en diagonale, clé/START animé, pluie essuyée sur trajectoire réelle.
-  - [ ] Nouveau compartiment moteur illustré avec vrais gestes : jauge d'huile à tirer, bidon lave-glace à pencher, vrai multimètre à 2 pointes (`+` et `−` → `12,6 V`) pour Raf.
-  - [ ] Moteur 4 temps sublimé (soupapes/ressorts, bougie + arc SVG, roue couplée au vilebrequin).
-  - [ ] Pneu crevé tactile : clé en croix qui tourne sur chaque boulon, cric à pomper (3 coups), glisser-déposer des roues, bulles de savon SVG sur la fuite.
-  - [ ] Lumières ¾ arrière dans de vraies scènes + appel de phares si éblouissement + clignotant par classe CSS (fini la réécriture `innerHTML` 380 ms).
-  - [ ] Peinture avec pistolet animé, pochoirs, plaque prénom, suppression du code mort `kart`/`camion`/`fusee`, et **voiture peinte garée devant le garage sur `hubSVG()`**.
-- [ ] **Refonte complète du Corps humain** :
-  - [ ] Squelette redessiné `#3b2f5c` sur silhouette douce + **lampe Radio X** glissable + quiz corrigé / « Qui protège quoi ? » (Raf).
-  - [ ] Voyage du repas 100 % SVG `ART` : transformation visuelle progressive, onde péristaltique fluide (`scaleX`), suc gastrique animé, villosités + bactéries amies SVG (zéro `feGaussianBlur`).
-  - [ ] Cœur et souffle : vrai coureur SVG articulé + **Wanji qui galope** (pattes/oreilles animées), flux visuel Poumons → Cœur → O₂, tracé ECG vivant et sieste illustrée.
-  - [ ] 5 Sens sensoriels (fini les QCM plats) : scène du jardin « balle rouge dans l'herbe » (Vue), boîte mystère tactile à sons/particules de matière (Toucher), visage expressif + langue interactive (Goût), vrai pistage de Wanji sans spoiler (Odorat), onde sonore + tympan vibrant (Ouïe).
-  - [ ] Docteur Kicuit : **vraies mains à 5 doigts** pour le lavage, vrais gestes sur patient (jet d'eau + pansement à glisser, thermomètre au front, vraie écharde SVG à tirer à la pince).
-- [ ] **Mise à niveau Labo & Village** : décors illustrés des 4 lieux du Village, sprites SVG `ART`, mode Bac à sable Labo (circuit / engrenages libres), expériences météo/prairie enrichies dans Nature.
-- [ ] **Maison évolutive & Micro-jouets** : trophées visuels sur `hubSVG()` (fleurs, guirlande Labo, girouette Nature, ruche, panneau Fromagerie, voiture peinte, trophée Cube) + interactions cliquables (cloche, carotte à Wanji, arc-en-ciel).
-- [ ] **Album 2.0 « Grimoire Vivant »** : autocollants animés + bruitage + fait amusant au toucher, déchirement pochette plus tactile + inclinaison holo au doigt, Studio « Ma Page » à 3 scènes + bulles BD + **export Carte Postale PNG** 100 % local.
+- [x] **Refonte complète du Garage** :
+  - [x] Mode optionnel « Fiche de révision / Contrôle Technique » avant livraison au Marché.
+  - [x] Nouveau tableau de bord illustré `#3b2f5c` avec voyants ISO SVG, ceinture à tirer en diagonale, clé/START animé, pluie essuyée sur trajectoire réelle.
+  - [x] Nouveau compartiment moteur illustré avec vrais gestes : jauge d'huile à tirer, bidon lave-glace à pencher, vrai multimètre à 2 pointes (`+` et `−` → `12,6 V`) pour Raf.
+  - [x] Moteur 4 temps sublimé (soupapes/ressorts, bougie + arc SVG, roue couplée au vilebrequin).
+  - [x] Pneu crevé tactile : clé en croix qui tourne sur chaque boulon, cric à pomper (3 coups), glisser-déposer des roues, bulles de savon SVG sur la fuite.
+  - [x] Lumières ¾ arrière dans de vraies scènes + appel de phares si éblouissement + clignotant par classe CSS (fini la réécriture `innerHTML` 380 ms).
+  - [x] Peinture avec pistolet animé, pochoirs, plaque prénom, suppression du code mort `kart`/`camion`/`fusee`, et **voiture peinte garée devant le garage sur `hubSVG()`**.
+- [x] **Refonte complète du Corps humain** :
+  - [x] Squelette redessiné `#3b2f5c` sur silhouette douce + **lampe Radio X** glissable + quiz corrigé / « Qui protège quoi ? » (Raf).
+  - [x] Voyage du repas 100 % SVG `ART` : transformation visuelle progressive, onde péristaltique fluide (`scaleX`), suc gastrique animé, villosités + bactéries amies SVG (zéro `feGaussianBlur`).
+  - [x] Cœur et souffle : vrai coureur SVG articulé + **Wanji qui galope** (pattes/oreilles animées), flux visuel Poumons → Cœur → O₂, tracé ECG vivant et sieste illustrée.
+  - [x] 5 Sens sensoriels (fini les QCM plats) : scène du jardin « balle rouge dans l'herbe » (Vue), boîte mystère tactile à sons/particules de matière (Toucher), visage expressif + langue interactive (Goût), vrai pistage de Wanji sans spoiler (Odorat), onde sonore + tympan vibrant (Ouïe).
+  - [x] Docteur Kicuit : **vraies mains à 5 doigts** pour le lavage, vrais gestes sur patient (jet d'eau + pansement à glisser, thermomètre au front, vraie écharde SVG à tirer à la pince).
+- [x] **Mise à niveau Labo & Village** : décors illustrés des 4 lieux du Village, sprites SVG `ART`, mode Bac à sable Labo (circuit / engrenages libres), expériences météo/prairie enrichies dans Nature.
+- [ ] **Maison évolutive & Micro-jouets** : trophées visuels sur `hubSVG()` (fleurs, guirlande Labo, girouette Nature, ruche, panneau Fromagerie, voiture peinte, trophée Cube) + interactions cliquables (cloche, carotte à Wanji, arc-en-ciel). **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf le panneau de la Fromagerie et la cloche.
+- [ ] **Album 2.0 « Grimoire Vivant »** : autocollants animés + bruitage + fait amusant au toucher, déchirement pochette plus tactile + inclinaison holo au doigt, Studio « Ma Page » à 3 scènes + bulles BD + **export Carte Postale PNG** 100 % local. **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf le « fait amusant » au toucher d'un autocollant.
 
 ### Phase 3 — v2.0 Release : Famille, Boucles & Pédagogie avancée
-- [ ] **Mode Coop Fratrie (« Jouer ensemble ! »)** : 4 mini-jeux asymétriques 5 ans + 10 ans (Cuisine Duo, Marché Duo, Garage Chrono Duo, Cube Mystère Duo) + page d'album « Nos Exploits Ensemble » (10 stickers partagés).
-- [ ] **Chaînes inter-ateliers complètes** : recettes signature liées (miel, fraises, fromages, jardin) vendables au Marché, Labo alimentant guirlande/moulin, Garage validant la livraison, Nature synchronisée avec Jardin/Rucher.
-- [ ] **La Gazette de Kicuit** : 3 missions douces du jour adaptées à l'âge (zéro *streak* punitif) + Pochette Dorée tous les 3 timbres.
-- [ ] **Boîte à Souvenirs (Révision espacée Kicuit)** : 3 micro-questions visuelles issues des notions vues à J+3 / J+7 / J+30 + étincelle dorée « Maîtrisé » sur l'autocollant.
-- [ ] **Pédagogie différenciée v2.0** : démarche Hypothèse→Test→Règle + **Carnet de Savant** (Raf) ; étayage adaptatif 4 s + groupements 5/10 + syllabes optionnelles sur l'Album (Nana).
-- [ ] **Missions « Dans la vraie maison »** : défis réels validés par un parent (maintien 2 s) + pochette « Explorateur du Vrai Monde ».
-- [ ] **Cube v2.0** : Coach compatible Méthode Express (OLL/PLL 2-look), mode Fantôme contre son record par étape, mini-jeu « Repérage éclair », et trophée/autocollants synchronisés dans la Maison.
-- [ ] **Carnet de Bord Parents & Sablier bienveillant** : synthèse hebdomadaire, « 3 idées pour en parler à table », et minuteur doux de fin de séance (crépuscule + Wanji qui bâille + Kicuit bonnet de nuit, jamais en coupant un jeu en cours).
+- [x] **Mode Coop Fratrie (« Jouer ensemble ! »)** : 4 mini-jeux asymétriques 5 ans + 10 ans (Cuisine Duo, Marché Duo, Garage Chrono Duo, Cube Mystère Duo) + page d'album « Nos Exploits Ensemble » (10 stickers partagés).
+- [ ] **Chaînes inter-ateliers complètes** : recettes signature liées (miel, fraises, fromages, jardin) vendables au Marché, Labo alimentant guirlande/moulin, Garage validant la livraison, Nature synchronisée avec Jardin/Rucher. **→ Reste (vérifié le 26/12/2026) :** le miel, les recettes liées, la livraison du garage et la météo commune sont faits ; vendre tous les produits au marché et le lien Labo → moulin ne le sont pas.
+- [x] **La Gazette de Kicuit** : 3 missions douces du jour adaptées à l'âge (zéro *streak* punitif) + Pochette Dorée tous les 3 timbres.
+- [x] **Boîte à Souvenirs (Révision espacée Kicuit)** : 3 micro-questions visuelles issues des notions vues à J+3 / J+7 / J+30 + étincelle dorée « Maîtrisé » sur l'autocollant.
+- [ ] **Pédagogie différenciée v2.0** : démarche Hypothèse→Test→Règle + **Carnet de Savant** (Raf) ; étayage adaptatif 4 s + groupements 5/10 + syllabes optionnelles sur l'Album (Nana). **→ Reste (vérifié le 26/12/2026) :** prédictions de Raf faites (flotte, pupille) ; pas de Carnet de Savant, de paquets de 5 et 10 ni de syllabes.
+- [x] **Missions « Dans la vraie maison »** : défis réels validés par un parent (maintien 2 s) + pochette « Explorateur du Vrai Monde ».
+- [ ] **Cube v2.0** : Coach compatible Méthode Express (OLL/PLL 2-look), mode Fantôme contre son record par étape, mini-jeu « Repérage éclair », et trophée/autocollants synchronisés dans la Maison. **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf le mini-jeu « Repérage éclair ».
+- [ ] **Carnet de Bord Parents & Sablier bienveillant** : synthèse hebdomadaire, « 3 idées pour en parler à table », et minuteur doux de fin de séance (crépuscule + Wanji qui bâille + Kicuit bonnet de nuit, jamais en coupant un jeu en cours). **→ Reste (vérifié le 26/12/2026) :** tout est fait sauf la synthèse de la semaine et Wanji qui bâille.
 
 ---
 

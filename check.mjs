@@ -80,7 +80,7 @@ const cubeJs = cubeScripts.join('\n');
  * 1. SYNTAXE JAVASCRIPT (Node vm.Script)
  * ========================================================================= */
 console.log('\n[1/7] Syntaxe JavaScript');
-const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js'];
+const jsFiles = ['version.js', 'famille.js', 'sw.js', 'solver-worker.js', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js'];
 for (const f of jsFiles) {
   try {
     new vm.Script(readText(f), { filename: f });
@@ -120,7 +120,7 @@ if (PRE_ONLY) {
   warn('Parité pc/ sautée en mode --pre (vérifiée après ./famille.sh)');
 } else {
   const MIRROR_FILES = [
-    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'cube.html', 'version.js', 'famille.js',
+    'index.html', 'kicuit.html', 'js/garage.js', 'js/corps.js', 'js/ritual.js', 'js/coop.js', 'js/village.js', 'js/ferme.js', 'cube.html', 'version.js', 'famille.js',
     'sw.js', 'solver-worker.js', 'icon-180.png', 'icon-512.png',
     'vendor/cubejs/cube.js', 'vendor/cubejs/solve.js'
   ];
@@ -411,6 +411,22 @@ assert(/if\s*\(d\.reset\)\s*\{[^}]*setSpeed\(userSpeed\)[^}]*render\(\)/.test(cu
     assert(/if\(M\.g\.k==='miel'\)M\.q=Math\.min\(M\.q,v\.honey\)/.test(villageJs), 'v64 : un client ne demande jamais plus de miel qu\'il n\'y en a');
     assert(/!\(Q\.no\|\|''\)\.includes\(x\.f\)/.test(villageJs), 'v64 : « Qui mange qui » ne refuse jamais une vraie nourriture');
     assert(/p\.fest\[f\]=an;/.test(kicuitJs), 'v64 : la pochette de fête revient chaque année');
+    /* v69 : jardin et fromagerie sans emoji (hors particules), icônes existantes */
+    {
+      const ferme = readText('js/ferme.js');
+      const EMO = /[\u{1F300}-\u{1FAFF}\u2600-\u2712\u2716-\u27BF\u2B00-\u2BFF\u23E9-\u23FA]/gu;
+      const zones = [['jardin', '/* petites icônes */', "$('gArt').innerHTML"], ['fromagerie', 'const FAM={', '/* ---------- OUVERTURES'], ['météo du jardin', '/* ---------- MÉTÉO DU JARDIN', "/* ---------- SONS D'AMBIANCE"]];
+      for (const [n, a, b] of zones) {
+        const i = kicuitJs.indexOf(a), j = kicuitJs.indexOf(b, i), z = kicuitJs.slice(i, j).replace(/burst\([^;]*;/g, '');
+        const r = z.match(EMO) || [];
+        assert(i >= 0 && j > i && !r.length, 'v69 : zéro emoji dans ' + n + ' (hors particules)', r.join(' '));
+      }
+      const connus = new Set([...(kicuitJs.match(/const ICO=[\s\S]*?\n\}\)\(\)/) || [''])[0].matchAll(/([a-zA-Z0-9]+):['`"]/g), ...ferme.matchAll(/([a-zA-Z0-9]+):(?=[`fV])/g)].map(m => m[1]));
+      const utilises = [...(kicuitJs + ferme + villageJs).matchAll(/\b(?:IC|icoS)\('([a-zA-Z0-9]+)'/g)].map(m => m[1]);
+      const absents = [...new Set(utilises)].filter(k => !connus.has(k));
+      assert(connus.size > 60 && !absents.length, 'v69 : chaque icône affichée est dessinée', absents.join(' '));
+      assert(!EMO.test(ferme) && !/<filter/.test(ferme) && /src="js\/ferme\.js"/.test(kicuitHtml) && swJs.includes('./js/ferme.js'), 'v69 : js/ferme.js chargé, préchargé hors ligne, sans emoji ni <filter>');
+    }
     /* v68 : tuyaux et carte du village dessinés, zéro emoji dans tout le village */
     {
       const bloc = kicuitJs.slice(kicuitJs.indexOf('LE VILLAGE : marché, rucher'), kicuitJs.indexOf('GARAGE : déplacé'));

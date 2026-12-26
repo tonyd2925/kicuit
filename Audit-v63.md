@@ -44,4 +44,4 @@
 | 66 (fait) | Rucher : 6 fleurs, tenue, enfumoir, extracteur, pots | 0 emoji au rucher |
 | 67 (fait) | Nature : temps, tenues, animaux et aliments, saisons, panneau de l'eau replacé | 0 emoji dans la nature |
 | 68 (fait) | Tuyaux et carte du village | 0 emoji dans tout le village (hors particules), vérifié par `check.mjs` |
-| 69 | Derniers emojis de la fromagerie et du jardin ; cases de l'ancien audit remises à jour | — |
+| 69 (fait) | Derniers emojis de la fromagerie et du jardin ; cases de l'ancien audit remises à jour | 0 emoji au jardin et à la fromagerie (hors particules), vérifié par `check.mjs` |

@@ -98,6 +98,7 @@ Objectif : un vrai album d'autocollants, celui qu'on a envie de remplir.
 - **Cadeaux du jardin** selon le nombre d'objectifs réussis (`UNLOCKS`) : 1 épouvantail, 3 ruche (abeilles plus fréquentes), 5 graines de tournesol, 7 tuyau (arrose toutes les parcelles d'un coup).
 - Page d'autocollants Jardin : 19 autocollants (dont tournesol, premier objectif, 10 objectifs), 30 récoltes et des secrets.
 - La vache Marguerite est dans la fromagerie (pas au jardin).
+- **Petits dessins du jardin et de la fromagerie (v69, `js/ferme.js`)** : icônes ajoutées à `ICO` (boîte 64 × 64), `IC(nom)` dans un texte ou un bouton, `icoS(nom)` seul (outil, panier, objet qui vole). Chargé après `js/village.js`, dont il reprend `VP`, `VN` et `beeSVG`. `check.mjs` refuse un emoji dans ces deux ateliers (hors `burst`) et toute icône appelée mais pas dessinée.
 
 ## Fromagerie (faite, 20 étoiles, simplifiée par familles)
 
